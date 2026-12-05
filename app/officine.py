@@ -53,9 +53,11 @@ def confidentialite():
 
 **Conservation et effacement :** cette fonction ne crée ni fichier de stocks persistant ni cache partagé. Les lignes importées restent dans l'état de session et l'upload dans le gestionnaire de fichiers en mémoire de Streamlit. « Effacer mes données » supprime ces éléments accessibles à l'application et réinitialise l'import. La durée de vie d'une session déconnectée et les éventuelles copies techniques ou traces de l'hébergeur ne sont pas garanties par ce bouton. Aucune suppression de ces copies n'est promise.
 
-**Responsable du traitement et contact : à renseigner par l'éditeur avant mise en production.** La base légale applicable, les conditions de sous-traitance et les éventuels transferts hors UE restent à documenter si des données personnelles sont traitées.
+**Contact de confidentialité : [k.romain@ymail.com](mailto:k.romain@ymail.com).** Pour toute question de confidentialité ou demande d'exercice des droits, écrivez à cette adresse.
 
-**Droits lorsque le RGPD s'applique :** accès, rectification, effacement, limitation et, selon la situation, opposition et portabilité ; retrait du consentement si le traitement repose sur celui-ci ; réclamation auprès de la CNIL. Les modalités d'exercice nécessitent le contact de l'éditeur.
+**Identité juridique du responsable du traitement : à renseigner par l'éditeur avant mise en production.** La base légale applicable, les conditions de sous-traitance et les éventuels transferts hors UE restent à documenter si des données personnelles sont traitées.
+
+**Droits lorsque le RGPD s'applique :** accès, rectification, effacement, limitation et, selon la situation, opposition et portabilité ; retrait du consentement si le traitement repose sur celui-ci ; réclamation auprès de la CNIL. Les demandes peuvent être adressées au contact de confidentialité ci-dessus.
 
 La confirmation ci-dessous rappelle les consignes ; elle n'est pas une preuve de conformité RGPD.
 [Information des personnes — CNIL](https://www.cnil.fr/fr/informer-les-personnes)
