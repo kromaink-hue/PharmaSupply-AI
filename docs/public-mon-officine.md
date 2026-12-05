@@ -26,6 +26,14 @@ AppTest injecte le sélecteur de fichier ; la sélection dans un navigateur et l
 
 La préproduction en mode public a été testée successivement avec le backend HTTP local et avec le backend HTTPS distant via Cloudflare. Il s'agit d'AppTest dans Docker : aucun succès d'upload par navigateur sur Streamlit Cloud n'est revendiqué. L'ancienne URL enregistrée ne se résolvait plus ; la nouvelle URL fournie a permis la validation HTTPS, sans modifier les secrets ni le tunnel.
 
-Le responsable du traitement, son contact et les modalités d'exercice des droits doivent être renseignés par l'éditeur. Les durées et copies techniques de l'hébergeur restent à documenter ; cette notice et sa case de confirmation ne constituent pas une preuve de conformité RGPD. Voir [CNIL : informer les personnes](https://www.cnil.fr/fr/informer-les-personnes).
+Le contact de confidentialité est [k.romain@ymail.com](mailto:k.romain@ymail.com) ; les demandes d'exercice des droits peuvent lui être adressées. L'identité juridique du responsable du traitement n'est pas renseignée. Les durées et copies techniques de l'hébergeur restent à documenter ; cette notice et sa case de confirmation ne constituent pas une preuve de conformité RGPD. Voir [CNIL : informer les personnes](https://www.cnil.fr/fr/informer-les-personnes).
+
+## Préproduction Streamlit distincte
+
+Créer une nouvelle application Community Cloud, sans modifier l'application de production : dépôt `kromaink-hue/PharmaSupply-AI`, branche `feat/public-mon-officine`, entrée `cloud/streamlit_app.py`, Python 3.11, sous-domaine suggéré `pharmasupply-ai-test` (selon disponibilité).
+
+Dans les paramètres de cette seule application de test, prévoir `PHARMASUPPLY_API_URL` (URL HTTPS Cloudflare active) et `PHARMASUPPLY_API_KEY` (clé existante, jamais dans Git). Aucun secret existant ne doit être changé. Si ces valeurs ne sont pas accessibles à l'opérateur, leur saisie dans les secrets de l'application de test reste nécessaire ; ne pas les transmettre dans une conversation ou un rapport.
+
+Parcours navigateur restant : Smart Reorder → Mon officine → confirmation des données fictives → upload d'un petit XLSX fictif → vérifier stocks, couverture et recommandations → « Effacer mes données » → vérifier l'absence de résultats après rerun puis revenir au mode national. Les résultats AppTest existants ne prouvent pas ce parcours navigateur.
 
 Avant publication : revue de cette branche, complétion des informations de confidentialité, test d'upload par navigateur en préproduction, contrôle de la configuration Streamlit active puis accord explicite de mise en production. Aucun merge automatique.
