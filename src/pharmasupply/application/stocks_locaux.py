@@ -26,10 +26,11 @@ ACTIFS = {"rupture_confirmee", "tension", "risque_rupture", "arret_commercialisa
 
 
 def autorise():
-    """Opt-in local explicite ; une interface publique ou une API distante est exclue."""
+    """Démonstration publique fictive, ou installation locale explicitement activée."""
+    if os.environ.get("PHARMASUPPLY_DEPLOYMENT", "").lower() == "public":
+        return True
     url = urlparse(os.environ.get("PHARMASUPPLY_API_URL", "http://127.0.0.1:8000"))
     return (os.environ.get("PHARMASUPPLY_OFFICINE_LOCAL") == "1"
-            and os.environ.get("PHARMASUPPLY_DEPLOYMENT", "").lower() != "public"
             and url.scheme in {"http", "https"}
             and url.hostname in {"127.0.0.1", "localhost", "::1", "api"}
             and not url.username and not url.password)
