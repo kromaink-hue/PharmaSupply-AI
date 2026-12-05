@@ -1,0 +1,12 @@
+# API officielle figée ; PyTorch CUDA fourni par l'environnement GPU.
+chronos-forecasting @ https://github.com/amazon-science/chronos-forecasting/archive/1224fafa91e1ecd6674f5204066b159e40b5e4a1.zip
+transformers==4.57.6
+peft==0.18.1
+accelerate==1.15.0
+einops==0.8.2
+huggingface-hub==0.36.2
+safetensors==0.8.0
+tokenizers==0.22.2
+numpy>=1.26,<3
+pandas>=2,<4
+pyarrow>=15

@@ -1,0 +1,52 @@
+name: pharmasupply-ai
+
+x-runtime: &runtime
+  image: pharmasupply-ai:local
+  build:
+    context: .
+    dockerfile: app/Dockerfile
+  init: true
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+
+services:
+  api:
+    <<: *runtime
+    ports: ["127.0.0.1:${PHARMASUPPLY_API_PORT:-8000}:8000"]
+    volumes:
+      - ./data:/workspace/data
+      - ./models:/workspace/models:ro
+      - type: bind
+        source: ${HF_CACHE_DIR:?Définir HF_CACHE_DIR dans .env}
+        target: /cache/huggingface
+        read_only: true
+      - api_state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    stop_grace_period: 30s
+  interface:
+    <<: *runtime
+    command: ["python", "-m", "streamlit", "run", "app/streamlit_app.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+    environment:
+      PHARMASUPPLY_API_URL: http://api:8000
+      PHARMASUPPLY_OFFICINE_LOCAL: "1"
+    ports: ["127.0.0.1:${PHARMASUPPLY_UI_PORT:-8501}:8501"]
+    volumes: ["api_state:/state:ro"]
+    depends_on:
+      api: {condition: service_healthy}
+  veille:
+    <<: *runtime
+    command: ["python", "-m", "pharmasupply.application.scheduler"]
+    environment:
+      PHARMASUPPLY_API_URL: http://api:8000
+    volumes: ["api_state:/state:ro"]
+    depends_on:
+      api: {condition: service_healthy}
+
+volumes:
+  api_state:

@@ -1,0 +1,1 @@
+"""Interface locale PharmaSupply AI."""

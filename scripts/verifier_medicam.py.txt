@@ -1,0 +1,40 @@
+
+from pathlib import Path
+import pandas as pd
+import zipfile
+
+# Dossiers de notre projet
+dossier = Path("data/raw/medicam"
+if excels:
+    fichier = excels[0]
+    print("\nPremier fichier Excel :", fichier.name)
+
+    excel = pd.ExcelFile(fichier)
+    print("Feuilles disponibles :", excel.sheet_names)
+
+# 3. Vérifier les archives ZIP
+zips = [
+    f for f in fichiers
+    if f.suffix.lower() == ".zip"
+]
+
+if zips:
+    with zipfile.ZipFile(zips[0]) as archive:
+        print("\nPremiere archive ZIP :", zips[0].name)
+        print("Contenu :", archive.namelist()[:10])
+
+# 4. Chercher les données déjà consolidées
+print("\nFichiers dans data/processed :")
+
+sorties = sorted(
+    f for f in processed.glob("*") if f.is_file()
+)
+
+for fichier in sorties:
+    print(" -", fichier.name)
+
+if not fichiers:
+    print("\nAucun fichier brut Medic'AM trouve.")
+    print("Il faudra copier ou telecharger les archives.")
+    
+print("\nVerification terminee.")

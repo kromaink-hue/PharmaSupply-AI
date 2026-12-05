@@ -1,0 +1,14 @@
+# PyTorch CUDA reste celui fourni par Colab ; sa version effective est sauvegardée.
+transformers==5.22.2
+peft==0.21.2
+trl==1.17.1
+accelerate==1.15.0
+bitsandbytes==0.50.2
+datasets==5.1.0
+lm-format-enforcer==0.11.3
+rank-bm25==0.2.2
+pandas>=2.2,<4
+pyarrow>=18
+matplotlib>=3.8
+sentencepiece>=0.2
+psutil>=5.9

@@ -1,0 +1,59 @@
+name: pharmasupply-public-api
+
+x-moteur: &moteur
+  image: pharmasupply-api:local
+  build:
+    context: ../..
+    dockerfile: app/Dockerfile
+  init: true
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+
+services:
+  api:
+    <<: *moteur
+    environment:
+      PHARMASUPPLY_API_KEY_FILE: /run/secrets/api_key
+    secrets: [api_key]
+    volumes:
+      - ${PHARMASUPPLY_DATA_DIR:?Définir le dossier de données du serveur}:/workspace/data
+      - ${PHARMASUPPLY_MODELS_DIR:?Définir le dossier de modèles du serveur}:/workspace/models:ro
+      - ${HF_CACHE_DIR:?Définir le cache Chronos du serveur}:/cache/huggingface:ro
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    stop_grace_period: 30s
+  veille:
+    <<: *moteur
+    command: ["python", "-m", "pharmasupply.application.scheduler"]
+    environment:
+      PHARMASUPPLY_API_URL: http://api:8000
+      PHARMASUPPLY_API_KEY_FILE: /run/secrets/api_key
+    secrets: [api_key]
+    depends_on:
+      api: {condition: service_healthy}
+  https:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      PHARMASUPPLY_API_DOMAIN: ${PHARMASUPPLY_API_DOMAIN:?Définir le domaine public de l'API}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificats:/data
+      - caddy_config:/config
+    depends_on:
+      api: {condition: service_healthy}
+
+secrets:
+  api_key:
+    file: ${PHARMASUPPLY_API_KEY_FILE:?Définir le fichier secret du serveur}
+
+volumes:
+  certificats:
+  caddy_config:
