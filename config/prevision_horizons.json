@@ -1,0 +1,20 @@
+{
+  "horizon_months": [
+    1,
+    3,
+    6
+  ],
+  "horizon_reference": "forecast_origin_month",
+  "history_windows_months": [
+    12,
+    24
+  ],
+  "contextual_alert_weeks": [
+    2,
+    4
+  ],
+  "publication_lags": "preserve_source_specific_rules",
+  "horizon_from_last_observed": "target_month - last_consumption_month_available_at_forecast_origin",
+  "effective_horizon_may_exceed_six_months": true,
+  "training_executed": false
+}

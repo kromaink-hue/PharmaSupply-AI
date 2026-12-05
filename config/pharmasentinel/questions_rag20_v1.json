@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "corpus_sha256": "b3469d481f910cd4fe1879522c63fbce3e7f83a8137aefa1e9ddcc9224798659",
+  "statut": "jeu documentaire exploratoire, figé avant les recherches ; non validé par un expert médical",
+  "methode": "preuves vérifiées par correspondance exacte dans les textes et pages du corpus 19",
+  "limites": "annotations non exhaustives ; les autres passages ne sont pas jugés négatifs ; questions construites à partir de ce corpus",
+  "questions": [
+    {
+      "question_id": "A01",
+      "question": "Quel document signale une rupture pour l'amikacine Viatris injectable 250 mg ?",
+      "categorie": "médicaments",
+      "preuves": [
+        {
+          "document_id": "doc_80726a0888384b2810c9b4ab44ed1dab13b7026f946db9ac43f3774a6882cc3b",
+          "page": 1,
+          "start": 601,
+          "end": 658,
+          "quote": "AMIKACINE VIATRIS 250 mg, poudre pour solution injectable",
+          "url_officielle": "https://ansm.sante.fr/uploads/2024/10/23/20241023-rs-amikacine-viatris-courrier-professionnels-sante-22-10-2024.pdf",
+          "sha256_original": "80726a0888384b2810c9b4ab44ed1dab13b7026f946db9ac43f3774a6882cc3b"
+        }
+      ]
+    },
+    {
+      "question_id": "A02",
+      "question": "Quel courrier décrit les tensions sur les sachets de Micropakine LP 1000 mg ?",
+      "categorie": "médicaments",
+      "preuves": [
+        {
+          "document_id": "doc_8f3f731cb49d30d10f6db66ff0d0be011ab196b93d3fb13f4c65b40318de16c6",
+          "page": 1,
+          "start": 864,
+          "end": 948,
+          "quote": "spécialité MICROPAKINE L.P. 1000 mg, granulés à libération prolongée en sachet-dose.",
+          "url_officielle": "https://ansm.sante.fr/uploads/2024/01/12/20240112-rs-micropakine-lp-1000-mg-courrier-pds.pdf",
+          "sha256_original": "8f3f731cb49d30d10f6db66ff0d0be011ab196b93d3fb13f4c65b40318de16c6"
+        }
+      ]
+    },
+    {
+      "question_id": "A03",
+      "question": "En octobre 2026, une date de retour à la normale est-elle annoncée pour la quétiapine LP 50 mg ?",
+      "categorie": "médicaments",
+      "preuves": [
+        {
+          "document_id": "doc_2f4a6135d58866fed67e27de9b3c2957c183c6b241bc25b543a07933617b90c6",
+          "page": null,
+          "start": 1562,
+          "end": 1639,
+          "quote": "À ce stade, aucune date de retour à une disponibilité normale n’est annoncée.",
+          "url_officielle": "https://ansm.sante.fr/actualites/quetiapine-lp-50-mg-des-mesures-de-gestion-pour-faire-face-aux-nouvelles-tensions",
+          "sha256_original": "2f4a6135d58866fed67e27de9b3c2957c183c6b241bc25b543a07933617b90c6"
+        }
+      ]
+    },
+    {
+      "question_id": "A04",
+      "question": "Quelle date d'arrêt de commercialisation de Cynomel est annoncée dans l'actualité ANSM ?",
+      "categorie": "médicaments",
+      "preuves": [
+        {
+          "document_id": "doc_7eba708981f90f94a172696d1e64348b075a079781fb63f85b55686766953ca7",
+          "page": null,
+          "start": 781,
+          "end": 867,
+          "quote": "Cynomel (liothyronine sodique) ne sera plus commercialisé à partir du 31 octobre 2025.",
+          "url_officielle": "https://ansm.sante.fr/actualites/arret-de-commercialisation-de-cynomel-thybon-20-henning-prendra-le-relais",
+          "sha256_original": "7eba708981f90f94a172696d1e64348b075a079781fb63f85b55686766953ca7"
+        }
+      ]
+    },
+    {
+      "question_id": "A05",
+      "question": "Quel document annonce pour Ambrisentan 5 mg une importation couvrant environ quatre mois de besoins ?",
+      "categorie": "médicaments",
+      "preuves": [
+        {
+          "document_id": "doc_8c12c22892bc3da52a80514dae1b6eeaef0b746365fd529adf83b57c6ab03ed1",
+          "page": null,
+          "start": 1414,
+          "end": 1464,
+          "quote": "couvrant les besoins habituels pour 4 mois environ",
+          "url_officielle": "https://ansm.sante.fr/actualites/tensions-dapprovisionnement-sur-lambrisentan-viatris-des-importations-en-cours",
+          "sha256_original": "8c12c22892bc3da52a80514dae1b6eeaef0b746365fd529adf83b57c6ab03ed1"
+        }
+      ]
+    },
+    {
+      "question_id": "A06",
+      "question": "Jusqu'à quelle année l'article ANSM prolonge-t-il la disponibilité d'Euthyrox en France ?",
+      "categorie": "médicaments",
+      "preuves": [
+        {
+          "document_id": "doc_928438fbe61b5736ef4332a5ce6c92c84696cb7106e25b81de921ec7eac03f18",
+          "page": null,
+          "start": 159,
+          "end": 232,
+          "quote": "l’approvisionnement en Euthyrox jusqu’à la fin de l’année 2028 en France.",
+          "url_officielle": "https://ansm.sante.fr/actualites/medicaments-a-base-de-levothyroxine-euthyrox-sera-disponible-jusqua-fin-2028",
+          "sha256_original": "928438fbe61b5736ef4332a5ce6c92c84696cb7106e25b81de921ec7eac03f18"
+        }
+      ]
+    },
+    {
+      "question_id": "P01",
+      "question": "Dans le bulletin Oscour du 21 octobre 2026, quelle évolution du syndrome grippal est signalée chez les enfants ?",
+      "categorie": "SPF",
+      "preuves": [
+        {
+          "document_id": "doc_91ae56761fe99363ee127e0d8602ef3c24bcd6d9acb27ae688df61aea096fe09",
+          "page": 1,
+          "start": 915,
+          "end": 979,
+          "quote": "Grippe/Syndrome grippal chez les enfants (+9% soit +27 passages)",
+          "url_officielle": "https://www.santepubliquefrance.fr/sites/default/files/2026-10/bullnat_oscour_20261021.pdf",
+          "sha256_original": "91ae56761fe99363ee127e0d8602ef3c24bcd6d9acb27ae688df61aea096fe09"
+        },
+        {
+          "document_id": "doc_b09d3a54c2680c8dfc39637a21998cd1147dfe97f7b635c759550890c7569f94",
+          "page": null,
+          "start": 782,
+          "end": 846,
+          "quote": "Grippe/Syndrome grippal chez les enfants (+9% soit +27 passages)",
+          "url_officielle": "https://www.santepubliquefrance.fr/surveillance-syndromique-sursaudr/bulletin-du-reseau-oscour-du-21-octobre-2026",
+          "sha256_original": "b09d3a54c2680c8dfc39637a21998cd1147dfe97f7b635c759550890c7569f94"
+        }
+      ]
+    },
+    {
+      "question_id": "P02",
+      "question": "Quelles régions sont distinguées pour la bronchiolite et le VRS dans le bulletin SPF du 4 novembre 2026 ?",
+      "categorie": "SPF",
+      "preuves": [
+        {
+          "document_id": "doc_e51ad89d9925644ba6868f1915501307f0fa992b146110f6b028c1d2327b1eb8",
+          "page": null,
+          "start": 447,
+          "end": 512,
+          "quote": "excepté en Martinique (épidémie) et Île-de-France (pré-épidémie).",
+          "url_officielle": "https://www.santepubliquefrance.fr/infections-respiratoires-aigues/grippe/bulletin-national/infections-respiratoires-aigues-grippe-bronchiolite-covid-19-bulletin-du-4-novembre-2026",
+          "sha256_original": "e51ad89d9925644ba6868f1915501307f0fa992b146110f6b028c1d2327b1eb8"
+        }
+      ]
+    },
+    {
+      "question_id": "P03",
+      "question": "Comment le bulletin SPF du 7 octobre 2026 décrit-il l'impact de la circulation du coronavirus sur les soins ?",
+      "categorie": "SPF",
+      "preuves": [
+        {
+          "document_id": "doc_81d8dbdc1017b6083e300cac1d46831be488e72acf748890622c13224d7c7569",
+          "page": null,
+          "start": 480,
+          "end": 560,
+          "quote": "Circulation active du SARS-CoV-2 avec un faible impact sur le recours aux soins.",
+          "url_officielle": "https://www.santepubliquefrance.fr/infections-respiratoires-aigues/grippe/bulletin-national/infections-respiratoires-aigues-grippe-bronchiolite-covid-19-bulletin-du-7-octobre-2026",
+          "sha256_original": "81d8dbdc1017b6083e300cac1d46831be488e72acf748890622c13224d7c7569"
+        }
+      ]
+    },
+    {
+      "question_id": "S01",
+      "question": "Quel taux national d'infections respiratoires aiguës est indiqué par Sentinelles en semaine 4 de 2026 ?",
+      "categorie": "Sentinelles",
+      "preuves": [
+        {
+          "document_id": "doc_0173a3549b792e14b727799f4188ee7fd06c5b1092c1bd5b90ae197c48c2342f",
+          "page": 1,
+          "start": 794,
+          "end": 845,
+          "quote": "371 cas pour 100 000 habitants (IC 95% [359 ; 383])",
+          "url_officielle": "https://www.sentiweb.fr/document/6750",
+          "sha256_original": "0173a3549b792e14b727799f4188ee7fd06c5b1092c1bd5b90ae197c48c2342f"
+        }
+      ]
+    },
+    {
+      "question_id": "S02",
+      "question": "Quel taux de diarrhées aiguës est donné dans le bulletin Sentinelles de la semaine 15 en 2026 ?",
+      "categorie": "Sentinelles",
+      "preuves": [
+        {
+          "document_id": "doc_02837794ff4545eded1d3a2a226e853fffd4de9c314c4deaf1bcc2a192e3180c",
+          "page": 1,
+          "start": 2076,
+          "end": 2124,
+          "quote": "56 cas pour 100 000 habitants (IC 95% [51 ; 61])",
+          "url_officielle": "https://www.sentiweb.fr/document/6802",
+          "sha256_original": "02837794ff4545eded1d3a2a226e853fffd4de9c314c4deaf1bcc2a192e3180c"
+        }
+      ]
+    },
+    {
+      "question_id": "S03",
+      "question": "Quel taux de varicelle est indiqué dans le bulletin Sentinelles de la semaine 21 en 2026 ?",
+      "categorie": "Sentinelles",
+      "preuves": [
+        {
+          "document_id": "doc_1258b63de498e1a52c012430172eb5f1095e3f813126b8064d2a130596753726",
+          "page": 1,
+          "start": 3146,
+          "end": 3194,
+          "quote": "14 cas pour 100 000 habitants (IC 95% [12 ; 17])",
+          "url_officielle": "https://www.sentiweb.fr/document/6831",
+          "sha256_original": "1258b63de498e1a52c012430172eb5f1095e3f813126b8064d2a130596753726"
+        }
+      ]
+    }
+  ]
+}

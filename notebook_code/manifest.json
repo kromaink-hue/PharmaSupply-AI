@@ -1,0 +1,142 @@
+[
+  {
+    "etape": "01_analyse_medicam",
+    "source_sha256": "7573de4e1372e674813f727a6201c28c6c6ec42651797fe7bab0732de2d2aa4c",
+    "cellules_code": 31
+  },
+  {
+    "etape": "02_analyse_exploratoire_medicam",
+    "source_sha256": "d77dd06f4721ae9b2a59d8e19aa8d57b11ffee8c4ae2ecb6a01bf7febe513afe",
+    "cellules_code": 22
+  },
+  {
+    "etape": "03_preparation_sentinelles",
+    "source_sha256": "28a804d0f20e983be4fd6b27d1200358bd3c4ebcca2e239cc3fae426106c8da7",
+    "cellules_code": 12
+  },
+  {
+    "etape": "04_preparation_calendriers",
+    "source_sha256": "f3240db589dd286029393ccd7c39a2c609319f917b33e4b01edca5b9a7374090",
+    "cellules_code": 9
+  },
+  {
+    "etape": "05_eda_meteo_france",
+    "source_sha256": "d79ff4a2979538b69449e062340ab06c413264a194caff257c6af0fdeb53784c",
+    "cellules_code": 11
+  },
+  {
+    "etape": "06_eda_spf_odisse",
+    "source_sha256": "002712432abc0067131a7d0ec768bc7906b60fa632273c30cee1b8d65990bb9f",
+    "cellules_code": 13
+  },
+  {
+    "etape": "07_eda_geodair",
+    "source_sha256": "fd5c57866a4296443669f511a764e60b95ebcde5f03b235c22898c595eb9fa3b",
+    "cellules_code": 13
+  },
+  {
+    "etape": "08_eda_rnsa_pollens_moisissures",
+    "source_sha256": "50a81e9b901c49c578de5be87083c83386259882f15309c73f52997e6111c26b",
+    "cellules_code": 11
+  },
+  {
+    "etape": "09_consolidation_donnees",
+    "source_sha256": "321a23c1b09af75edca5e4578ae44a2013283278c7206ba2c6dc888a97af0624",
+    "cellules_code": 11
+  },
+  {
+    "etape": "10_preparation_donnees_modeles",
+    "source_sha256": "fc281fb760464cec9168d5a93d06c8f005eb7de593189a12ae619c900f80e4c0",
+    "cellules_code": 11
+  },
+  {
+    "etape": "11_premiers_modeles_prevision",
+    "source_sha256": "c4e9b43f140e54d2a884164f020a752b1b1496c0efeda63557938c12a812e801",
+    "cellules_code": 10
+  },
+  {
+    "etape": "12_entrainement_gru_base",
+    "source_sha256": "a615028960f566fdec97194f9762e4db2c4a3200f7435e1cad9794801bc82de7",
+    "cellules_code": 11
+  },
+  {
+    "etape": "13_experimentation_architectures_gru",
+    "source_sha256": "89cdfa8646ca52950146877b7ec89bbda8ccacc3e92bc20e7307137e698e3bce",
+    "cellules_code": 5
+  },
+  {
+    "etape": "14_experimentation_architectures_mlp",
+    "source_sha256": "2f4d78e2a1e3ecb9d0cd46f6067acce9cc4a5b6d45f093ce1df71e160dfcfa42",
+    "cellules_code": 5
+  },
+  {
+    "etape": "15_optimisation_hyperparametres_gru",
+    "source_sha256": "5dcc41a59a8025aa38e958fbc8de324a4407504f526607931471a8d456d36141",
+    "cellules_code": 5
+  },
+  {
+    "etape": "16_finetuning_chronos2_small",
+    "source_sha256": "1dd3f0f24dacc8aceef81e284fc6671b9fbfdbfa4182dcce6657a945aaaefa01",
+    "cellules_code": 13
+  },
+  {
+    "etape": "17_evaluation_finale_modeles",
+    "source_sha256": "11cb722140329c4b4b87b8343af7a39151d0ac1988267aef80384d58f084eb70",
+    "cellules_code": 6
+  },
+  {
+    "etape": "18_moteur_pharmademand_v1",
+    "source_sha256": "612ac6b20210bd369acd40b64d6b006058585f9475881f1919e723a554858497",
+    "cellules_code": 15
+  },
+  {
+    "etape": "19_exploration_corpus_pharmasentinel",
+    "source_sha256": "962056fa248ce14f846a2f2eeec090ef927d02b11bc9577025ed889dca02747d",
+    "cellules_code": 9
+  },
+  {
+    "etape": "20_recherche_rag_pharmasentinel",
+    "source_sha256": "59d31348380088a06a06d26a534862157e0262ec537a5a865c1fc4de6ec884c5",
+    "cellules_code": 11
+  },
+  {
+    "etape": "21_gemma_rag_pharmasentinel",
+    "source_sha256": "282fd2d6d79398aa76a3f64051a072d2de76a1fa74e1a47cb1ee7e5f8e7b2e8a",
+    "cellules_code": 8
+  },
+  {
+    "etape": "21b_comparaison_rag_v1_v2",
+    "source_sha256": "50b0a5886e1e60fe29fcb2808d9dd68ab0960c6eba5fe5d18b9ff99682c7fdc5",
+    "cellules_code": 5
+  },
+  {
+    "etape": "22_finetuning_qlora_gemma4",
+    "source_sha256": "d013fded4fd0477d1fca525769ced2164ac97f92372ac7b334a9820fe7fac7ef",
+    "cellules_code": 9
+  },
+  {
+    "etape": "23_veille_automatique_publications_sanitaires",
+    "source_sha256": "1427a55b2dba7cf10e673166e5a9dc074996a269558b4ec40794be3855887795",
+    "cellules_code": 11
+  },
+  {
+    "etape": "24_application_locale_pharmasupply",
+    "source_sha256": "3b1e0d6eea6db83c8d86da66ddc13c32a9f71ee45ed9f3e86c63a633266b8cdb",
+    "cellules_code": 17
+  },
+  {
+    "etape": "25_docker_deploiement_pharmasupply",
+    "source_sha256": "89d199c31d6936ce27e24a46241a8347adf6daa2f008941345be91297365b7d2",
+    "cellules_code": 16
+  },
+  {
+    "etape": "26_deploiement_en_ligne_pharmasupply",
+    "source_sha256": "bd8318200eef473b9eaab0f0fe6a6ca0739d83051af93ba92a74028941fe850f",
+    "cellules_code": 18
+  },
+  {
+    "etape": "Projet",
+    "source_sha256": "011cf2dd72b7a3cd03b73a7059a36973f488f09f5aa594221a8e9ee829642d25",
+    "cellules_code": 0
+  }
+]

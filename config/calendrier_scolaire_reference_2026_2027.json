@@ -1,0 +1,103 @@
+{
+  "source": "https://www.education.gouv.fr/calendrier-scolaire-toutes-les-dates-des-cours-et-des-vacances-100148",
+  "annee_scolaire": "2026-2027",
+  "method": "Transcription ministérielle consultée via navigateur de recherche ; extraction structurée contrôlée. Le téléchargement requests de la page renvoie HTTP 403.",
+  "scope": "Métropole zones A/B/C seulement ; Corse et outre-mer exclus du proxy ABC",
+  "counting": "Dates civiles Europe/Paris ; début inclus, reprise exclusive ; départ du samedi compté comme week-end sans cours pour la convention élèves sans cours le samedi. Pont ponctuel compté un jour.",
+  "intervals": [
+    {
+      "zone": "Zone A",
+      "kind": "toussaint",
+      "start": "2026-10-17",
+      "end": "2026-11-02"
+    },
+    {
+      "zone": "Zone B",
+      "kind": "toussaint",
+      "start": "2026-10-17",
+      "end": "2026-11-02"
+    },
+    {
+      "zone": "Zone C",
+      "kind": "toussaint",
+      "start": "2026-10-17",
+      "end": "2026-11-02"
+    },
+    {
+      "zone": "Zone A",
+      "kind": "noel",
+      "start": "2026-12-19",
+      "end": "2027-01-04"
+    },
+    {
+      "zone": "Zone B",
+      "kind": "noel",
+      "start": "2026-12-19",
+      "end": "2027-01-04"
+    },
+    {
+      "zone": "Zone C",
+      "kind": "noel",
+      "start": "2026-12-19",
+      "end": "2027-01-04"
+    },
+    {
+      "zone": "Zone A",
+      "kind": "hiver",
+      "start": "2027-02-13",
+      "end": "2027-03-01"
+    },
+    {
+      "zone": "Zone B",
+      "kind": "hiver",
+      "start": "2027-02-20",
+      "end": "2027-03-08"
+    },
+    {
+      "zone": "Zone C",
+      "kind": "hiver",
+      "start": "2027-02-06",
+      "end": "2027-02-22"
+    },
+    {
+      "zone": "Zone A",
+      "kind": "printemps",
+      "start": "2027-04-10",
+      "end": "2027-04-26"
+    },
+    {
+      "zone": "Zone B",
+      "kind": "printemps",
+      "start": "2027-04-17",
+      "end": "2027-05-03"
+    },
+    {
+      "zone": "Zone C",
+      "kind": "printemps",
+      "start": "2027-04-03",
+      "end": "2027-04-19"
+    },
+    {
+      "zone": "Zone A",
+      "kind": "pont",
+      "start": "2027-05-07",
+      "end": "2027-05-08"
+    },
+    {
+      "zone": "Zone B",
+      "kind": "pont",
+      "start": "2027-05-07",
+      "end": "2027-05-08"
+    },
+    {
+      "zone": "Zone C",
+      "kind": "pont",
+      "start": "2027-05-07",
+      "end": "2027-05-08"
+    }
+  ],
+  "summer_start": "2027-07-03",
+  "summer_end": null,
+  "note": "La page ne fixe pas ici la rentrée suivante : aucune fin d’été inventée depuis cette page. Les dates de fin du portail restent sourcées séparément. La page contient aussi des calendriers Corse/ultramarins distincts, non mélangés.",
+  "verified_at": "2026-11-04T18:57:44.277611+00:00"
+}
