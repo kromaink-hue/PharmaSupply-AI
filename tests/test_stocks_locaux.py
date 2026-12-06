@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from pharmasupply.application.stocks_locaux import analyser, autorise, importer, oublier_session
+from pharmasupply.application.stocks_locaux import COLONNES, analyser, autorise, importer, oublier_session
 
 CIP = "3400949497294"
 CIP2 = "3400930000014"
@@ -94,10 +94,28 @@ def test_import_excel_en_memoire_et_formules_refusees():
 def test_fichiers_inattendus_ou_excessifs_refuses():
     for content, name in [(b"bad", "stock.xlsm"), (b"bad", "stock.xlsx"),
                           (b"x" * (5 * 1024 * 1024 + 1), "stock.csv"),
-                          (f"cip13;stock;patient\n{CIP};1;secret\n".encode(), "stock.csv"),
                           (f"cip13;stock;stock\n{CIP};1;2\n".encode(), "stock.csv")]:
         with pytest.raises(ValueError):
             importer(content, name)
+
+
+@pytest.mark.parametrize("extension", ["csv", "xlsx"])
+def test_colonnes_libres_ignorees_sans_changer_les_calculs(extension):
+    headers = ["libre", "CIP13", "date_export", "stock", "ventes_30j",
+               "delai_fournisseur_jours", "fournisseur", "notes", "libre", ""]
+    values = ["fictif", CIP, "2026-12-05", 10, 60, 7, "fictif", "fictif", "autre", ""]
+    if extension == "csv":
+        data = (";".join(headers) + "\n" + ";".join(map(str, values)) + "\n").encode()
+    else:
+        from openpyxl import Workbook
+        book = Workbook(); book.active.append(headers); book.active.append(values)
+        buffer = io.BytesIO(); book.save(buffer); data = buffer.getvalue()
+    imported = importer(data, "fictif." + extension)
+    assert set(imported[0]) == set(COLONNES)
+    assert not {"libre", "date_export", "fournisseur", "notes"} & set(imported[0])
+    row = analyser(imported, reference(), {})[0]
+    assert row["couverture_jours"] == 5 and row["stock_insuffisant"] is True
+    assert "réapprovisionnement" in row["recommandations"][0]
 
 
 def test_aucun_reseau_ni_disque_et_entrees_non_modifiees():

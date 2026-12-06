@@ -79,6 +79,7 @@ def officine():
         "J'ai pris connaissance des consignes de confidentialité et je confirme utiliser uniquement des données fictives.",
         key="officine_confirmation", on_change=_confirmation_modifiee)
     with st.expander("Préparer mon fichier"):
+        st.write("Les colonnes supplémentaires sont acceptées et ignorées par l'analyse. Seuls les champs reconnus ci-dessous sont utilisés ; n'ajoutez aucune donnée personnelle ou confidentielle.")
         st.write("CSV ou Excel .xlsx, une seule feuille, 5 Mo et 10 000 médicaments maximum. CIP13 et stock obligatoires ; les autres colonnes sont facultatives. Les quantités doivent être exprimées en boîtes de la même présentation. Ne joignez aucune donnée patient.")
         st.write("Ventes : 30 jours prioritaires, sinon 90 jours. Le délai fournisseur est exprimé en jours. Laissez les informations inconnues vides, sans les remplacer par zéro.")
         st.download_button("Télécharger les en-têtes CSV", (";".join(COLONNES) + "\n").encode("utf-8-sig"),
