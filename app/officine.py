@@ -40,7 +40,6 @@ def confidentialite():
     st.markdown("### Confidentialité et protection des données — RGPD")
     st.write("Cette fonctionnalité permet d'analyser les stocks d'une officine à partir d'un fichier CSV ou Excel.")
     st.write("Les fichiers importés sont transmis aux serveurs hébergeant PharmaSupply AI sur Streamlit Cloud pour un traitement temporaire.")
-    st.warning("Pour cette démonstration publique, utilisez exclusivement des données fictives.")
     st.write("N'importez aucune donnée personnelle concernant des patients, salariés ou clients, ni aucune information commerciale confidentielle.")
     st.write("Les données importées sont destinées uniquement à l'analyse de votre session. Une commande permet d'effacer les données et fichiers accessibles à l'application.")
     st.write("PharmaSupply AI est un outil expérimental d'aide à la décision. Les résultats ne constituent pas des instructions automatiques d'achat et doivent être confrontés aux besoins réels de l'officine et aux informations des fournisseurs.")
