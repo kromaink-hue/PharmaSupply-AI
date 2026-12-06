@@ -1,6 +1,7 @@
-"""Vue privée : stocks uniquement en mémoire de la session Streamlit locale."""
+"""Stocks fictifs publics ou stocks locaux, uniquement en mémoire de session."""
 
 import hashlib
+import os
 
 import pandas as pd
 import streamlit as st
@@ -26,15 +27,58 @@ def _nombre(value, unite=""):
     return "Non renseigné" if value is None else f"{value:,.1f}".replace(",", " ").replace(".", ",") + unite
 
 
+def effacer_donnees():
+    """Effacer l'état privé et les uploads de cette seule session Streamlit."""
+    from streamlit.runtime.scriptrunner import get_script_run_ctx
+    ctx = get_script_run_ctx(suppress_warning=True)
+    if ctx is not None:
+        ctx.uploaded_file_mgr.remove_session_files(ctx.session_id)
+    oublier_session(st.session_state)
+
+
+def confidentialite():
+    st.markdown("### Confidentialité et protection des données — RGPD")
+    st.write("Cette fonctionnalité permet d'analyser les stocks d'une officine à partir d'un fichier CSV ou Excel.")
+    st.write("Les fichiers importés sont transmis aux serveurs hébergeant PharmaSupply AI sur Streamlit Cloud pour un traitement temporaire.")
+    st.write("N'importez aucune donnée personnelle concernant des patients, salariés ou clients, ni aucune information commerciale confidentielle.")
+    st.write("Les données importées sont destinées uniquement à l'analyse de votre session. Une commande permet d'effacer les données et fichiers accessibles à l'application.")
+    st.write("PharmaSupply AI est un outil expérimental d'aide à la décision. Les résultats ne constituent pas des instructions automatiques d'achat et doivent être confrontés aux besoins réels de l'officine et aux informations des fournisseurs.")
+    with st.expander("Notice de confidentialité"):
+        st.markdown("""
+**Finalité :** analyser les couvertures et priorités à partir de stocks et ventes fictifs.
+**Données attendues :** CIP13, nom facultatif, stock, ventes à 30/90 jours, délai fournisseur et commandes en cours. Aucune donnée personnelle attendue.
+
+**Traitement et destinataires techniques :** le navigateur transmet le fichier à Streamlit Cloud. Les calculs sont effectués dans cette session Streamlit ; les stocks ne sont envoyés ni à FastAPI, ni aux modèles IA, ni au RAG. Le backend fournit uniquement les référentiels publics et le contexte national.
+
+**Conservation et effacement :** cette fonction ne crée ni fichier de stocks persistant ni cache partagé. Les lignes importées restent dans l'état de session et l'upload dans le gestionnaire de fichiers en mémoire de Streamlit. « Effacer mes données » supprime ces éléments accessibles à l'application et réinitialise l'import. La durée de vie d'une session déconnectée et les éventuelles copies techniques ou traces de l'hébergeur ne sont pas garanties par ce bouton. Aucune suppression de ces copies n'est promise.
+
+**Contact de confidentialité : [k.romain@ymail.com](mailto:k.romain@ymail.com).** Pour toute question de confidentialité ou demande d'exercice des droits, écrivez à cette adresse.
+
+**Identité juridique du responsable du traitement : à renseigner par l'éditeur avant mise en production.** La base légale applicable, les conditions de sous-traitance et les éventuels transferts hors UE restent à documenter si des données personnelles sont traitées.
+
+**Droits lorsque le RGPD s'applique :** accès, rectification, effacement, limitation et, selon la situation, opposition et portabilité ; retrait du consentement si le traitement repose sur celui-ci ; réclamation auprès de la CNIL. Les demandes peuvent être adressées au contact de confidentialité ci-dessus.
+
+La confirmation ci-dessous rappelle les consignes ; elle n'est pas une preuve de conformité RGPD.
+[Information des personnes — CNIL](https://www.cnil.fr/fr/informer-les-personnes)
+""")
+
+
 def officine():
     if not autorise():
         oublier_session(st.session_state)
         st.info("Mon officine est réservé à l'installation locale. L'import de stocks est désactivé en accès public.")
         return
     st.subheader("Mon officine")
+    public = os.environ.get("PHARMASUPPLY_DEPLOYMENT", "").lower() == "public"
+    if public:
+        confidentialite()
     st.caption("Import privé et temporaire dans cette session. Aucun envoi des stocks à l'API, à Gemma ou au RAG ; aucune commande automatique.")
-    st.button("Effacer mes données de cette session", on_click=oublier_session, args=(st.session_state,))
+    st.button("Effacer mes données", on_click=effacer_donnees)
+    confirme = not public or st.checkbox(
+        "J'ai pris connaissance des consignes de confidentialité et je confirme utiliser uniquement des données fictives.",
+        key="officine_confirmation", on_change=_confirmation_modifiee)
     with st.expander("Préparer mon fichier"):
+        st.write("Les colonnes supplémentaires sont acceptées et ignorées par l'analyse. Seuls les champs reconnus ci-dessous sont utilisés ; n'ajoutez aucune donnée personnelle ou confidentielle.")
         st.write("CSV ou Excel .xlsx, une seule feuille, 5 Mo et 10 000 médicaments maximum. CIP13 et stock obligatoires ; les autres colonnes sont facultatives. Les quantités doivent être exprimées en boîtes de la même présentation. Ne joignez aucune donnée patient.")
         st.write("Ventes : 30 jours prioritaires, sinon 90 jours. Le délai fournisseur est exprimé en jours. Laissez les informations inconnues vides, sans les remplacer par zéro.")
         st.download_button("Télécharger les en-têtes CSV", (";".join(COLONNES) + "\n").encode("utf-8-sig"),
@@ -42,7 +86,9 @@ def officine():
     generation = st.session_state.get("officine_generation", 0)
     upload = st.file_uploader("Importer mes stocks", type=["csv", "xlsx"],
                               key=f"officine_fichier_{generation}", on_change=_nouveau_fichier,
-                              max_upload_size=5)
+                              max_upload_size=5, disabled=not confirme)
+    if not confirme:
+        return
     if upload is None:
         _nouveau_fichier()
         st.info("Importez votre fichier pour calculer les couvertures et les priorités locales.")
@@ -139,3 +185,8 @@ def officine():
         b.button("Voir PharmaSentinel", on_click=ui.ouvrir_page, args=("PharmaSentinel", row["atc3"]))
     dates = ", ".join(sorted({p["date_source"] for p in reference.get("sources", []) if p.get("date_source")}))
     st.caption("Source : Base de données publique des médicaments (BDPM). Dates des fichiers : " + (dates or "indisponibles") + ".")
+
+
+def _confirmation_modifiee():
+    if not st.session_state.get("officine_confirmation"):
+        effacer_donnees()

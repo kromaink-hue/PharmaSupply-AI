@@ -26,10 +26,11 @@ ACTIFS = {"rupture_confirmee", "tension", "risque_rupture", "arret_commercialisa
 
 
 def autorise():
-    """Opt-in local explicite ; une interface publique ou une API distante est exclue."""
+    """Démonstration publique fictive, ou installation locale explicitement activée."""
+    if os.environ.get("PHARMASUPPLY_DEPLOYMENT", "").lower() == "public":
+        return True
     url = urlparse(os.environ.get("PHARMASUPPLY_API_URL", "http://127.0.0.1:8000"))
     return (os.environ.get("PHARMASUPPLY_OFFICINE_LOCAL") == "1"
-            and os.environ.get("PHARMASUPPLY_DEPLOYMENT", "").lower() != "public"
             and url.scheme in {"http", "https"}
             and url.hostname in {"127.0.0.1", "localhost", "::1", "api"}
             and not url.username and not url.password)
@@ -60,11 +61,11 @@ def _excel(contenu):
             if len(workbook.worksheets) != 1:
                 raise ValueError("Utilisez un classeur avec une seule feuille de stocks.")
             sheet = workbook.worksheets[0]
-            if (sheet.max_row or 0) > MAX_LIGNES + 1 or (sheet.max_column or 0) > len(COLONNES):
-                raise ValueError("Limite : 10 000 médicaments et les sept colonnes prévues.")
+            if (sheet.max_row or 0) > MAX_LIGNES + 1:
+                raise ValueError("Limite : 10 000 médicaments.")
             result = []
             for row in sheet.iter_rows():
-                if len(result) > MAX_LIGNES or len(row) > len(COLONNES):
+                if len(result) > MAX_LIGNES:
                     raise ValueError("Classeur trop volumineux.")
                 values = []
                 for cell in row:
@@ -109,8 +110,9 @@ def importer(contenu, nom_fichier):
     if not rows:
         raise ValueError("Le fichier est vide.")
     headers = [_titre(x) for x in rows[0]]
-    if len(headers) != len(set(headers)) or not set(headers) <= set(COLONNES):
-        raise ValueError("Colonnes inconnues ou répétées : utilisez les sept colonnes du modèle, sans données patients.")
+    recognised = [h for h in headers if h in COLONNES]
+    if len(recognised) != len(set(recognised)):
+        raise ValueError("Colonnes d'analyse répétées : utilisez une seule colonne par champ reconnu.")
     if not {"cip13", "stock"} <= set(headers):
         raise ValueError("Les colonnes cip13 et stock sont obligatoires.")
     output, seen = [], set()
@@ -119,7 +121,8 @@ def importer(contenu, nom_fichier):
             continue
         if len(values) != len(headers):
             raise ValueError(f"Ligne {numero} : nombre de colonnes incorrect.")
-        source = dict(zip(headers, values))
+        # Les colonnes supplémentaires ne rejoignent jamais les lignes de session.
+        source = {k: v for k, v in zip(headers, values) if k in COLONNES}
         row = {key: None for key in COLONNES}
         cip = str(source["cip13"]).strip()
         if not re.fullmatch(r"\d{13}", cip) or sum(int(x) * (1 if i % 2 == 0 else 3) for i, x in enumerate(cip)) % 10:

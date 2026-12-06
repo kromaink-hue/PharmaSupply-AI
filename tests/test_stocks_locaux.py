@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from pharmasupply.application.stocks_locaux import analyser, autorise, importer, oublier_session
+from pharmasupply.application.stocks_locaux import COLONNES, analyser, autorise, importer, oublier_session
 
 CIP = "3400949497294"
 CIP2 = "3400930000014"
@@ -94,10 +94,28 @@ def test_import_excel_en_memoire_et_formules_refusees():
 def test_fichiers_inattendus_ou_excessifs_refuses():
     for content, name in [(b"bad", "stock.xlsm"), (b"bad", "stock.xlsx"),
                           (b"x" * (5 * 1024 * 1024 + 1), "stock.csv"),
-                          (f"cip13;stock;patient\n{CIP};1;secret\n".encode(), "stock.csv"),
                           (f"cip13;stock;stock\n{CIP};1;2\n".encode(), "stock.csv")]:
         with pytest.raises(ValueError):
             importer(content, name)
+
+
+@pytest.mark.parametrize("extension", ["csv", "xlsx"])
+def test_colonnes_libres_ignorees_sans_changer_les_calculs(extension):
+    headers = ["libre", "CIP13", "date_export", "stock", "ventes_30j",
+               "delai_fournisseur_jours", "fournisseur", "notes", "libre", ""]
+    values = ["fictif", CIP, "2026-12-05", 10, 60, 7, "fictif", "fictif", "autre", ""]
+    if extension == "csv":
+        data = (";".join(headers) + "\n" + ";".join(map(str, values)) + "\n").encode()
+    else:
+        from openpyxl import Workbook
+        book = Workbook(); book.active.append(headers); book.active.append(values)
+        buffer = io.BytesIO(); book.save(buffer); data = buffer.getvalue()
+    imported = importer(data, "fictif." + extension)
+    assert set(imported[0]) == set(COLONNES)
+    assert not {"libre", "date_export", "fournisseur", "notes"} & set(imported[0])
+    row = analyser(imported, reference(), {})[0]
+    assert row["couverture_jours"] == 5 and row["stock_insuffisant"] is True
+    assert "réapprovisionnement" in row["recommandations"][0]
 
 
 def test_aucun_reseau_ni_disque_et_entrees_non_modifiees():
@@ -123,7 +141,7 @@ def test_isolation_deux_sessions_et_effacement():
 
 @pytest.mark.parametrize("deployment,url,optin,allowed", [
     ("", "http://api:8000", "1", True), ("", "http://localhost:8005", "1", True),
-    ("public", "http://api:8000", "1", False), ("PUBLIC", "http://localhost", "1", False),
+    ("public", "http://api:8000", "1", True), ("PUBLIC", "http://localhost", "1", True),
     ("", "https://api.example.org", "1", False), ("", "http://api:8000", "0", False),
 ])
 def test_verrouillage_public_et_distant(monkeypatch, deployment, url, optin, allowed):
@@ -133,16 +151,16 @@ def test_verrouillage_public_et_distant(monkeypatch, deployment, url, optin, all
     assert autorise() is allowed
 
 
-def test_interface_publique_sans_upload_ni_stock(monkeypatch):
+def test_interface_publique_import_bloque_sans_confirmation(monkeypatch):
     from streamlit.testing.v1 import AppTest
     monkeypatch.setenv("PHARMASUPPLY_DEPLOYMENT", "public")
     monkeypatch.setenv("PHARMASUPPLY_OFFICINE_LOCAL", "1")
     page = AppTest.from_string("from app.officine import officine\nofficine()")
-    page.session_state["officine_lignes"] = [{"secret": "stock privé"}]
     page.run()
-    assert not page.exception and len(page.get("file_uploader")) == 0
-    assert "officine_lignes" not in page.session_state
-    assert len(page.info) == 1
+    assert not page.exception and len(page.get("file_uploader")) == 1
+    assert page.get("file_uploader")[0].proto.disabled
+    assert not page.dataframe
+    assert page.checkbox(key="officine_confirmation").value is False
 
 
 def test_vue_locale_deux_sessions_sans_envoi_inventaire(monkeypatch):
