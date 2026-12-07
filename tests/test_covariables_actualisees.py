@@ -74,6 +74,7 @@ def test_metadonnees_incompatibles_non_injectees(tmp_path, monkeypatch):
     sources = PublicSources(tmp_path)
     monkeypatch.setattr(sources, 'json', lambda *a, **k: ({'resources': []}, {'retrieved_at': '2026-12-07T00:00:00Z'}, None))
     sources.catalogues()
-    assert sources.status['meteo']['statut'] == sources.status['geodair']['statut'] == 'bloque_compatibilite'
+    assert sources.status['meteo']['statut'] == 'controle_quotidien_requis'
+    assert sources.status['geodair']['statut'] == 'bloque_compatibilite'
     assert sources.status['rnsa']['statut'] == sources.status['atmo']['statut'] == 'hors_schema_v1'
     assert all(s['valeurs_injectees'] == 0 for s in sources.status.values())
