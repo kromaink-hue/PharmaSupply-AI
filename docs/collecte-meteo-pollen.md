@@ -79,8 +79,8 @@ soit 1 253 016 valeurs versionnées pour les six taxons et deux indicateurs.
 Estimation du 7 décembre 2026 et prévisions des 8–9 décembre archivées.
 Le test mensuel limité à Agen produit 5 292 séries mensuelles RNSA,
 dont 170 complètes ; leur unité reste à vérifier. L'import initial des
-2 127 classeurs de l'archive publique continue en arrière-plan ; son bilan
-global est écrit à la fin, sans intervention supplémentaire.
+2 127 classeurs de l'archive publique est terminé : dernière mesure le
+27 mai 2024 ; les unités restent à vérifier.
 
 ## Automatisation Windows et traçabilité
 
@@ -94,6 +94,7 @@ et accès Internet requis ; un passage manqué est repris au retour. Aucun mot
 de passe n'est enregistré. La tâche refuse les exécutions simultanées et ne
 change pas les autres tâches de veille. Conserver ce checkout tant qu'elle
 l'utilise. La commande d'installation refuse d'écraser une tâche différente.
+Elle collecte aussi la pollution ; voir [le contrôle Geod'air](collecte-pollution-v1.md).
 Le déclencheur conserve l'heure locale sans décalage UTC fixe, selon le
 [contrat Windows StartBoundary](https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-itrigger-put_startboundary).
 

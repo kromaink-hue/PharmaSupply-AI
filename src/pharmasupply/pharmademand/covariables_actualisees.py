@@ -16,6 +16,7 @@ from pharmasupply.ingestion.sentinelles import BASE, parse_dataset
 from pharmasupply.ingestion.sentinel_histories import weekly_mean
 from pharmasupply.ingestion.school_calendar import ZONES, normalized_intervals, school_days
 from pharmasupply.ingestion.meteo_actualisee import update_weather
+from pharmasupply.ingestion.geodair_actualise import update_pollution
 from pharmasupply.pharmademand.actualisation import prevoir_actuel
 from pharmasupply.pharmademand.donnees_moteur import DataAvailabilityError
 from pharmasupply.pharmademand.moteur import PharmaDemandEngine
@@ -85,7 +86,7 @@ class PublicSources:
         """Découvrir les ressources sélectionnées ; ne pas télécharger les incompatibles."""
         reasons = {
             'meteo': ('controle_quotidien_requis', 'Le connecteur quotidien doit reproduire la V1 figée et documenter les révisions avant toute intégration de mois nouveaux.'),
-            'geodair': ('bloque_compatibilite', 'La V1 utilise des moyennes journalières qualifiées, stations de fond métropolitaines à couverture suffisante, puis moyennes par organisme. Le flux E2 horaire temps réel ne démontre pas une équivalence de validation et d’agrégation.'),
+            'geodair': ('controle_compatibilite_requis', 'La reconstruction E2 doit reproduire les journaliers qualifiés et les deux agrégats V1 avant toute injection.'),
             'rnsa': ('hors_schema_v1', 'Aucune covariable pollen dans le profil essentiel de cet adaptateur ; archives RNSA historiques, aucune actualisation récente présumée.'),
             'atmo': ('hors_schema_v1', 'Indice local modélisé sur trois jours : aucune équivalence avec les mesures historiques RNSA démontrée ; aucune substitution.'),
         }
@@ -241,6 +242,11 @@ def execute(root, output, classe='R06A'):
         weather_ok = weather['statut'].startswith('compatible')
         if weather_ok:
             monthly = pd.concat([monthly, pd.read_parquet(weather['fichier'])], ignore_index=True)
+        pollution = update_pollution(root)
+        collector.status['geodair'] = pollution
+        pollution_ok = bool(pollution.get('raccordement_autorise'))
+        if pollution_ok:
+            monthly = pd.concat([monthly, pd.read_parquet(pollution['fichier'])], ignore_index=True)
         origin = now().tz_convert('Europe/Paris').tz_localize(None).to_period('M').start_time
         start = origin - pd.DateOffset(months=11)
         end = origin + pd.DateOffset(months=6)
@@ -252,14 +258,18 @@ def execute(root, output, classe='R06A'):
         used.to_csv(output / 'observations_actualisees.csv', index=False)
         calendar.to_parquet(output / 'calendrier_actualise.parquet')
         result = prevoir_actuel(engine, reference=reference, classes=[classe], horizons=[1, 3, 6])
-        report['statut'] = ('previsions_partielles_pollution_non_actualisee' if weather_ok
+        report['statut'] = ('previsions_covariables_compatibles_actualisees' if weather_ok and pollution['statut']=='compatible' else
+                           'previsions_partielles_pollution_qualifiee_locale_uniquement' if weather_ok and pollution_ok else
+                           'previsions_partielles_pollution_non_actualisee' if weather_ok
                            else 'previsions_partielles_covariables_environnementales_non_actualisees')
         report['reference'] = reference.isoformat()
         report['sources_utilisees'] = sorted(used.variable.unique().tolist())
         report['manques_contexte'] = {k: int(result.context[k].isna().sum()) for k in engine.data.covariates}
         report['limites'] = [('Météo quotidienne compatible intégrée uniquement après le socle V1 ; révisions historiques consignées.'
                              if weather_ok else 'Météo non actualisée : consulter le bilan de compatibilité.'),
-            'Geod’air E2 non substitué aux agrégats V1. Pollen archivé séparément, hors contrat LoRA.',
+            ('Pollution intégrée depuis les seuls mois autorisés du bilan ; journaliers locaux et E2 distingués dans les provenances.' if pollution_ok
+             else 'Geod’air E2 non substitué aux agrégats V1 : contrôle de compatibilité non satisfait.'),
+            'Pollen archivé séparément, hors contrat LoRA.',
             'Observations inconnues conservées NaN selon le contrat natif, sans imputation.',
             'Historique pharmaceutique inchangé ; retard réel documenté, projection indicative.',
             'La disponibilité des nouvelles données est leur constat actuel, pas une publication historique reconstituée.']

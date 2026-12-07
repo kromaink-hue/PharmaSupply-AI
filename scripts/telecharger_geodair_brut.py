@@ -34,9 +34,21 @@ PUBLIC_INDEX = (
     "https://files.data.gouv.fr/ineris/lcsqa/"
     "concentrations-de-polluants-atmospheriques-reglementes/temps-reel/"
 )
+PUBLIC_OBJECT_BASE = ('https://ineris.s3.rbx.io.cloud.ovh.net/lcsqa/'
+                      'concentrations-de-polluants-atmospheriques-reglementes/temps-reel/')
 API_BASE = "https://www.geodair.fr/api-ext"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TIMEOUT = (20, 60)
+
+
+def public_object_url(index_url: str) -> str:
+    """Même stockage public direct que le collecteur mensuel, identité de l'index conservée."""
+    if not index_url.startswith(PUBLIC_INDEX):
+        raise ValueError('Objet absent de l\'index public Geodair attendu')
+    relative=index_url.removeprefix(PUBLIC_INDEX)
+    if not re.fullmatch(r'\d{4}/FR_E2_\d{4}-\d{2}-\d{2}\.csv',relative):
+        raise ValueError('Chemin E2 public inattendu')
+    return PUBLIC_OBJECT_BASE+relative
 
 
 def now_iso() -> str:

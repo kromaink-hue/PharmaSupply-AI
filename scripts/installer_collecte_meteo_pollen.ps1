@@ -26,4 +26,4 @@ $trigger = New-ScheduledTaskTrigger -Daily -At $startTime
 $trigger.StartBoundary = $startTime.ToString("yyyy-MM-dd'T'HH:mm:ss")
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 2) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 $principal = New-ScheduledTaskPrincipal -UserId ([System.Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
-Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description 'Collecte publique meteo et pollen V1, sans inference. PC allume et session ouverte ; rattrapage au retour.' | Select-Object TaskName,State
+Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description 'Collecte publique meteo, pollution et pollen V1, sans inference. PC allume et session ouverte ; rattrapage au retour.' | Select-Object TaskName,State

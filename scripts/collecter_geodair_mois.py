@@ -1,37 +1,25 @@
-"""Collecte bornee d'un mois public Geod'air, fichiers bruts immuables."""
+"""Collecte publique incrémentale et contrôle des agrégats Geod'air contre la V1."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pandas as pd
-import requests
-
-from telecharger_geodair_brut import already_present, save_response_raw
 
 
 def main():
+    import sys,json
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+    from pharmasupply.ingestion.geodair_actualise import update_pollution
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--mois', required=True, help='AAAA-MM')
+    parser.add_argument('--mois', help='AAAA-MM ; sans argument, depuis le dernier mois V1')
+    parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
-    month = pd.Period(args.mois, freq='M')
-    root = Path(__file__).resolve().parents[1]
-    base = ('https://ineris.s3.rbx.io.cloud.ovh.net/lcsqa/'
-            'concentrations-de-polluants-atmospheriques-reglementes/temps-reel/')
-
-    def download(day):
-        name = f'FR_E2_{day:%Y-%m-%d}.csv'
-        target = root/'data/raw/geodair/temps_reel'/str(day.year)/name
-        if already_present(target):
-            return name
-        url = f'{base}{day.year}/{name}'
-        with requests.Session() as session:
-            response = session.get(url,stream=True,timeout=(15,60))
-            save_response_raw(response,target,url,{'nature':'mesures_horaires_flux_E2','lot':str(month)})
-        return name
-
-    with ThreadPoolExecutor(max_workers=3) as executor:
-        for name in executor.map(download,pd.date_range(month.start_time,month.end_time,freq='D')):
-            print(name,flush=True)
+    month=pd.Period(args.mois,freq='M') if args.mois else None
+    report=update_pollution(args.root,month.start_time if month else None,
+                            month.end_time.normalize() if month else None)
+    summary=['statut','dernier_fichier_public','dernier_fichier','dernier_mois_candidat',
+             'dernier_mois_accepte','mois_actualises','compatible','comparaison','motif','erreur']
+    print(json.dumps({k:report[k] for k in summary if k in report},ensure_ascii=False,indent=2))
+    raise SystemExit(0 if report['statut']=='compatible' else 2)
 
 
 if __name__ == '__main__':
