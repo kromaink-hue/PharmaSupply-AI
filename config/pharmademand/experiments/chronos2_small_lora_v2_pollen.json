@@ -1,0 +1,84 @@
+{
+  "experiment_id": "chronos2-small-lora-v2-pollen27",
+  "status": "preparation_only",
+  "allow_training": false,
+  "allow_production_activation": false,
+  "model_id": "autogluon/chronos-2-small",
+  "model_revision": "ddec01313e50b6bc58ebaa92ede81bc24a3d9f9a",
+  "chronos_commit": "1224fafa91e1ecd6674f5204066b159e40b5e4a1",
+  "known_future_covariates": "inherit_exact_v1_5",
+  "adapter_output_template": "data/processed/chronos_v2_pollen27/futurs_entrainements/fenetre_{context}/v2_pollen_13/adapter",
+  "v1_config": "config/pharmademand/chronos2_small_lora_v1.json",
+  "source_bundle": "data/processed/chronos16_20261108T175836227761Z",
+  "output_root": "data/processed/chronos_v2_pollen27",
+  "profiles": {
+    "v1_reference": "essentielle",
+    "v2_candidate": "v2_pollen_13",
+    "pollen_covariates": [
+      "rnsa__graminee__moyenne_90",
+      "rnsa__betula__moyenne_90",
+      "rnsa__ambrosia__moyenne_90"
+    ]
+  },
+  "classes": "same_16_as_v1",
+  "context_lengths": [12, 24],
+  "primary_context_length": 12,
+  "horizons": [1, 3, 6],
+  "medicam_lag_months": 3,
+  "pollen_monthly_transform": "CSV Total fourni -> station/jour sans conflit -> moyenne station avec couverture >=0.90 et mois clos -> stations equiponderees",
+  "pollen_unit": "native_CSV_Total_physical_unit_unconfirmed",
+  "chronos_transform": "raw_float32_and_native_internal_normalization",
+  "missing_policy": "native_NaN_no_imputation_no_future_pollen",
+  "training": {
+    "initialization": "same_frozen_base_as_v1_not_the_v1_adapter",
+    "cohort": "exact_v1_train_H6_cohort_all_classes_no_pollen_filter",
+    "last_target_month": "2021-12-01",
+    "availability_freeze": "2022-04-30T22:00:00+00:00",
+    "finetune_mode": "lora",
+    "learning_rate": 0.00001,
+    "num_steps": 200,
+    "batch_size": 128,
+    "seed": 42,
+    "prediction_length": 6,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_target_modules": ["self_attention.q", "self_attention.v", "self_attention.k", "self_attention.o", "output_patch_embedding.output_layer"],
+    "cross_learning": false
+  },
+  "validation": {
+    "target_start": "2022-05-01",
+    "target_end": "2023-04-01",
+    "selection_freeze": "2023-08-31T22:00:00+00:00",
+    "all_horizons_same_origins": true
+  },
+  "historical_test": {
+    "first_origin_month": "2023-08-01",
+    "last_target_month": "2024-12-01",
+    "all_horizons_same_origins": true,
+    "no_selection_on_results": true,
+    "independent_unseen_holdout_claim": false
+  },
+  "backtest": {
+    "method": "monthly_rolling_origin_frozen_weights_no_fold_retraining",
+    "pairing_keys": ["atc3", "origin_month", "horizon", "context_length"],
+    "main_cohort": "all_common_pharmaceutical_origins_no_filter_on_pollen_missingness",
+    "coverage_strata": ["all_3_pollen_present_at_origin", "all_3_pollen_complete_over_context"],
+    "future_metrics_only": ["MAE", "WAPE_with_zero_denominator_reported_undefined", "per_ATC3_and_horizon_paired_differences"],
+    "metrics_computed_now": false,
+    "historical_availability": "V1_month_end_convention_not_reconstructed_publication_vintages",
+    "pollen_publication_delay_sensitivity_months": [0, 1]
+  },
+  "required_before_training": [
+    "explicit_training_authorization_and_frozen_protocol",
+    "unchanged_V1_and_base_model_hashes",
+    "reproduce_RNSA_540_monthly_checks_and_freeze_source_hashes",
+    "retain_unconfirmed_physical_unit_label_without_conversion",
+    "same_training_targets_budget_seed_and_class_universe_as_V1",
+    "no_Atmo_substitution_no_future_pollen_no_test_label_selection"
+  ],
+  "required_before_current_operational_use": [
+    "producer_confirmation_of_archive_physical_unit_and_temporal_quantity",
+    "recent_measurements_compatible_with_historical_RNSA_or_separately_validated_domain_transfer",
+    "dedicated_model_validation_and_explicit_deployment_authorization"
+  ]
+}
