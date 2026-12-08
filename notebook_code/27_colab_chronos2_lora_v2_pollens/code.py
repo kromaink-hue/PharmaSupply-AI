@@ -22,12 +22,6 @@ RUN_ID = 'v2_pollen_seed42_01'
 assert RUN_ID.replace('_', '').replace('-', '').isalnum(), 'Identifiant de run simple requis'
 OUTPUT = DRIVE / 'runs' / 'pollen27_20261208T021444125393Z' / RUN_ID
 FENETRES = [12, 24]  # 12 principale ; 24 secondaire, reprise indépendante par fenêtre.
-AUTORISER_GPU = False
-CONFIRMER_ENTRAINEMENT = ''  # Remplacer explicitement par ENTRAINER_V2_COLAB_200.
-REPRENDRE = False
-ANCIEN_RUNTIME_ARRETE = False  # Seulement pour récupérer un verrou après arrêt confirmé.
-LANCER_BACKTEST = False
-EXPORTER_RESULTATS = False
 print('Source privée :', BUNDLE_ZIP.name)
 
 assert BUNDLE_ZIP.is_file(), 'Le ZIP doit être présent dans le panneau Fichiers de Colab (/content)'
@@ -75,35 +69,31 @@ import pandas as pd
 display(pd.read_parquet(BUNDLE / 'data/plan_backtest_apparie.parquet')
         .groupby(['split', 'context_length']).agg(origines=('origin_month', 'nunique'), classes=('atc3', 'nunique'), exemples=('atc3', 'size')))
 
-if AUTORISER_GPU:
-    GPU_CHECK = runner.gpu_check(BUNDLE)
-    print(json.dumps(GPU_CHECK, indent=2))
-else:
-    print('GPU non autorisé : contrôle CUDA non exécuté.')
+GPU_CHECK = runner.gpu_check(BUNDLE)
+print(json.dumps(GPU_CHECK, indent=2))
 
-if AUTORISER_GPU and CONFIRMER_ENTRAINEMENT == runner.TOKEN:
-    RESULTATS_TRAIN = runner.train(BUNDLE, OUTPUT, FENETRES,
-        confirm=CONFIRMER_ENTRAINEMENT, resume=REPRENDRE, recover_lock=ANCIEN_RUNTIME_ARRETE)
-    print(json.dumps(RESULTATS_TRAIN, indent=2))
-else:
-    print('Entraînement désactivé : aucune étape exécutée.')
+RESULTATS_TRAIN = runner.train(
+    BUNDLE, OUTPUT, FENETRES,
+    confirm=runner.TOKEN, resume=True,
+)
+print(json.dumps(RESULTATS_TRAIN, indent=2))
 
-if AUTORISER_GPU and LANCER_BACKTEST:
-    BACKTEST_DIR = Path(runner.evaluate(BUNDLE, OUTPUT, FENETRES))
-    display(pd.read_csv(BACKTEST_DIR / 'metriques.csv'))
-    display(pd.read_csv(BACKTEST_DIR / 'R06A.csv'))
-    from IPython.display import Image, display
-    display(Image(filename=str(BACKTEST_DIR / 'global.png')))
-    display(Image(filename=str(BACKTEST_DIR / 'R06A.png')))
-else:
-    print('Aucune prévision ni métrique calculée.')
+BACKTEST_DIR = Path(runner.evaluate(BUNDLE, OUTPUT, FENETRES))
+SCORES = pd.read_csv(BACKTEST_DIR / 'metriques.csv')
+print('Comparaison globale sur le test historique :')
+display(SCORES[SCORES['split'].eq('test_historique') & SCORES['atc3'].eq('GLOBAL')])
+print('Résultats par classe ATC3, dont R06A :')
+display(SCORES)
+display(pd.read_csv(BACKTEST_DIR / 'R06A.csv'))
+display(pd.read_csv(BACKTEST_DIR / 'metriques_par_couverture.csv'))
+from IPython.display import Image, display
+display(Image(filename=str(BACKTEST_DIR / 'global.png')))
+display(Image(filename=str(BACKTEST_DIR / 'R06A.png')))
+print('Delta V2 moins V1 négatif : erreur plus faible avec pollen sur ce backtest.')
 
-if EXPORTER_RESULTATS:
-    EXPORT_ZIP = Path(runner.export_results(BUNDLE, OUTPUT, FENETRES))
-    print('Export Drive :', EXPORT_ZIP)
-    print('SHA256 :', runner.sha(EXPORT_ZIP))
-    from google.colab import files
-    files.download(str(EXPORT_ZIP))
-    files.download(str(EXPORT_ZIP.with_suffix('.sha256.json')))
-else:
-    print('Export désactivé. La V1 reste inchangée.')
+EXPORT_ZIP = Path(runner.export_results(BUNDLE, OUTPUT, FENETRES))
+print('Export Drive :', EXPORT_ZIP)
+print('SHA256 :', runner.sha(EXPORT_ZIP))
+from google.colab import files
+files.download(str(EXPORT_ZIP))
+files.download(str(EXPORT_ZIP.with_suffix('.sha256.json')))

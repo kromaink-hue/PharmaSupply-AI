@@ -15,29 +15,28 @@ Ni données ni poids ni ZIP ne doivent être publiés sur GitHub.
    Google Drive reste utilisé pour les résultats et les checkpoints uniquement.
 3. Exécuter les cellules de montage, d'intégrité, d'installation et de contrôle
    des données. Redémarrer la session si un ancien module est déjà chargé.
-4. Mettre `AUTORISER_GPU = True` dans la première cellule, la réexécuter puis
-   relancer la cellule de contrôle GPU. Aucune version n'est substituée si
+4. Exécuter la cellule de contrôle GPU. Aucune version n'est substituée si
    le pilote ou les ressources sont incompatibles.
-5. Saisir `CONFIRMER_ENTRAINEMENT = 'ENTRAINER_V2_COLAB_200'`, puis exécuter
-   la cellule d'entraînement. La préparation locale n'a exécuté aucun fit.
-6. Après les 200 étapes de chaque fenêtre, mettre `LANCER_BACKTEST = True`,
-   puis, après revue, `EXPORTER_RESULTATS = True`. Les chemins de sortie sont
-   affichés dans le notebook ; rien n'est activé en production.
+5. Exécuter la cellule d'entraînement : elle démarre directement les 200 étapes
+   V2 pour les contextes 12/24, ou reprend une exécution compatible inachevée.
+6. Exécuter la cellule suivante pour calculer MAE/WAPE et comparer V1/V2,
+   puis la cellule d'export. Aucun interrupteur de lancement n'est à modifier.
+   La V1 n'est pas réentraînée et rien n'est activé en production.
 
-Le JSON source reste un protocole préparé et figé. La confirmation explicite
-dans Colab autorise une nouvelle action GPU séparée, enregistrée dans son
-contrat de run ; elle ne modifie pas la configuration de production.
+Le JSON source reste un protocole préparé et figé. L'exécution de la cellule
+d'entraînement dans Colab déclenche l'action GPU et son contrat de run ; elle
+ne modifie pas la configuration de production. La préparation locale n'a exécuté aucun fit.
 
 ## Reprise
 
-Conserver le même bundle, `RUN_ID`, GPU et versions. Sélectionner `REPRENDRE = True`.
+Conserver le même bundle, `RUN_ID`, GPU et versions, puis relancer la cellule d'entraînement.
 Le dernier checkpoint dont les poids, optimiseur, scheduler, RNG et état Trainer
 sont complets et intègres est repris. Le maximum reste **200 étapes au total**.
 Une fenêtre déjà terminée n'est pas réentraînée. Une coupure au dernier
 checkpoint 200 permet de récupérer l'adaptateur sans nouvel apprentissage.
 
 Un verrou résiduel n'est récupéré qu'après arrêt de l'ancien runtime et
-confirmation `ANCIEN_RUNTIME_ARRETE = True`. Chaque segment écrit dans un
+confirmation de récupération via le runner. Chaque segment écrit dans un
 nouveau répertoire. Il n'est pas promis de reprise bit à bit identique entre
 pilotes CUDA ; un environnement différent est refusé pour le même run.
 

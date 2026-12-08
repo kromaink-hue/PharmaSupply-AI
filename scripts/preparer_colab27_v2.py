@@ -34,6 +34,8 @@ def notebook(bundle_name,bundle_sha,bundle_id):
 
 **Expérimentation rétrospective isolée. V1 inchangée. Aucun entraînement exécuté lors de la préparation locale.**
 
+Exécuter les cellules dans l'ordre : installation, contrôle GPU, entraînement V2, puis calcul des MAE/WAPE et comparaison V1/V2. Aucun interrupteur ni texte de confirmation à modifier.
+
 Profil : dix covariables V1 + GRAMINEE/BETULA/AMBROSIA RNSA (`moyenne_90`), données natives float32, NaN conservés, aucun Atmo ni pollen futur. Les agrégations de référence ont passé 540 contrôles mensuels.
 
 Choisir **Exécution → Modifier le type d'exécution → GPU T4 gratuit**. Ne pas souscrire à Colab Pro ; si aucun GPU gratuit compatible n'est disponible, attendre. Les quotas gratuits ne sont pas garantis.
@@ -63,12 +65,6 @@ RUN_ID = 'v2_pollen_seed42_01'
 assert RUN_ID.replace('_', '').replace('-', '').isalnum(), 'Identifiant de run simple requis'
 OUTPUT = DRIVE / 'runs' / {bundle_id!r} / RUN_ID
 FENETRES = [12, 24]  # 12 principale ; 24 secondaire, reprise indépendante par fenêtre.
-AUTORISER_GPU = False
-CONFIRMER_ENTRAINEMENT = ''  # Remplacer explicitement par ENTRAINER_V2_COLAB_200.
-REPRENDRE = False
-ANCIEN_RUNTIME_ARRETE = False  # Seulement pour récupérer un verrou après arrêt confirmé.
-LANCER_BACKTEST = False
-EXPORTER_RESULTATS = False
 print('Source privée :', BUNDLE_ZIP.name)''')
     md('''## 1. Intégrité avant installation ou exécution
 
@@ -127,57 +123,53 @@ print(json.dumps(CHECKS, indent=2))
 import pandas as pd
 display(pd.read_parquet(BUNDLE / 'data/plan_backtest_apparie.parquet')
         .groupby(['split', 'context_length']).agg(origines=('origin_month', 'nunique'), classes=('atc3', 'nunique'), exemples=('atc3', 'size')))''')
-    md('''## 4. Contrôle GPU explicite avant lancement
+    md('''## 4. Contrôle GPU avant entraînement
 
-Mettre `AUTORISER_GPU = True` dans la première cellule et la réexécuter, puis réexécuter les contrôles nécessaires. Ce contrôle vérifie GPU unique, mémoire, pilote via un minuscule calcul CUDA et versions chargées. Il ne charge pas le modèle et ne l'entraîne pas. Toute incompatibilité arrête l'expérience.''')
-    py('''if AUTORISER_GPU:
-    GPU_CHECK = runner.gpu_check(BUNDLE)
-    print(json.dumps(GPU_CHECK, indent=2))
-else:
-    print('GPU non autorisé : contrôle CUDA non exécuté.')''')
+Cette cellule vérifie le GPU, la mémoire, le pilote CUDA et les versions installées. Sélectionner le GPU T4 gratuit dans les paramètres Colab avant de l'exécuter. Toute incompatibilité est signalée avant le chargement du modèle.''')
+    py('''GPU_CHECK = runner.gpu_check(BUNDLE)
+print(json.dumps(GPU_CHECK, indent=2))''')
     md('''## 5. Nouvel adaptateur V2 : 200 étapes, sans entraînement de V1
 
-Pour démarrer, confirmer `AUTORISER_GPU = True` et saisir exactement `ENTRAINER_V2_COLAB_200` dans `CONFIRMER_ENTRAINEMENT`. La V2 repart du modèle de fond et ne continue pas l'adaptateur V1. Graine 42, learning rate 1e-5, batch natif 128, LoRA rang 8/alpha 16 et mêmes modules que V1.
+Exécuter cette cellule lance directement l'entraînement V2 sur Colab. La V2 repart du modèle de fond et ne continue pas l'adaptateur V1. Graine 42, learning rate 1e-5, batch natif 128, LoRA rang 8/alpha 16 et mêmes modules que V1.
 
 Comme la V1, le modèle final est celui à 200 étapes : aucun early stopping ni choix sur le test. La validation comparée est exécutée après le fit. Le suivi des pertes, des seuls paramètres LoRA entraînables et de la base inchangée est sauvegardé.
 
-Checkpoints complets toutes les 25 étapes : adaptateur, optimiseur, scheduler, RNG et état Trainer, avec empreintes. En cas de coupure, mettre `REPRENDRE = True`. Seul le dernier checkpoint complet et compatible est repris jusqu'à **200 étapes au total**, pas 200 supplémentaires. Une fenêtre terminée est vérifiée puis ignorée. L'environnement doit correspondre ; sinon utiliser un nouvel identifiant de run.
+Checkpoints complets toutes les 25 étapes : adaptateur, optimiseur, scheduler, RNG et état Trainer, avec empreintes. Relancer cette cellule reprend le dernier checkpoint complet et compatible jusqu'à **200 étapes au total**, pas 200 supplémentaires. Une fenêtre terminée est vérifiée puis réutilisée. L'environnement doit correspondre ; sinon utiliser un nouvel identifiant de run.
 
-Si un verrou subsiste, arrêter réellement l'ancien runtime avant de confirmer `ANCIEN_RUNTIME_ARRETE = True`. Chaque segment utilise un dossier unique ; aucune sauvegarde V1 n'est écrasée. La reprise conserve les états, sans promettre une identité bit à bit entre pilotes GPU.''')
-    py('''if AUTORISER_GPU and CONFIRMER_ENTRAINEMENT == runner.TOKEN:
-    RESULTATS_TRAIN = runner.train(BUNDLE, OUTPUT, FENETRES,
-        confirm=CONFIRMER_ENTRAINEMENT, resume=REPRENDRE, recover_lock=ANCIEN_RUNTIME_ARRETE)
-    print(json.dumps(RESULTATS_TRAIN, indent=2))
-else:
-    print('Entraînement désactivé : aucune étape exécutée.')''')
+Si un verrou résiduel est signalé, l'ancien runtime doit être arrêté avant de le récupérer ; un entraînement encore actif n'est jamais ignoré. Chaque segment utilise un dossier unique ; aucune sauvegarde V1 n'est écrasée. La reprise conserve les états, sans promettre une identité bit à bit entre pilotes GPU.''')
+    py('''RESULTATS_TRAIN = runner.train(
+    BUNDLE, OUTPUT, FENETRES,
+    confirm=runner.TOKEN, resume=True,
+)
+print(json.dumps(RESULTATS_TRAIN, indent=2))''')
     md('''## 6. Backtesting V1 / V2 apparié — après entraînement seulement
 
-Mettre `LANCER_BACKTEST = True` et autoriser le GPU après vérification des fins d'entraînement. Les modèles sont évalués à poids figés, sur les mêmes origines/classes/horizons et sur leurs covariables respectives. Les labels du test ne servent à aucun choix d'hyperparamètre.
+Cette cellule calcule les résultats après l'entraînement, en chargeant les adaptateurs V1 et V2 sans modifier leurs poids. Les mêmes origines, classes et horizons sont utilisés. Les fenêtres 12/24 sont les deux configurations prévues ; aucune recherche d'hyperparamètres n'utilise les résultats du test.
 
 Exports : prédictions, erreurs appariées, MAE/WAPE globales et par ATC3, R06A séparé, strates de couverture pollen et graphiques. Un dénominateur WAPE nul donne une valeur indéfinie. Les différences sont descriptives : onze origines et des fenêtres qui se chevauchent ne forment pas 528 observations indépendantes.''')
-    py('''if AUTORISER_GPU and LANCER_BACKTEST:
-    BACKTEST_DIR = Path(runner.evaluate(BUNDLE, OUTPUT, FENETRES))
-    display(pd.read_csv(BACKTEST_DIR / 'metriques.csv'))
-    display(pd.read_csv(BACKTEST_DIR / 'R06A.csv'))
-    from IPython.display import Image, display
-    display(Image(filename=str(BACKTEST_DIR / 'global.png')))
-    display(Image(filename=str(BACKTEST_DIR / 'R06A.png')))
-else:
-    print('Aucune prévision ni métrique calculée.')''')
+    py('''BACKTEST_DIR = Path(runner.evaluate(BUNDLE, OUTPUT, FENETRES))
+SCORES = pd.read_csv(BACKTEST_DIR / 'metriques.csv')
+print('Comparaison globale sur le test historique :')
+display(SCORES[SCORES['split'].eq('test_historique') & SCORES['atc3'].eq('GLOBAL')])
+print('Résultats par classe ATC3, dont R06A :')
+display(SCORES)
+display(pd.read_csv(BACKTEST_DIR / 'R06A.csv'))
+display(pd.read_csv(BACKTEST_DIR / 'metriques_par_couverture.csv'))
+from IPython.display import Image, display
+display(Image(filename=str(BACKTEST_DIR / 'global.png')))
+display(Image(filename=str(BACKTEST_DIR / 'R06A.png')))
+print('Delta V2 moins V1 négatif : erreur plus faible avec pollen sur ce backtest.')''')
     md('''## 7. Export privé vers PharmaSupply AI
 
-Mettre `EXPORTER_RESULTATS = True` après revue. L'export contient les adaptateurs V2, configurations, preuves, journaux et résultats, avec manifeste d'intégrité ; il n'emporte pas les adaptateurs V1 ni les états d'optimiseur.
+Exécuter cette cellule sauvegarde et télécharge l'export : adaptateurs V2, configurations, preuves, journaux et résultats, avec manifeste d'intégrité. Il n'emporte pas les adaptateurs V1 ni les états d'optimiseur.
 
 Télécharger le ZIP et son empreinte. En local, vérifier l'archive avec `runner.safe_extract(...)` puis `runner.verify_tree(...)`, dans un nouveau sous-dossier de `data/processed/chronos_v2_pollen27/imports/`. Il n'y a aucun import automatique dans le pipeline actif ni modification de sa configuration. Une promotion en production nécessite une décision séparée.''')
-    py('''if EXPORTER_RESULTATS:
-    EXPORT_ZIP = Path(runner.export_results(BUNDLE, OUTPUT, FENETRES))
-    print('Export Drive :', EXPORT_ZIP)
-    print('SHA256 :', runner.sha(EXPORT_ZIP))
-    from google.colab import files
-    files.download(str(EXPORT_ZIP))
-    files.download(str(EXPORT_ZIP.with_suffix('.sha256.json')))
-else:
-    print('Export désactivé. La V1 reste inchangée.')''')
+    py('''EXPORT_ZIP = Path(runner.export_results(BUNDLE, OUTPUT, FENETRES))
+print('Export Drive :', EXPORT_ZIP)
+print('SHA256 :', runner.sha(EXPORT_ZIP))
+from google.colab import files
+files.download(str(EXPORT_ZIP))
+files.download(str(EXPORT_ZIP.with_suffix('.sha256.json')))''')
     md('''## Limites conservées
 
 - CSV historiques RNSA jusque décembre 2024, unités physiques non confirmées : aucune conversion en grains/m³ n'est inventée. Le ZIP XLS récemment collecté, arrêté en mai 2024, n'est pas substitué aux CSV d'entraînement.
