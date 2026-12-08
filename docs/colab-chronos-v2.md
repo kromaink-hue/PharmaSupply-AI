@@ -10,7 +10,9 @@ Ni données ni poids ni ZIP ne doivent être publiés sur GitHub.
 ## Lancement gratuit sur Colab
 
 1. Charger le notebook dans Colab et sélectionner un GPU T4 gratuit.
-2. Copier le ZIP dans `Mon Drive/PharmaSupply_AI/colab_v2/`, sous son nom exact.
+2. Déposer le ZIP directement dans le panneau **Fichiers** de Colab (`/content`).
+   Le notebook le reconnaît par son empreinte, même si Colab l'a renommé.
+   Google Drive reste utilisé pour les résultats et les checkpoints uniquement.
 3. Exécuter les cellules de montage, d'intégrité, d'installation et de contrôle
    des données. Redémarrer la session si un ancien module est déjà chargé.
 4. Mettre `AUTORISER_GPU = True` dans la première cellule, la réexécuter puis

@@ -1,11 +1,22 @@
-from google.colab import drive
-drive.mount('/content/drive')
 from pathlib import Path
 import hashlib, json, zipfile, sys, subprocess, os, uuid
+EXPECTED_ZIP_SHA256 = '032e352033ce522ece8dc5a16200418c7e180c79fa203d4f792f3e2f1959f228'
+def trouver_zip_depose(dossier, empreinte_attendue):
+    candidats = sorted(Path(dossier).glob('*.zip'))
+    for fichier in candidats:
+        if not fichier.is_file() or fichier.stat().st_size > 128 * 1024**2:
+            continue
+        with fichier.open('rb') as flux:
+            if hashlib.file_digest(flux, 'sha256').hexdigest() == empreinte_attendue:
+                return fichier
+    raise FileNotFoundError('ZIP attendu absent de /content : utiliser le ZIP du bundle déjà fourni, sans le décompresser. Les autres ZIP ne sont pas utilisés.')
+BUNDLE_ZIP = trouver_zip_depose(Path('/content'), EXPECTED_ZIP_SHA256)
+print('ZIP trouvé dans les fichiers Colab :', BUNDLE_ZIP.name)
+# Google Drive est utilisé uniquement pour les sauvegardes persistantes.
+from google.colab import drive
+drive.mount('/content/drive')
 DRIVE = Path('/content/drive/MyDrive/PharmaSupply_AI/colab_v2')
 DRIVE.mkdir(parents=True, exist_ok=True)
-BUNDLE_ZIP = DRIVE / 'pollen27_20261208T021444125393Z.zip'
-EXPECTED_ZIP_SHA256 = '032e352033ce522ece8dc5a16200418c7e180c79fa203d4f792f3e2f1959f228'
 BUNDLE = Path('/content/pharmasupply_v2') / 'pollen27_20261208T021444125393Z'
 RUN_ID = 'v2_pollen_seed42_01'
 assert RUN_ID.replace('_', '').replace('-', '').isalnum(), 'Identifiant de run simple requis'
@@ -19,7 +30,7 @@ LANCER_BACKTEST = False
 EXPORTER_RESULTATS = False
 print('Source privée :', BUNDLE_ZIP.name)
 
-assert BUNDLE_ZIP.is_file(), f'Déposer le ZIP dans {DRIVE}'
+assert BUNDLE_ZIP.is_file(), 'Le ZIP doit être présent dans le panneau Fichiers de Colab (/content)'
 def digest(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()

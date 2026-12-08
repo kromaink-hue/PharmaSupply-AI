@@ -38,15 +38,26 @@ Profil : dix covariables V1 + GRAMINEE/BETULA/AMBROSIA RNSA (`moyenne_90`), donn
 
 Choisir **Exécution → Modifier le type d'exécution → GPU T4 gratuit**. Ne pas souscrire à Colab Pro ; si aucun GPU gratuit compatible n'est disponible, attendre. Les quotas gratuits ne sont pas garantis.
 
-Copier le ZIP privé dans `Mon Drive/PharmaSupply_AI/colab_v2/`. Ne publier ni bundle ni adaptateurs sur GitHub. Les résultats restent dans Drive sous un nouvel identifiant expérimental.''')
-    py(f'''from google.colab import drive
-drive.mount('/content/drive')
-from pathlib import Path
+Déposer le ZIP privé directement dans le panneau **Fichiers** de Colab (`/content`). Le notebook reconnaît aussi une copie renommée du même ZIP. Ne publier ni bundle ni adaptateurs sur GitHub. Google Drive sert uniquement à conserver les résultats et les checkpoints après une déconnexion.''')
+    py(f'''from pathlib import Path
 import hashlib, json, zipfile, sys, subprocess, os, uuid
+EXPECTED_ZIP_SHA256 = {bundle_sha!r}
+def trouver_zip_depose(dossier, empreinte_attendue):
+    candidats = sorted(Path(dossier).glob('*.zip'))
+    for fichier in candidats:
+        if not fichier.is_file() or fichier.stat().st_size > 128 * 1024**2:
+            continue
+        with fichier.open('rb') as flux:
+            if hashlib.file_digest(flux, 'sha256').hexdigest() == empreinte_attendue:
+                return fichier
+    raise FileNotFoundError('ZIP attendu absent de /content : utiliser le ZIP du bundle déjà fourni, sans le décompresser. Les autres ZIP ne sont pas utilisés.')
+BUNDLE_ZIP = trouver_zip_depose(Path('/content'), EXPECTED_ZIP_SHA256)
+print('ZIP trouvé dans les fichiers Colab :', BUNDLE_ZIP.name)
+# Google Drive est utilisé uniquement pour les sauvegardes persistantes.
+from google.colab import drive
+drive.mount('/content/drive')
 DRIVE = Path('/content/drive/MyDrive/PharmaSupply_AI/colab_v2')
 DRIVE.mkdir(parents=True, exist_ok=True)
-BUNDLE_ZIP = DRIVE / {bundle_name!r}
-EXPECTED_ZIP_SHA256 = {bundle_sha!r}
 BUNDLE = Path('/content/pharmasupply_v2') / {bundle_id!r}
 RUN_ID = 'v2_pollen_seed42_01'
 assert RUN_ID.replace('_', '').replace('-', '').isalnum(), 'Identifiant de run simple requis'
@@ -62,7 +73,7 @@ print('Source privée :', BUNDLE_ZIP.name)''')
     md('''## 1. Intégrité avant installation ou exécution
 
 L'empreinte attendue du ZIP est intégrée à ce notebook. L'extraction refuse les chemins sortants, liens symboliques, doublons, archives excessives ou écrasements. Le manifeste vérifie ensuite chaque fichier, dont les deux adaptateurs V1 copiés en lecture seule.''')
-    py('''assert BUNDLE_ZIP.is_file(), f'Déposer le ZIP dans {DRIVE}'
+    py('''assert BUNDLE_ZIP.is_file(), 'Le ZIP doit être présent dans le panneau Fichiers de Colab (/content)'
 def digest(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()
