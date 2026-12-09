@@ -92,11 +92,15 @@ def conserver_classes():
 
 
 def documentaire_automatique(code, etat):
+    client = runtime()
     cache, lock = affichages_previsions()
     signature = ("sentinel-classe", code, etat["date_reference"], etat["empreinte_sources"])
     with lock:
+        job_id = cache.get(signature)
+        if job_id and client.read(job_id)["statut"] == "echec":
+            del cache[signature]
         if signature not in cache:
-            cache[signature] = runtime().documentaire_classe(code)
+            cache[signature] = client.documentaire_classe(code)
         return cache[signature]
 
 

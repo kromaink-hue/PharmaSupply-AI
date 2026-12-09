@@ -18,6 +18,26 @@ from app.presentation import mois
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@pytest.mark.parametrize("statut", ["echec", "en_cours", "termine"])
+def test_documentaire_cache_relance_uniquement_echec(monkeypatch, statut):
+    import threading
+    from unittest.mock import Mock
+
+    etat = {"date_reference": "2026-12-09", "empreinte_sources": "source"}
+    signature = ("sentinel-classe", "A07D", "2026-12-09", "source")
+    cache = {signature: "ancien"}
+    client = Mock()
+    client.read.return_value = {"statut": statut}
+    client.documentaire_classe.return_value = "nouveau"
+    monkeypatch.setattr(ui, "runtime", lambda: client)
+    monkeypatch.setattr(ui, "affichages_previsions", lambda: (cache, threading.Lock()))
+
+    attendu = "nouveau" if statut == "echec" else "ancien"
+    assert ui.documentaire_automatique("A07D", etat) == attendu
+    assert cache[signature] == attendu
+    assert client.documentaire_classe.call_count == int(statut == "echec")
+
+
 class ManagerInterface:
     def __init__(self, folder):
         self.calls = []

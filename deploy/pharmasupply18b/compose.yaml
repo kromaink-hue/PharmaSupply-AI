@@ -10,6 +10,7 @@ services:
       PHARMASUPPLY_AUTOMATION_18B: /auto
     volumes:
       - ${PHARMASUPPLY_18B_DATA:?}/data:/workspace/data:ro
+      - ${PHARMASUPPLY_18B_DATA:?}/models:/workspace/models:ro
       - ${PHARMASUPPLY_18B_RUN:?}/jobs:/workspace/data/processed/application24/jobs
       - ${PHARMASUPPLY_18B_RUN:?}/runtime:/workspace/data/processed/application24/runtime
       - ${PHARMASUPPLY_18B_RUN:?}/sources:/feeds:ro
