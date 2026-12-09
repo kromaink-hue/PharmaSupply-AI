@@ -56,7 +56,19 @@ def prevoir(root, params, destination):
     start = time.perf_counter()
     if params.get("mode") == "actuel":
         from pharmasupply.pharmademand.actualisation import prevoir_actuel
-        result = prevoir_actuel(engine, params["date_reference"], params["classes"], params["horizons"])
+        effective_reference = params['date_reference']
+        if os.environ.get('PHARMASUPPLY_MONTHLY_SNAPSHOT'):
+            from pharmasupply.pharmademand.actualisation import date_paris
+            from pharmasupply.pharmademand.alimentation18b import apply_snapshot
+            current = date_paris()
+            if params['date_reference'] == current.date().isoformat():
+                effective_reference = current
+            apply_snapshot(engine, params.get('source_snapshot',os.environ['PHARMASUPPLY_MONTHLY_SNAPSHOT']), effective_reference)
+        result = prevoir_actuel(engine, effective_reference, params["classes"], params["horizons"])
+        if hasattr(engine, 'monthly_sources'):
+            from pharmasupply.pharmademand.alimentation18b import source_table
+            result.provenance['alimentation_mensuelle'] = engine.monthly_sources
+            result.provenance['fraicheur'] = source_table(engine, result.context)
     else:
         result = engine.forecast(params["origine"], params["classes"], params["horizons"])
     output = Path(destination) / "prevision"

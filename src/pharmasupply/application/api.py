@@ -139,8 +139,24 @@ def create_app(root=ROOT, manager=None):
         from pharmasupply.application.liaison import actualite
         return actualite(root)
 
+    @app.get('/v1/alimentation',dependencies=protected)
+    def alimentation_status():
+        from pharmasupply.pharmademand.automatisation18b import active_folder,public_status
+        if not active_folder():
+            return {'automatic':False}
+        return public_status(root,app.state.manager)
+
     @app.post("/v1/previsions/actuelles", status_code=202, response_model=Tache, dependencies=protected)
     def forecast_now(body: PrevisionActuelle):
+        from pharmasupply.pharmademand.automatisation18b import active_folder,ensure_forecasts
+        if active_folder():
+            from pharmasupply.referentiels.atc3 import NOMS
+            if not set(body.classes)<=set(NOMS):
+                raise HTTPException(422,'Classe ATC3 indisponible.')
+            try:
+                return ensure_forecasts(root,app.state.manager)
+            except (OSError,ValueError) as error:
+                raise HTTPException(503,'Snapshot qualifié indisponible ; consulter l’état de l’alimentation.') from error
         from pharmasupply.application.liaison import actualite
         try:
             state = actualite(root, body.classes)

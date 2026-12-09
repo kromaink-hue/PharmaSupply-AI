@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -16,10 +17,17 @@ from pharmasupply.referentiels.bdpm import POINTER, contexte
 def empreinte_sources(root, previsions_seules=False):
     root = Path(root)
     config = EngineConfig.load(root)
+    from pharmasupply.pharmademand.automatisation18b import active_folder, read_optional, current_signature
+    auto=active_folder()
+    if previsions_seules and auto:
+        pointer=read_optional(auto/'current.json')
+        return current_signature(pointer) if pointer else 'snapshot_indisponible'
     paths = [config.path("data_path"), config.path("calendar_path")]
+    if os.environ.get('PHARMASUPPLY_MONTHLY_SNAPSHOT'):
+        paths.append(Path(os.environ['PHARMASUPPLY_MONTHLY_SNAPSHOT']))
     if not previsions_seules:
         paths += [root / "data/metadata/pharmasentinel_veille23_courant.json", root / POINTER]
-    values = [(str(p.relative_to(root)), p.stat().st_mtime_ns, p.stat().st_size) for p in paths if p.exists()]
+    values = [(str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in paths if p.exists()]
     return hashlib.sha256(json.dumps([PROTOCOL, config.file_sha256, values], sort_keys=True).encode()).hexdigest()
 
 

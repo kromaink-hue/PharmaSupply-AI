@@ -89,6 +89,10 @@ def preparer(engine, reference=None, classes=None, horizons=None):
     for code in classes:
         series = data.series.loc[code]
         available = (series.index + pd.offsets.MonthBegin(c["medicam_lag"] + 1)).tz_localize("Europe/Paris") <= date
+        if hasattr(engine,'pharma_availability'):
+            first_seen=engine.pharma_availability
+            mask=first_seen.loc[code].reindex(series.index) if code in first_seen.index.get_level_values(0) else pd.Series(index=series.index,dtype='datetime64[ns, UTC]')
+            available &= (mask.isna() | mask.le(date.tz_convert('UTC'))).to_numpy()
         known = series.loc[available & series.nombre_boites.notna()]
         if known.empty:
             raise DataAvailabilityError("Historique de consommation indisponible.")
