@@ -2,8 +2,8 @@
   {
     "etape": "01_analyse_medicam",
     "notebook": "01_analyse_medicam.ipynb",
-    "source_sha256": "f278c9da088472c83378afc7426fb27bca7b8b05db29f550bfa5b6f54d516cf6",
-    "code_sha256": "5a58c979c7e09cb88926f92b334861984c56b70e48a2aaf923103f91698e4fac",
+    "source_sha256": "7c8f1a7376a9ecdfe67472cf5afc8ee5caf84caccdfca722c06929675914d431",
+    "code_sha256": "99f9540d8e5af8c5b466f7b4264293c4e0c42b764693d597b1ea2d504f21a04e",
     "cellules_code": 31
   },
   {
@@ -107,7 +107,7 @@
   {
     "etape": "16_finetuning_chronos2_small",
     "notebook": "16_finetuning_chronos2_small.ipynb",
-    "source_sha256": "34a4a7d02343ec9e0bc720dcd406b2b35df6bff99eafd881211dfc6ad276ffb3",
+    "source_sha256": "2fd2cd940236207fe71e0518023b88f8521614deccd68862cd95b1a39e23401e",
     "code_sha256": "a95f8ad4a33a3f61b699854b15ef92fae61c8175b6a182ef49a75fcd3c9893bb",
     "cellules_code": 13
   },
@@ -121,23 +121,23 @@
   {
     "etape": "18_moteur_pharmademand_v1",
     "notebook": "18_moteur_pharmademand_v1.ipynb",
-    "source_sha256": "df780bda048ad35308b8b53163ee883120e93d79b94cfae1ea8c631bff1a1c11",
+    "source_sha256": "7a0b072c649d1a1a761ddbefb7af51afee032e8917894f4fbaeb3a12333687f1",
     "code_sha256": "0f4dd3d50e4da5e2095967dfd4eaaa7c22bfa150e874f0c1945bb4f7fc06c003",
     "cellules_code": 16
   },
   {
     "etape": "18b_moteur_alimente_pharmasupply_ai",
     "notebook": "18b_moteur_alimente_pharmasupply_ai.ipynb",
-    "source_sha256": "9bb674fdc3a1d5621e00f904789eee7a318df2b7a5e8ae1ca65f1e912886c519",
-    "code_sha256": "fa078d35edf327fa1451c27b29527e30d8015fc53bbae87a624d06e5b4eb4810",
-    "cellules_code": 23
+    "source_sha256": "5d5e80543fc30dc642c3807ec2b1b26d79dfda70c8b272dd3687535e41d40fb5",
+    "code_sha256": "1a4b5b99dae8ec16e398f820f5722684c3544e2b4ff8c25c1d83ad8d7b85f7f7",
+    "cellules_code": 11
   },
   {
     "etape": "18c_ci_cd_deploiement",
     "notebook": "18c_ci_cd_deploiement.ipynb",
-    "source_sha256": "292a0d33ec2fbfd90ca9526d447b7ea98437f274a488ef0aff353097ddfc3e89",
-    "code_sha256": "46d3632b448bf5b675e2a3d33620290bc1515ac4a50bd39038e2c5b6d9c08c93",
-    "cellules_code": 26
+    "source_sha256": "6c306d5ff3b230872bc7155bec592619fe5f5a16f88c2b6244ea81169955e9c6",
+    "code_sha256": "eaa33c4c933e066f502b412412ec0836b704422c642d221af99f7ef4af5cfeb4",
+    "cellules_code": 10
   },
   {
     "etape": "19_exploration_corpus_pharmasentinel",
@@ -177,9 +177,9 @@
   {
     "etape": "24_application_locale_pharmasupply",
     "notebook": "24_application_locale_pharmasupply.ipynb",
-    "source_sha256": "b1ad0c5f4ec56659f2d19bada94947d2ca8a01f2f5856d4826e13b82c390c58c",
-    "code_sha256": "402118def66433b275a195c32033f8769f4d079e9f6c2d83b33799db29530ba8",
-    "cellules_code": 17
+    "source_sha256": "2e282721a7ad6f9f1ebc91ffb4e378fbbd0b7f0dbcf56ca77cce8009ed927812",
+    "code_sha256": "ceb474a8fb685b136c079e91c23ea59d6f20731c45a0c5a3fb12bf10fed7a1d3",
+    "cellules_code": 14
   },
   {
     "etape": "25_docker_deploiement_pharmasupply",

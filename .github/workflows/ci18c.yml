@@ -2,7 +2,7 @@ name: PharmaSupply AI - CI 18c
 
 on:
   push:
-    branches: [feat/connexion-api-moteur-v1, feat/refactor-publication-finale]
+    branches: [main, feat/connexion-api-moteur-v1, feat/refactor-publication-finale]
   pull_request:
     branches: [main]
   workflow_dispatch:
