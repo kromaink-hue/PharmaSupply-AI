@@ -418,7 +418,9 @@ def resultats_demand():
     forecasts = forecasts.loc[forecasts.atc3.isin(chosen)].copy()
     expected = {x["horizon"]: x["mois_cible"] for x in etat["echeances"]}
     if any(
-        row.mois_cible != expected[row.horizon] or row.date_reference != etat["date_reference"]
+        row.mois_cible != expected[row.horizon]
+        or row.date_reference[:7] != etat["origine"]
+        or row.date_reference > etat["date_reference"]
         for row in forecasts.itertuples()
     ):
         st.error(

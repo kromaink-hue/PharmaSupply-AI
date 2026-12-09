@@ -18,6 +18,49 @@ from app.presentation import mois
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@pytest.mark.parametrize("date_calcul,premier_mois,accepte", [
+    ("2026-12-09", "2027-01", True),
+    ("2026-11-30", "2027-01", False),
+    ("2026-12-11", "2027-01", False),
+    ("2026-12-09", "2027-02", False),
+])
+def test_previsions_changement_de_jour(monkeypatch, date_calcul, premier_mois, accepte):
+    from unittest.mock import Mock
+
+    etat = {**echeances("2026-12-10"), "empreinte_sources": "source"}
+    previsions = [{
+        "atc3": "C09A", "horizon": horizon, "mois_cible": cible,
+        "date_reference": date_calcul, "prevision_boites": 1000,
+        "p10": 900, "p90": 1100, "derniere_consommation_connue": "2026-07",
+    } for horizon, cible in [(1, premier_mois), (3, "2027-03"), (6, "2027-06")]]
+    client = Mock(url="fixture")
+    client.actualite.return_value = etat
+    client.read.return_value = {
+        "statut": "termine", "parametres": {"origine": "2026-12"},
+        "resultat": {"repli": False},
+    }
+    client.result.return_value = {
+        "previsions": previsions,
+        "historique": [{"atc3": "C09A", "periode": "2026-01-01", "nombre_boites": 1000}],
+        "provenance": {"cree_le_utc": date_calcul},
+    }
+    monkeypatch.setattr(ui, "runtime", lambda: client)
+    monkeypatch.setattr(ui, "prevision_automatique", lambda *args: "job")
+    monkeypatch.setattr(ui, "documentaire_automatique", lambda *args: "documentaire")
+    monkeypatch.setattr(ui, "conclusion_classe", lambda *args: None)
+    interface = AppTest.from_string(
+        "import streamlit as st\nfrom front.ui import resultats_demand\n"
+        "st.session_state.classes_selectionnees = ['C09A']\nresultats_demand()"
+    ).run()
+
+    assert not interface.exception
+    assert bool(interface.error) is not accepte
+    assert previsions[0]["date_reference"] == date_calcul
+    if accepte:
+        assert len(interface.get("plotly_chart")) == 1
+        assert any("09/12/2026" in caption.value for caption in interface.caption)
+
+
 @pytest.mark.parametrize("statut", ["echec", "en_cours", "termine"])
 def test_documentaire_cache_relance_uniquement_echec(monkeypatch, statut):
     import threading
