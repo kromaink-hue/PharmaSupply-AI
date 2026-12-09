@@ -1,0 +1,35 @@
+name: pharmasupply-ai18b
+services:
+  api:
+    image: pharmasupply-ai18b:local
+    init: true
+    restart: unless-stopped
+    ports: ["127.0.0.1:8018:8000"]
+    environment:
+      PHARMASUPPLY_MONTHLY_SNAPSHOT: /auto/current.json
+      PHARMASUPPLY_AUTOMATION_18B: /auto
+    volumes:
+      - ${PHARMASUPPLY_18B_DATA:?}/data:/workspace/data:ro
+      - ${PHARMASUPPLY_18B_RUN:?}/jobs:/workspace/data/processed/application24/jobs
+      - ${PHARMASUPPLY_18B_RUN:?}/runtime:/workspace/data/processed/application24/runtime
+      - ${PHARMASUPPLY_18B_RUN:?}/sources:/feeds:ro
+      - ${PHARMASUPPLY_18B_RUN:?}/automation:/auto
+      - ${PHARMASUPPLY_18B_RUN:?}/state:/state
+      - ${PHARMASUPPLY_18B_HF_CACHE:?}:/cache/huggingface:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  interface:
+    image: pharmasupply-ai18b:local
+    init: true
+    restart: unless-stopped
+    command: ["python", "-m", "streamlit", "run", "app/pharmasupply18b.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+    environment:
+      PHARMASUPPLY_API_URL: http://api:8000
+    volumes:
+      - ${PHARMASUPPLY_18B_RUN:?}/state:/state:ro
+    ports: ["127.0.0.1:8518:8501"]
+    depends_on:
+      api: {condition: service_healthy}

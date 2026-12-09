@@ -1,0 +1,212 @@
+[
+  {
+    "etape": "01_analyse_medicam",
+    "notebook": "01_analyse_medicam.ipynb",
+    "source_sha256": "455aee1fd316310f8abb10d5f0614f190148138099d2108c16186d488a805fd8",
+    "code_sha256": "9275e96d0ad0d57427c064f4fbc3014c264f3baf3f9b1c72c241745ea9ae541d",
+    "cellules_code": 31
+  },
+  {
+    "etape": "02_analyse_exploratoire_medicam",
+    "notebook": "02_analyse_exploratoire_medicam.ipynb",
+    "source_sha256": "6fb47708cf8cce65d16effeba4355c4d39e4c3ce24f318e1b93d39c374549f9d",
+    "code_sha256": "246c67db5f46dfdfea5ebe8a632a947d0dd7b3a7fde811f5223521efa49f677b",
+    "cellules_code": 22
+  },
+  {
+    "etape": "03_preparation_sentinelles",
+    "notebook": "03_preparation_sentinelles.ipynb",
+    "source_sha256": "6356b94cd7f7148b264acb11f71d95668fbb512400cbb7c43f4d6525565d3d82",
+    "code_sha256": "7a039b5b2fef1f86b925093a41166caf99aeda5101c5a944066c02bb1ffcde4f",
+    "cellules_code": 12
+  },
+  {
+    "etape": "04_preparation_calendriers",
+    "notebook": "04_preparation_calendriers.ipynb",
+    "source_sha256": "4d47504f3150d1e52bd2331096d349df7b67da74e1e0049ac36ac8656705074d",
+    "code_sha256": "c3d3d988e596b79a84b608e70a0a5d6889020857b1d0c67965279905452ca50b",
+    "cellules_code": 9
+  },
+  {
+    "etape": "05_eda_meteo_france",
+    "notebook": "05_eda_meteo_france.ipynb",
+    "source_sha256": "76129bbd414a1fe04806715794a6b2520a0b569ee195fa70a1e3a691562b366b",
+    "code_sha256": "8b6df6e63edab1774cca39f316715df4d9ed47713381ab87fddba039cd753313",
+    "cellules_code": 11
+  },
+  {
+    "etape": "06_eda_spf_odisse",
+    "notebook": "06_eda_spf_odisse.ipynb",
+    "source_sha256": "fbd8a0dc453b5a04a77d2a60d810a709cfff778fbc5a0e1cc12c8ad54dbac989",
+    "code_sha256": "6704f2155e6d0c6c01fe363f6d38d7bcba9a4d6bee029e9d59cd30e4998a2a0d",
+    "cellules_code": 13
+  },
+  {
+    "etape": "07_eda_geodair",
+    "notebook": "07_eda_geodair.ipynb",
+    "source_sha256": "47303d1117e76292b3d1e68d5dd4e1a7e4ba5567e173e17c30a28ee5361b323c",
+    "code_sha256": "2517cdaeefc89776c8545144d865bc0e7a6afc6e438c1afe4ff62c53abef4005",
+    "cellules_code": 13
+  },
+  {
+    "etape": "08_eda_rnsa_pollens_moisissures",
+    "notebook": "08_eda_rnsa_pollens_moisissures.ipynb",
+    "source_sha256": "df467f4b265a1aa7a213fa23172dd437b7f48b213f84ca672a86dd3b08ff6f6d",
+    "code_sha256": "db40a3b7d16b3ec0c81dbc75d35d4284fac15b41633c17c4484055a9eaf68401",
+    "cellules_code": 11
+  },
+  {
+    "etape": "09_consolidation_donnees",
+    "notebook": "09_consolidation_donnees.ipynb",
+    "source_sha256": "dfdc39d79a74ef6719b5c6d8a182b843731f387be8489c099e324ba1a062e16e",
+    "code_sha256": "7f7f584b688780d308fe59a090494633ee775adfbba5b9ee19617b3a4b1a1bd6",
+    "cellules_code": 11
+  },
+  {
+    "etape": "10_preparation_donnees_modeles",
+    "notebook": "10_preparation_donnees_modeles.ipynb",
+    "source_sha256": "54a7e956024e7e81190cd63c3573b426e39bdf323ff6b68edb0155bba81b8081",
+    "code_sha256": "1daf290a0c123861fa2a4465766f23a268c451454ad8d3ca82d5db16cd6d273e",
+    "cellules_code": 11
+  },
+  {
+    "etape": "11_premiers_modeles_prevision",
+    "notebook": "11_premiers_modeles_prevision.ipynb",
+    "source_sha256": "b814a75ef67dcdd64047428af6715f25e3227bc94949cc5f32606594f7e89ea8",
+    "code_sha256": "cd929c981990277793d373067f7e1cb3325f07b999d38b5ea29af9969f352d2d",
+    "cellules_code": 10
+  },
+  {
+    "etape": "12_entrainement_gru_base",
+    "notebook": "12_entrainement_gru_base.ipynb",
+    "source_sha256": "34b538020007ad56a2c0968d8bdd7f769426940913c91b6ea49a72924686182a",
+    "code_sha256": "926b1aa7bd039e1d0e34e8854501899e8402c0e632987fc4482228e744182da6",
+    "cellules_code": 11
+  },
+  {
+    "etape": "13_experimentation_architectures_gru",
+    "notebook": "13_experimentation_architectures_gru.ipynb",
+    "source_sha256": "0f20f4c3f462983f62d8efb2ea26a07928ea813b7a347c180a06db70dbd0a9c6",
+    "code_sha256": "e423ea84dc13ff0f604f33cb2211ecb1c2b538d62493e25a04255a51da2e151f",
+    "cellules_code": 5
+  },
+  {
+    "etape": "14_experimentation_architectures_mlp",
+    "notebook": "14_experimentation_architectures_mlp.ipynb",
+    "source_sha256": "3aa436f9eae6fbb42a130740c4c5c1bce40f232d33f22a26d00c123e13598c41",
+    "code_sha256": "8687c9c0efe7f5bfc086dccf287f76db9d9a04770b458e6a1915d9f1a6e2c25a",
+    "cellules_code": 5
+  },
+  {
+    "etape": "15_optimisation_hyperparametres_gru",
+    "notebook": "15_optimisation_hyperparametres_gru.ipynb",
+    "source_sha256": "38bf567caf7177e8e863c5a54b00eb8564ebd875a7ce6dc1e9fc79b1d7fb14c2",
+    "code_sha256": "d204062082bbb9a24782414e3cf2686662d3132fe2730bba1e7bcf3a7c1af8c8",
+    "cellules_code": 5
+  },
+  {
+    "etape": "16_finetuning_chronos2_small",
+    "notebook": "16_finetuning_chronos2_small.ipynb",
+    "source_sha256": "2fd2cd940236207fe71e0518023b88f8521614deccd68862cd95b1a39e23401e",
+    "code_sha256": "a95f8ad4a33a3f61b699854b15ef92fae61c8175b6a182ef49a75fcd3c9893bb",
+    "cellules_code": 13
+  },
+  {
+    "etape": "17_evaluation_finale_modeles",
+    "notebook": "17_evaluation_finale_modeles.ipynb",
+    "source_sha256": "042687fbcec51b613483f3dcf2f80a01b6ee466aae885b5f97ab96158ac79ec7",
+    "code_sha256": "df675cd0c387299aef62593725f636731ed7e1142406e2373f3670569e54096b",
+    "cellules_code": 6
+  },
+  {
+    "etape": "18_moteur_pharmademand_v1",
+    "notebook": "18_moteur_pharmademand_v1.ipynb",
+    "source_sha256": "7a0b072c649d1a1a761ddbefb7af51afee032e8917894f4fbaeb3a12333687f1",
+    "code_sha256": "0f4dd3d50e4da5e2095967dfd4eaaa7c22bfa150e874f0c1945bb4f7fc06c003",
+    "cellules_code": 16
+  },
+  {
+    "etape": "18b_moteur_alimente_pharmasupply_ai",
+    "notebook": "18b_moteur_alimente_pharmasupply_ai.ipynb",
+    "source_sha256": "5d5e80543fc30dc642c3807ec2b1b26d79dfda70c8b272dd3687535e41d40fb5",
+    "code_sha256": "1a4b5b99dae8ec16e398f820f5722684c3544e2b4ff8c25c1d83ad8d7b85f7f7",
+    "cellules_code": 11
+  },
+  {
+    "etape": "18c_ci_cd_deploiement",
+    "notebook": "18c_ci_cd_deploiement.ipynb",
+    "source_sha256": "6c306d5ff3b230872bc7155bec592619fe5f5a16f88c2b6244ea81169955e9c6",
+    "code_sha256": "eaa33c4c933e066f502b412412ec0836b704422c642d221af99f7ef4af5cfeb4",
+    "cellules_code": 10
+  },
+  {
+    "etape": "19_exploration_corpus_pharmasentinel",
+    "notebook": "19_exploration_corpus_pharmasentinel.ipynb",
+    "source_sha256": "8284de05c54c295cbd5052396abf781d95f2398b0adf9dfdd030e45b1522634b",
+    "code_sha256": "ec02f86b5d1b81c67585e1d66ca8458115b62b584ca6276d8be01375755643c0",
+    "cellules_code": 9
+  },
+  {
+    "etape": "20_recherche_rag_pharmasentinel",
+    "notebook": "20_recherche_rag_pharmasentinel.ipynb",
+    "source_sha256": "18ec00f580e92aabad246b4e703b34e7e2c90c4de5fb8bd662cd51f2651db960",
+    "code_sha256": "87aa86b5b812886b6d6cecb596424b8a75775d8ea1d915e7eff8d3188c6d8a1f",
+    "cellules_code": 11
+  },
+  {
+    "etape": "21_gemma_rag_pharmasentinel",
+    "notebook": "21_gemma_rag_pharmasentinel.ipynb",
+    "source_sha256": "e82fe4ec5836222893458d1b273dc1783f41d6c196488c2dd766cb239629fb1b",
+    "code_sha256": "688dea12835bc5537fcc67a130837b8c3f871677c823f081c82334c833ccbfa1",
+    "cellules_code": 8
+  },
+  {
+    "etape": "21b_comparaison_rag_v1_v2",
+    "notebook": "21b_comparaison_rag_v1_v2.ipynb",
+    "source_sha256": "069084e4c1459284623bccac91a4577b78f45829f0aa659f13c5b60685109769",
+    "code_sha256": "e8270a83c57f3a611f0b26554963913c691fd6f92e56abb6bdde7b5eaf855be0",
+    "cellules_code": 5
+  },
+  {
+    "etape": "23_veille_automatique_publications_sanitaires",
+    "notebook": "23_veille_automatique_publications_sanitaires.ipynb",
+    "source_sha256": "d22253f65080469fb146d3f3541581be925b73fd8a38f70c98cc3e5f26da90e4",
+    "code_sha256": "1c8596c80c4291cd7c28c4d32d9618969fc96fffca36bffe8b9c8244d5a5d240",
+    "cellules_code": 11
+  },
+  {
+    "etape": "24_application_locale_pharmasupply",
+    "notebook": "24_application_locale_pharmasupply.ipynb",
+    "source_sha256": "2e282721a7ad6f9f1ebc91ffb4e378fbbd0b7f0dbcf56ca77cce8009ed927812",
+    "code_sha256": "ceb474a8fb685b136c079e91c23ea59d6f20731c45a0c5a3fb12bf10fed7a1d3",
+    "cellules_code": 14
+  },
+  {
+    "etape": "25_docker_deploiement_pharmasupply",
+    "notebook": "25_docker_deploiement_pharmasupply.ipynb",
+    "source_sha256": "41ddb12a897da036e6e1acff49768a5105e0912f52d5f8f80a8d1f7e9ecf4807",
+    "code_sha256": "48c9ac3de4ceb33b72546387259c3fc4fea153a0f1990e8f34333e3aafbaa30b",
+    "cellules_code": 16
+  },
+  {
+    "etape": "27_colab_chronos2_lora_v2_pollens",
+    "notebook": "27_colab_chronos2_lora_v2_pollens.ipynb",
+    "source_sha256": "353fc956a82b15648316db55abd472121ad89afbe0e128e8a9bab76bf862cb5d",
+    "code_sha256": "65656fec6fec05d8befaf4ce0a988cf0b1c415e50447ae369c05e0630c476056",
+    "cellules_code": 8
+  },
+  {
+    "etape": "28_comparaison_chronos_v1_v2_pollens",
+    "notebook": "28_comparaison_chronos_v1_v2_pollens.ipynb",
+    "source_sha256": "fcfa7e7b2806ccecf01826a035e5173269383ab8d4bb2fd5f78b2f8b86b317a4",
+    "code_sha256": "3bfb6331b81a2c5f6375304b01133d0ed444e7c4d0413522cea17d792c0d6648",
+    "cellules_code": 6
+  },
+  {
+    "etape": "29_robustesse_chronos_v2_pollens",
+    "notebook": "29_robustesse_chronos_v2_pollens.ipynb",
+    "source_sha256": "bef78e9c27775f1fcc04d5eef92df9ca98961738c1a16652f21b47bd2d86104c",
+    "code_sha256": "5f8fbbd1ae0e08facaf4018c8ad359a66104ca3c6afb81c07e09de47edce9cd2",
+    "cellules_code": 6
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "maximum_daily_delta_ug_m3": 0.5,
+  "require_same_station_days": true,
+  "preserve_frozen_v1": true,
+  "label": "E2 provisoire accepté sous tolérance opérationnelle explicite ; équivalence exacte V1 non atteinte"
+}

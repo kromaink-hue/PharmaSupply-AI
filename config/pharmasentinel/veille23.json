@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "base_corpus_pointer": "data/metadata/pharmasentinel_corpus19_export_courant.json",
+  "base_index_path": "data/processed/pharmasentinel/rag21_index_v2",
+  "pointer_path": "data/metadata/pharmasentinel_veille23_courant.json",
+  "output_path": "data/processed/pharmasentinel/veille23",
+  "raw_path": "data/raw/pharmasentinel_veille23",
+  "pages_ansm": 2,
+  "pages_spf": 1,
+  "include_medicine_sheets": false,
+  "include_previous_year": false,
+  "pause_seconds": 0.6,
+  "timeout_seconds": 35,
+  "retries": 2,
+  "spf_queries": ["Infections respiratoires aiguës", "OSCOUR", "SOS Médecins", "bronchiolite", "grippe"],
+  "description": "Veille ciblée sur les premières pages triées par date, pas une collecte historique exhaustive. Toutes les URL découvertes dans ce périmètre sont traitées, y compris celles déjà connues."
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "engine_id": "pharmademand-chronos2-small",
+  "engine_version": "1.0.0",
+  "model_id": "autogluon/chronos-2-small",
+  "model_revision": "ddec01313e50b6bc58ebaa92ede81bc24a3d9f9a",
+  "chronos_commit": "1224fafa91e1ecd6674f5204066b159e40b5e4a1",
+  "adapter_version": "LoRA-V1",
+  "adapter_path": "data/processed/chronos16_20261108T175836227761Z/execution_gpu/fenetre_12/adaptation/adapter",
+  "adapter_hashes": {
+    "adapter_config.json": "5b79b2bd6edf5182ad51ae8942d2ce27ba03ddff98f5fbf2f5bf32744c93614f",
+    "adapter_model.safetensors": "c7beacfc3a94a9e39b19952af62ff1ac8cc103e7ff49ecec2f61de0418318bca"
+  },
+  "training_bundle": "data/processed/chronos16_20261108T175836227761Z",
+  "profile": "essentielle",
+  "context_length": 12,
+  "medicam_lag": 3,
+  "horizons": [
+    1,
+    3,
+    6
+  ],
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "covariates": [
+    "cal__mois_sin",
+    "cal__mois_cos",
+    "cal__jours_mois",
+    "cal__jours_feries_hors_weekend",
+    "cal__vacances_fraction_moyenne_abc",
+    "sentinelles__grippe__fr",
+    "sentinelles__diarrhee_aigue__fr",
+    "meteo_tm_groupes_panel_variable",
+    "geodair__no2__moyenne_organismes",
+    "geodair__pm2_5__moyenne_organismes"
+  ],
+  "known_future_covariates": [
+    "cal__mois_sin",
+    "cal__mois_cos",
+    "cal__jours_mois",
+    "cal__jours_feries_hors_weekend",
+    "cal__vacances_fraction_moyenne_abc"
+  ],
+  "atc3": [
+    "A02B",
+    "A07D",
+    "A10B",
+    "B01A",
+    "C09A",
+    "J01C",
+    "J01F",
+    "M01A",
+    "N02B",
+    "N05B",
+    "N06A",
+    "R01A",
+    "R03A",
+    "R03B",
+    "R06A",
+    "S01G"
+  ],
+  "data_path": "data/processed/consolidation_09_20261107T163539100459Z/base_historique_commune.parquet",
+  "calendar_path": "data/processed/calendriers_preparation_20261106T235858618081Z/variables_mensuelles.parquet",
+  "library_versions": {
+    "chronos-forecasting": "2.3.3.dev0",
+    "transformers": "4.57.6",
+    "peft": "0.18.1",
+    "accelerate": "1.15.0"
+  },
+  "batch_size": 128,
+  "cpu_threads": 2,
+  "availability_policy": "convention_fin_mois_v1"
+}

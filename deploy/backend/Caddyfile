@@ -1,0 +1,7 @@
+{$PHARMASUPPLY_API_DOMAIN} {
+    request_body {
+        max_size 16KB
+    }
+    header X-Content-Type-Options nosniff
+    reverse_proxy api:8000
+}

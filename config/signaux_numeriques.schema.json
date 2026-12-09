@@ -1,0 +1,119 @@
+{
+  "additionalProperties": false,
+  "description": "Interface commune à six champs, enrichie des preuves et unités.",
+  "properties": {
+    "indicateur": {
+      "minLength": 1,
+      "title": "Indicateur",
+      "type": "string"
+    },
+    "periode": {
+      "title": "Periode",
+      "type": "string"
+    },
+    "valeur": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Valeur"
+    },
+    "source": {
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "available_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Available At"
+    },
+    "qualite": {
+      "enum": [
+        "verified_snapshot",
+        "missing",
+        "incomplete",
+        "needs_review"
+      ],
+      "title": "Qualite",
+      "type": "string"
+    },
+    "unite": {
+      "minLength": 1,
+      "title": "Unite",
+      "type": "string"
+    },
+    "territoire": {
+      "default": "FR-metropole",
+      "title": "Territoire",
+      "type": "string"
+    },
+    "periode_debut": {
+      "format": "date",
+      "title": "Periode Debut",
+      "type": "string"
+    },
+    "periode_fin": {
+      "format": "date",
+      "title": "Periode Fin",
+      "type": "string"
+    },
+    "retrieved_at": {
+      "format": "date-time",
+      "title": "Retrieved At",
+      "type": "string"
+    },
+    "source_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Source Hash",
+      "type": "string"
+    },
+    "source_version": {
+      "title": "Source Version",
+      "type": "string"
+    },
+    "definition": {
+      "minLength": 1,
+      "title": "Definition",
+      "type": "string"
+    },
+    "available_at_quality": {
+      "enum": [
+        "snapshot_first_seen",
+        "documented",
+        "unknown"
+      ],
+      "title": "Available At Quality",
+      "type": "string"
+    }
+  },
+  "required": [
+    "indicateur",
+    "periode",
+    "valeur",
+    "source",
+    "available_at",
+    "qualite",
+    "unite",
+    "periode_debut",
+    "periode_fin",
+    "retrieved_at",
+    "source_hash",
+    "source_version",
+    "definition",
+    "available_at_quality"
+  ],
+  "title": "SignalNumerique",
+  "type": "object"
+}

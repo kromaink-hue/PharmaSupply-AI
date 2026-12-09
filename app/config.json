@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "python_demand": ".venv-pharmademand/Scripts/python.exe",
+  "python_sentinel": ".venv-rag/Scripts/python.exe",
+  "jobs_path": "data/processed/application24/jobs",
+  "runtime_path": "data/processed/application24/runtime",
+  "sentinel_config": "config/pharmasentinel/rag21_v2.json",
+  "veille_config": "config/pharmasentinel/veille23.json",
+  "veille_pointer": "data/metadata/pharmasentinel_veille23_courant.json",
+  "heure_veille": "07:30",
+  "timezone": "Europe/Paris",
+  "job_timeout_seconds": 1800
+}
