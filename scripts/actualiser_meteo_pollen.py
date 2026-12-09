@@ -1,4 +1,4 @@
-"""Collecte quotidienne autonome ; aucune inférence ni modification des poids."""
+"""Collecte quotidienne autonome."""
 import argparse
 import json
 from pathlib import Path

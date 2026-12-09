@@ -1,4 +1,4 @@
-"""Lecture des résultats Colab validés, sans entraînement ni écriture d'export."""
+"""Lecture des résultats Colab validés."""
 
 import hashlib
 import json

@@ -1,4 +1,4 @@
-"""Évaluation sur des preuves documentaires annotées, sans génération de réponses."""
+"""Évaluation sur des preuves documentaires annotées."""
 
 import json
 import time

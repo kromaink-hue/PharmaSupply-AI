@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Téléchargement SANS transformation des sources publiques PharmaSupply AI.
+"""Téléchargement.
 Python 3.11+, bibliothèque standard uniquement. Pas de téléchargement Medic'AM/Geod'air.
 Fichiers stockés sous data/raw/... depuis la racine du projet.
 """

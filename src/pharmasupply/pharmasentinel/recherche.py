@@ -50,7 +50,7 @@ def texte_indexe(row):
 
 
 def decouper_documents(corpus, tokenizer, taille=256, chevauchement=48):
-    """Découpage par tokens, sans traverser une page PDF ; offsets dans le texte 19."""
+    """Découpage par tokens."""
     if not 0 <= chevauchement < taille or taille < 4 or not tokenizer.is_fast:
         raise ValueError("Tokenizer rapide et tailles de passages cohérentes requis")
     rows = []

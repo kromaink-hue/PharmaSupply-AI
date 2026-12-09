@@ -42,7 +42,7 @@ def metriques(previsions):
 
 
 def construire_entrees(dossier, configuration="essentielle", fenetre=12, retard=3, jeu="validation"):
-    """Liste native de dictionnaires ; aucune valeur future observée dans les entrées."""
+    """Liste native de dictionnaires."""
     d = Path(dossier)
     p = json.loads((d / "parametres.json").read_text(encoding="utf-8"))
     if configuration not in p["configurations"] or fenetre not in [12, 24] or retard not in [2, 3, 4] or jeu not in ["train", "validation"]:

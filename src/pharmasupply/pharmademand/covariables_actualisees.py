@@ -1,4 +1,4 @@
-"""Actualisation traçable du contrat LoRA V1, sans changer ses poids ni ses entrées.
+"""Actualisation traçable du contrat LoRA V1.
 
 Les sources incompatibles sont documentées, jamais converties implicitement.
 Les absences restent NaN, comme dans les entrées natives d'entraînement Chronos.
@@ -195,7 +195,7 @@ def calendar_monthly(records, holiday_dates, start, end):
 
 
 def apply_updates(engine, monthly, calendar, reference):
-    """Modifier seulement les entrées en mémoire ; aucun historique ou poids écrit."""
+    """Modifier seulement les entrées en mémoire."""
     reference = pd.Timestamp(reference).tz_convert('UTC')
     old = engine.data.calendar
     common = old.index.intersection(calendar.index)

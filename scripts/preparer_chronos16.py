@@ -1,4 +1,4 @@
-"""Préparer le paquet GPU sans télécharger les poids ni entraîner Chronos."""
+"""Préparer le paquet GPU."""
 
 from pathlib import Path
 

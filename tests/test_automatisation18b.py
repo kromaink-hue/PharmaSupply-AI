@@ -1,4 +1,4 @@
-"""Contrats d'actualisation sur les mensuels réels du notebook, sans prédictions simulées."""
+"""Contrats d'actualisation sur les mensuels réels du notebook."""
 import copy
 import json
 import os

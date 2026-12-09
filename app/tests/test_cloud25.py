@@ -1,4 +1,4 @@
-"""Validation de la configuration Cloud et des archives ; aucun résultat de modèle simulé."""
+"""Validation de la configuration Cloud et des archives."""
 
 import zipfile
 from pathlib import Path

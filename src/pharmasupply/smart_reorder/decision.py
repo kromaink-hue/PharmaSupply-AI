@@ -1,4 +1,4 @@
-"""Vue agrégée des services existants : aucune inférence ni règle de vigilance parallèle."""
+"""Agrégation des recommandations Smart Reorder."""
 
 import hashlib
 import inspect

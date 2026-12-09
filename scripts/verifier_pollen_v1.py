@@ -1,4 +1,4 @@
-"""Vérifier les artefacts pollen, sans chargement des modèles ni modification V1."""
+"""Vérifier les artefacts pollen."""
 import argparse
 import json
 from pathlib import Path

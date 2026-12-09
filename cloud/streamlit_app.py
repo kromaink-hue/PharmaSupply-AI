@@ -1,4 +1,4 @@
-"""Entrée Community Cloud : interface existante et API distante, sans modèle local."""
+"""Entrée Community Cloud : interface existante et API distante."""
 
 import os
 import runpy

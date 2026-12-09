@@ -1,4 +1,4 @@
-﻿"""Préparer une copie publique du code versionné, sans toucher aux notebooks locaux."""
+"""Préparer une copie publique du code versionné."""
 
 import json
 import re

@@ -1,4 +1,4 @@
-"""Préparer un protocole V2 pollen isolé : aucun modèle ni entraînement."""
+"""Préparer un protocole V2 pollen isolé."""
 import json
 from pathlib import Path
 import shutil

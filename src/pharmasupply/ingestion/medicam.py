@@ -35,7 +35,7 @@ CLASSES = (
 
 
 def sha256(path: Path) -> str:
-    """Empreinte sans chargement intégral des gros fichiers."""
+    """Empreinte."""
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
@@ -47,7 +47,7 @@ def normalize(value: object) -> str:
 
 
 def discover(raw: Path) -> list[Path]:
-    """Recherche récursive ; aucune exclusion fondée sur le nom du fichier."""
+    """Recherche récursive."""
     files = sorted(
         p for p in raw.rglob("*") if p.is_file() and p.suffix.lower() in {".xlsx", ".xls"}
     )
@@ -137,7 +137,7 @@ def parse_workbook(path: Path) -> tuple[pd.DataFrame, dict]:
 
 
 def resolve_duplicates(frame: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
-    """Conserve toutes les preuves ; bloque les révisions contradictoires sans priorité officielle."""
+    """Conserve toutes les preuves ; bloque les révisions contradictoires."""
     decisions = []
     for key, group in frame.groupby(["mois", "atc3"], sort=True):
         if len(group) > 1:
@@ -155,7 +155,7 @@ def resolve_duplicates(frame: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
 
 
 def consolidate(raw: Path) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    """Consolide sans écriture et contrôle l'intégrité des sources après lecture."""
+    """Consolide."""
     frames, inventory = [], []
     seen = {}
     now = datetime.now(UTC).isoformat()

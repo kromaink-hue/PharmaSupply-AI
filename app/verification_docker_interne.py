@@ -1,4 +1,4 @@
-"""À exécuter dans le conteneur interface : vrais appels et vrais moteurs, sans fixtures."""
+"""À exécuter dans le conteneur interface : vrais appels et vrais moteurs."""
 
 import json
 import sys

@@ -1,4 +1,4 @@
-"""Protections de la démonstration publique, sans modèles ni collecte."""
+"""Protections de la démonstration publique."""
 from unittest.mock import patch
 
 import streamlit as st

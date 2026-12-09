@@ -1,4 +1,4 @@
-"""Contrôle du contrat pollen historique, sans charger ni modifier un modèle."""
+"""Contrôle du contrat pollen historique."""
 import json
 from pathlib import Path
 
@@ -40,7 +40,7 @@ def monthly_historical(daily,reference):
 
 
 def normalize_gru(monthly,preprocessors):
-    """Paramètres log1p/RobustScaler sauvegardés, sans aucun nouvel ajustement."""
+    """Paramètres log1p/RobustScaler sauvegardés."""
     result=monthly.copy()
     values=[]
     for row in result.itertuples():

@@ -1,4 +1,4 @@
-"""Checks des nouveaux adaptateurs, sans reseau ni entrainement."""
+"""Checks des nouveaux adaptateurs."""
 
 import pandas as pd
 import pytest

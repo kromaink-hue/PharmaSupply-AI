@@ -1,4 +1,4 @@
-"""Scénarios synthétiques hors réseau ; aucune fixture ne vaut publication réelle."""
+"""Scénarios synthétiques hors réseau."""
 
 import hashlib
 import re

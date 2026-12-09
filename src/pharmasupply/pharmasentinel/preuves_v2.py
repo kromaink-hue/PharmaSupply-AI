@@ -1,4 +1,4 @@
-"""Réponses extractives contrôlées : aucune paraphrase libre n'est promue en preuve."""
+"""Réponses extractives contrôlées."""
 
 import json
 import re

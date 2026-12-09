@@ -1,4 +1,4 @@
-"""Audit descriptif des historiques externes, sans antidater les publications."""
+"""Audit descriptif des historiques externes."""
 
 from __future__ import annotations
 
@@ -361,7 +361,7 @@ def collect_pollen(root):
 
 
 def collect_pollution(root):
-    """Flux E2 provisoire ; panel de stations de fond, aucune assimilation a l'exposition."""
+    """Flux E2 provisoire ; panel de stations de fond."""
     files = sorted((root / "data/raw/geodair/temps_reel").rglob("FR_E2_*.csv"))
     pieces, audit, proofs = [], [], []
     for path in files:

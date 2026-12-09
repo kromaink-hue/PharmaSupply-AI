@@ -1,4 +1,4 @@
-"""Diagnostic ciblé Geod’air sur les fichiers déjà archivés, sans collecte ni injection."""
+"""Diagnostic ciblé Geod’air sur les fichiers déjà archivés."""
 import json
 from pathlib import Path
 

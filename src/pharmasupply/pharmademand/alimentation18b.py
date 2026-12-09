@@ -1,4 +1,4 @@
-"""Alimenter le contrat V1 avec les mensuels officiels qualifiés, sans réentraînement."""
+"""Alimenter le contrat V1 avec les mensuels officiels qualifiés."""
 import json
 import os
 from pathlib import Path, PureWindowsPath

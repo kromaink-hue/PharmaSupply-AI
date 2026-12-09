@@ -1,4 +1,4 @@
-"""Contrats de migration : imports historiques et frontend léger."""
+"""Organisation des modules et imports applicatifs."""
 
 import importlib
 import subprocess

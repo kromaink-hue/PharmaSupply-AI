@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collecte Geod'air par l'API officielle, sans stocker ni afficher la clé.
+"""Collecte Geod'air par l'API officielle.
 
 Usage (depuis le projet PharmaSupply_AI):
     python telecharger_geodair.py --annee 2013

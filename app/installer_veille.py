@@ -1,4 +1,4 @@
-"""Installer la tâche locale avec l'outil Windows natif, sans modifier les stratégies système."""
+"""Installer la tâche locale avec l'outil Windows natif."""
 
 import os
 import json

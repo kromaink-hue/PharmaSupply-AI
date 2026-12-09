@@ -1,4 +1,4 @@
-"""Actualiser les sources compatibles puis inférer une seule classe, sans entraîner."""
+"""Actualiser les sources compatibles puis inférer une seule classe."""
 import argparse
 import json
 import sys

@@ -9,7 +9,7 @@ from pharmasupply.pharmasentinel.gemma_rag import ecrire, lire, sha256
 
 
 def verifier_citations(reponse, passages):
-    """Accepte les citations regroupées [S1, S3], sans confondre un IC numérique."""
+    """Accepte les citations regroupées [S1, S3]."""
     groups = re.findall(r'\[(S\s*\d+(?:\s*[,;]\s*S?\s*\d+)*)\]', reponse)
     labels=[]
     for group in groups:

@@ -1,4 +1,4 @@
-"""Lancer ou reprendre les trois phases, sans toucher aux lots précédents."""
+"""Lancer ou reprendre les trois phases."""
 
 import argparse
 import json

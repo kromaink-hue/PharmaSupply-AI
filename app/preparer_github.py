@@ -1,4 +1,4 @@
-"""Archives de code revues par liste explicite ; aucun poids ni secret envoyé sur GitHub."""
+"""Archives de code revues par liste explicite."""
 
 import hashlib
 import json

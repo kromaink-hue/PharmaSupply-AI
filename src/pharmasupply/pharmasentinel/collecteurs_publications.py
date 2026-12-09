@@ -1,7 +1,7 @@
 # Collecteur V2 existant, promu depuis collecte_pharmasentinel_150/collecter_150_documents.py.
 # Les extractions de liens ANSM/SPF/Sentinelles sont conservées.
 # -*- coding: utf-8 -*-
-"""Découverte officielle reprise du collecteur V2, sans collecte ni export historiques.
+"""Découverte officielle reprise du collecteur V2.
 
 Origine : collecte_pharmasentinel_150/collecter_150_documents.py.
 Les sélecteurs et parcours ANSM/SPF/Sentinelles sont conservés. La veille injecte

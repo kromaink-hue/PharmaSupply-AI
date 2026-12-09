@@ -1,4 +1,4 @@
-"""Contrats HTTP : validation, authentification et état des tâches sans charger les modèles."""
+"""Contrats HTTP : validation, authentification et état des tâches."""
 
 import json
 from pathlib import Path

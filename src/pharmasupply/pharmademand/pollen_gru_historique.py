@@ -47,7 +47,7 @@ def prepare(root,origin=None,classe='R06A'):
 
 
 def infer(root,prepared):
-    """Appel explicite uniquement : un exemple historique par horizon, aucun score."""
+    """Appel explicite uniquement : un exemple historique par horizon."""
     import torch
     from pharmasupply.pharmademand.optimisation_gru15 import GRUOptimise
     from pharmasupply.pharmademand.experiences_gru13 import contexte

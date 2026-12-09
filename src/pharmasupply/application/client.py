@@ -50,7 +50,7 @@ class ApiClient:
                 raise ApiError("Configurer la clé API distante dans les secrets Streamlit.")
 
     def request(self, method: str, route: str, **kwargs: Any) -> dict[str, Any]:
-        """Appeler une route sans exposer la clé ni les réponses HTML du proxy."""
+        """Appeler une route."""
         try:
             key = self._key or api_key(self.root)
             response = requests.request(

@@ -1,4 +1,4 @@
-"""Commandes du premier lot ; aucune fonction d'entraînement."""
+"""Commandes du premier lot."""
 
 import argparse
 import importlib.metadata

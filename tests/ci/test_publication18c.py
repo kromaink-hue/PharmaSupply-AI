@@ -1,4 +1,4 @@
-"""Exclusions de publication et contrat du checkpoint V1, sans charger ses poids."""
+"""Exclusions de publication et contrat du checkpoint V1."""
 import importlib.util
 import json
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Fusion RRF des classements existants, sans recalcul de l'index d'embeddings."""
+"""Fusion RRF des classements existants."""
 
 import numpy as np
 

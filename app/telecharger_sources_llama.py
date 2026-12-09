@@ -1,4 +1,4 @@
-"""Récupération HTTPS de l'archive officielle au commit prévu, sans protocole Git."""
+"""Récupération HTTPS de l'archive officielle au commit prévu."""
 
 import argparse
 import hashlib

@@ -45,7 +45,7 @@ def exporter(root, folder, mappings, names, preuves):
 
 
 def _initialiser(root):
-    """Amorçage des seuls fichiers officiels nécessaires, sans relancer la veille/RAG."""
+    """Amorçage des seuls fichiers officiels nécessaires."""
     now = datetime.now(timezone.utc)
     folder = root / "data/raw/referentiels27" / (now.strftime("%Y%m%dT%H%M%S%fZ") + "_cip13")
     folder.mkdir(parents=True, exist_ok=True)
@@ -82,7 +82,7 @@ def _initialiser(root):
 
 
 def correspondances(root):
-    """Renvoie uniquement des données publiques ; aucun CIP utilisateur n'est reçu."""
+    """Renvoie uniquement des données publiques."""
     root = Path(root)
     with VERROU:
         pointer = root / POINTER_CIP

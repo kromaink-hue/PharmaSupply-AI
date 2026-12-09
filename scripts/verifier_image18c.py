@@ -1,4 +1,4 @@
-"""Contrôle isolé du conteneur V1 ; aucune inférence ni exposition de port hôte."""
+"""Contrôle isolé du conteneur V1."""
 import argparse
 import json
 import subprocess

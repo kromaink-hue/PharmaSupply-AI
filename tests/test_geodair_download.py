@@ -1,4 +1,4 @@
-"""Réponses réseau simulées : aucune clé ni connexion nécessaire."""
+"""Réponses réseau simulées."""
 
 import importlib.util
 import json

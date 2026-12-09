@@ -273,7 +273,7 @@ def rassembler(racine, sortie, resultats, source12, finalistes):
 
 
 def lancer(racine, sortie=None):
-    """Les trois phases s'enchaînent automatiquement ; aucun test final n'est chargé."""
+    """Les trois phases s'enchaînent automatiquement."""
     racine = Path(racine).resolve()
     source12 = racine / json.loads((racine / "data/metadata/gru_base_export_courant.json").read_text(encoding="utf-8"))["dossier"]
     if sortie is None:

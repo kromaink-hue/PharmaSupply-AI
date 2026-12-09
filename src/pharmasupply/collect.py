@@ -1,4 +1,4 @@
-"""Collecte et exports du premier lot calendrier/signaux, sans modèle ni entraînement."""
+"""Collecte et exports du premier lot calendrier/signaux."""
 
 import argparse
 import json

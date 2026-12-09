@@ -1,4 +1,4 @@
-"""Corpus documentaire local : extraction, qualité et provenance, sans accès réseau."""
+"""Corpus documentaire local : extraction, qualité et provenance."""
 
 import hashlib
 import importlib.metadata
@@ -34,7 +34,7 @@ def _json(value):
 
 
 def nettoyer_texte(text):
-    """Nettoyer les espaces et les accents séparés par l'extracteur, sans réécrire."""
+    """Nettoyer les espaces et les accents séparés par l'extracteur."""
     text = text.translate(str.maketrans({"\xa0": " ", "\u202f": " ", "\u200b": "",
         "\ufeff": "", "\xad": "", "ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl"}))
     for accent, combining in [("´", "\u0301"), ("`", "\u0300"), ("¨", "\u0308")]:
@@ -56,7 +56,7 @@ def _sans_accents(text):
 
 
 def lire_date(text):
-    """Lire une date explicite du contenu ; aucun recours au chemin ou à l'URL."""
+    """Lire une date explicite du contenu."""
     value = _sans_accents(str(text)).strip()
     pattern = (r"\b(?:(?P<iso>\d{4}-\d{2}-\d{2})(?!\d)|"
                r"(?P<num>\d{1,2}[/.]\d{1,2}[/.]\d{4})\b|"

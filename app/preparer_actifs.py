@@ -1,4 +1,4 @@
-"""Liste ciblée des artefacts nécessaires au serveur, sans parcourir les expériences historiques."""
+"""Liste ciblée des artefacts nécessaires au serveur."""
 
 import json
 import sys

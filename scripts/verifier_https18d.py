@@ -1,4 +1,4 @@
-"""Valider HTTPS et les vraies prévisions V1 existantes ; aucun recalcul inutile."""
+"""Valider HTTPS et les vraies prévisions V1 existantes."""
 import argparse
 import json
 import sys

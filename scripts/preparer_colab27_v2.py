@@ -1,4 +1,4 @@
-"""Assembler le bundle privé et le notebook Colab V2, sans entraîner ni inférer."""
+"""Assembler le bundle privé et le notebook Colab V2."""
 import argparse
 import ast
 from datetime import datetime,timezone

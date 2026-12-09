@@ -1,4 +1,4 @@
-"""Refuser les actifs privés et signatures de secrets, sans afficher leurs valeurs."""
+"""Refuser les actifs privés et signatures de secrets."""
 import argparse
 import re
 import subprocess

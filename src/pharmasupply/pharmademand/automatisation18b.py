@@ -99,7 +99,7 @@ def publish(root, folder, monthly, calendar, pharma, reference, sources):
 
 
 def seed_cache(run):
-    """Réutiliser le snapshot contrôlé du notebook, sans nouvelle collecte pour l'initialisation."""
+    """Réutiliser le snapshot contrôlé du notebook."""
     run = Path(run); previous = run/'sources/manifest.json'
     if not previous.exists():
         return

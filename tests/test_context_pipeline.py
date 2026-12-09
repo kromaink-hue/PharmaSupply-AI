@@ -1,4 +1,4 @@
-"""Contrôles de non-fuite temporelle, contrats et agrégations sans réseau."""
+"""Contrôles de non-fuite temporelle, contrats et agrégations."""
 
 from datetime import date, timedelta
 

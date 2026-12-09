@@ -4,7 +4,7 @@ import pandas as pd
 
 
 def as_utc(value) -> pd.Timestamp:
-    """Une date sans fuseau désigne minuit Europe/Paris."""
+    """Une date."""
     stamp = pd.Timestamp(value)
     if pd.isna(stamp):
         raise ValueError("Date de prévision absente")

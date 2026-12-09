@@ -1,4 +1,4 @@
-"""Signaux ANSM via la BDPM : lien CIS–ATC documenté, aucun classement par similarité."""
+"""Signaux ANSM via la BDPM : lien CIS–ATC documenté."""
 
 import hashlib
 import io

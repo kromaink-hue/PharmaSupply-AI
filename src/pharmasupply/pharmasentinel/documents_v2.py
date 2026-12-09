@@ -1,4 +1,4 @@
-"""Dates distinctes et paragraphes chiffrés, sans modification du corpus initial."""
+"""Dates distinctes et paragraphes chiffrés."""
 
 import json
 import re

@@ -1,4 +1,4 @@
-"""Reprendre la validation sur l'image construite, sans reconstruction ni entraînement."""
+"""Reprendre la validation sur l'image construite."""
 
 import argparse
 import json

@@ -1,4 +1,4 @@
-"""RRF large, filtrage des périodes et sélection de preuves sans réponses de référence."""
+"""RRF large, filtrage des périodes et sélection de preuves."""
 
 import re
 

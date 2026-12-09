@@ -1,4 +1,4 @@
-"""Contrôles HTTP réels dans Compose, sans soumettre de calcul supplémentaire."""
+"""Contrôles HTTP réels dans Compose."""
 
 import json
 import sys

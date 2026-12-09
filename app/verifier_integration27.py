@@ -1,4 +1,4 @@
-"""Parcours de l'application réelle dans Docker, sans réponses synthétiques."""
+"""Parcours de l'application réelle dans Docker."""
 
 import json
 import os

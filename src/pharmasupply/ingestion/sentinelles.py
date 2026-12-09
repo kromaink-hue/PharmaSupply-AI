@@ -22,7 +22,7 @@ INDICATORS = {
 def parse_dataset(
     path: Path, proof: dict, indicator: dict, dataset: dict, version: str
 ) -> pd.DataFrame:
-    """inc100 est un taux hebdomadaire pour 100 000 ; aucun raccord entre définitions."""
+    """inc100 est un taux hebdomadaire pour 100 000."""
     if dataset["geo"] != "PAY" or dataset["time_scale"] != "week" or dataset["datasource"] != "rs":
         raise ValueError("Dataset hors du périmètre hebdomadaire national Sentinelles seul")
     text = path.read_text(encoding="utf-8-sig")

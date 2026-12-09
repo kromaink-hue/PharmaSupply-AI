@@ -1,4 +1,4 @@
-"""Évaluation unique des checkpoints gelés, sans ajustement sur le test."""
+"""Évaluation unique des checkpoints gelés."""
 
 import importlib.metadata
 import json
@@ -211,7 +211,7 @@ def entrees_chronos(base, lots, metas, calendrier, covariables):
 
 
 def charger_chronos(root, selection):
-    """Charger l'adaptateur sans entraînement, puis reproduire un exemple de validation."""
+    """Charger l'adaptateur."""
     from chronos import Chronos2Pipeline
 
     from pharmasupply.pharmademand.chronos16 import construire_entrees

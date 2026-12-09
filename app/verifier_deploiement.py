@@ -1,4 +1,4 @@
-"""Validation Compose et prérequis locaux ; aucune exécution Docker simulée."""
+"""Validation Compose et prérequis locaux."""
 
 import hashlib
 import json

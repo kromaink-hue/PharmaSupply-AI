@@ -107,7 +107,7 @@ def is_csv(data: bytes) -> bool:
 def save_response_raw(
     resp: requests.Response, target: Path, source_url: str, details: dict, *, kind: str = "csv"
 ) -> None:
-    """Valide le préfixe puis écrit sans perdre de bloc ; publication sans écrasement."""
+    """Valide le préfixe puis écrit."""
     try:
         if already_present(target):
             return
@@ -153,7 +153,7 @@ def save_response_raw(
 
 
 def get(session: requests.Session, url: str, **kwargs) -> requests.Response:
-    """Appel borné, sans répétition automatique d'une génération d'export API."""
+    """Appel borné."""
     allow_pending = kwargs.pop("allow_pending", False)
     response = session.get(url, timeout=TIMEOUT, **kwargs)
     if allow_pending and response.status_code == 412:
@@ -197,7 +197,7 @@ def download_catalogue(session: requests.Session, root: Path) -> dict:
 
 
 class IndexLinks(HTMLParser):
-    """Lit les liens de l'index HTTP officiel sans dépendance supplémentaire."""
+    """Lit les liens de l'index HTTP officiel."""
 
     def __init__(self) -> None:
         super().__init__()

@@ -1,4 +1,4 @@
-"""Lecture et exports du notebook 11, sans toucher aux données préparées.
+"""Lecture et exports du notebook 11.
 
 Les choix des modèles et la boucle d'apprentissage restent dans le notebook.
 Ce module regroupe seulement la lecture des lots, l'alignement des identifiants

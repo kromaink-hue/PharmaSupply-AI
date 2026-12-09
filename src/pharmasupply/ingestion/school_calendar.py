@@ -1,4 +1,4 @@
-"""Normalisation contrôlée des intervalles de vacances et des jours sans classe."""
+"""Normalisation du calendrier scolaire."""
 
 import unicodedata
 
@@ -84,7 +84,7 @@ def normalized_intervals(records: list, zone: str, label: str) -> tuple[list[dic
 
 
 def school_days(start: pd.Timestamp, end: pd.Timestamp, records: list) -> tuple[float | None, str]:
-    """Proxy ABC en jours calendaires sans cours, élèves sans cours le samedi."""
+    """Proxy ABC en jours calendaires."""
     daily = pd.date_range(start, end - pd.Timedelta(days=1), freq="D")
     year = start.year if start.month >= 9 else start.year - 1
     label = f"{year}-{year + 1}"
@@ -131,7 +131,7 @@ def school_days(start: pd.Timestamp, end: pd.Timestamp, records: list) -> tuple[
 
 
 def audit_reference(records: list, reference: dict) -> dict:
-    """Compare les dates du portail à la transcription du ministère, sans écraser le brut."""
+    """Compare les dates du portail à la transcription du ministère."""
     checked = []
     for expected in reference["intervals"]:
         intervals, _ = normalized_intervals(records, expected["zone"], reference["annee_scolaire"])

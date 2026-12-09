@@ -1,4 +1,4 @@
-"""Lancer ou reprendre la baseline sans recalculer les embeddings du corpus."""
+"""Lancer ou reprendre la baseline."""
 
 from pathlib import Path
 

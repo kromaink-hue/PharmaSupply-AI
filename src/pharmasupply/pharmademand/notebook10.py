@@ -1,4 +1,4 @@
-"""Lecture des références du notebook 10, sans recalcul ni écriture des exports.
+"""Lecture des références du notebook 10.
 
 La préparation initiale conserve ses paramètres et ses fichiers. Le notebook
 pédagogique les réutilise pour expliquer les transformations et reconstruire

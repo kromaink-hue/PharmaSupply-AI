@@ -1,4 +1,4 @@
-"""Canal numérique PharmaSentinel ; aucun appel Gemma ni correction d’alerte."""
+"""Canal numérique PharmaSentinel."""
 
 import hashlib
 from datetime import timedelta
@@ -37,7 +37,7 @@ def signals_asof(frame: pd.DataFrame, origin) -> pd.DataFrame:
 
 
 def monthly_signals(frame: pd.DataFrame, origin) -> pd.DataFrame:
-    """Moyenne des taux hebdomadaires pondérée par jours ; aucun taux mensuel inventé."""
+    """Moyenne des taux hebdomadaires pondérée par jours."""
     weeks = signals_asof(frame, origin)
     if weeks.empty:
         return weeks

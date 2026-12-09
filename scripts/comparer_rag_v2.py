@@ -1,4 +1,4 @@
-"""Reprendre la comparaison isolée V1/V2 sans modifier la baseline."""
+"""Reprendre la comparaison isolée V1/V2."""
 
 from pathlib import Path
 

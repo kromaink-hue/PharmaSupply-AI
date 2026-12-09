@@ -1,4 +1,4 @@
-"""Contrats du tunnel sans réseau, sans vraie clé et sans démarrer de processus."""
+"""Contrats du tunnel."""
 import importlib.util
 from pathlib import Path
 import tomllib

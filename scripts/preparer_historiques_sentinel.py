@@ -1,4 +1,4 @@
-"""Prepare les sources locales auditees, sans entrainement ni ecrasement des lots."""
+"""Prepare les sources locales auditees."""
 from datetime import UTC, datetime
 import json
 from pathlib import Path

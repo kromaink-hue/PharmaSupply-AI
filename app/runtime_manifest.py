@@ -1,4 +1,4 @@
-"""Empreinte du serveur Linux construit pour l'image, sans modifier le manifeste Windows."""
+"""Empreinte de l'environnement du conteneur."""
 
 import argparse
 import hashlib

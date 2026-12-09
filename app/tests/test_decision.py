@@ -1,4 +1,4 @@
-"""Contrats du nouveau tableau : fixtures explicites, aucune sortie de modèle simulée en production."""
+"""Contrats du tableau de bord Smart Reorder."""
 
 from types import SimpleNamespace
 

@@ -1,4 +1,4 @@
-"""Vue PharmaSupply AI du moteur V1 : client HTTP et graphiques existants, sans modèle dans Streamlit."""
+"""Vue PharmaSupply AI du moteur V1 : client HTTP et graphiques existants."""
 
 import os
 from pathlib import Path

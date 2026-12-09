@@ -1,4 +1,4 @@
-"""Contrat, temporalité et agrégations de l'actualisation V1 (sans modèle)."""
+"""Contrat, temporalité et agrégations de l'actualisation V1."""
 from types import SimpleNamespace
 import numpy as np
 import pandas as pd

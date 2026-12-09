@@ -33,7 +33,7 @@ def echeances(value=None):
 
 
 def calendrier_etendu(root, data, end):
-    """Ajouter des mois connus, sans réécrire le calendrier historique entraîné."""
+    """Ajouter des mois connus."""
     if end <= data.calendar.index.max():
         return data.calendar
     root = Path(root)

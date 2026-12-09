@@ -1,4 +1,4 @@
-"""Parcours Streamlit réellement exécuté avec les moteurs locaux, sans automatisation du navigateur."""
+"""Parcours Streamlit réellement exécuté avec les moteurs locaux."""
 
 import sys
 import time

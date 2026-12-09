@@ -1,4 +1,4 @@
-"""Contrôles de lecture des données d'affichage ; aucun modèle simulé."""
+"""Lecture des données d'affichage."""
 
 import json
 

@@ -1,4 +1,4 @@
-"""Contrats numériques entre les modules, sans mélange avec les alertes."""
+"""Contrats numériques entre les modules."""
 
 import re
 from datetime import date

@@ -1,4 +1,4 @@
-"""Contrats réutilisables entre les deux modules, sans troisième module."""
+"""Contrats entre les services applicatifs."""
 
 import hashlib
 import json

@@ -1,4 +1,4 @@
-"""Contrats HTTP réels, sans collecteurs, modèles ou données officinales."""
+"""Contrats HTTP réels."""
 import json
 import secrets
 from pathlib import Path

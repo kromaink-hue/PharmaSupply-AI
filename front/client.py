@@ -1,4 +1,4 @@
-"""Client HTTP partage avec les workers, sans dependance Streamlit."""
+"""Client HTTP partage avec les workers."""
 
 import sys
 from importlib import import_module

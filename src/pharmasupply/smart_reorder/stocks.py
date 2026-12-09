@@ -1,4 +1,4 @@
-"""Import et calculs en mémoire uniquement : aucun accès réseau, disque ou modèle."""
+"""Import et calculs des stocks d'officine."""
 
 import csv
 import io

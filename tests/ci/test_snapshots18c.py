@@ -1,4 +1,4 @@
-"""Contrats purs d'actualisation ; petits exemples techniques, aucune prévision simulée."""
+"""Contrats purs d'actualisation ; petits exemples techniques."""
 import json
 
 import pandas as pd

@@ -49,7 +49,7 @@ def affichages_previsions():
 
 
 def prevision_automatique(classes, etat, actualiser=False):
-    """Un cache par date et version des sources ; aucune origine historique dans le parcours."""
+    """Un cache par date et version des sources."""
     client = runtime()
     cache, lock = affichages_previsions()
     source = getattr(client, "url", str(id(client)))

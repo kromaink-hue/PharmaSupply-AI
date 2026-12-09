@@ -91,7 +91,7 @@ def compatibility(delta):
 
 
 def accepted_tolerance(diagnostic, maximum):
-    """Politique explicite, sans déclarer un arrondi ou une équivalence exacte."""
+    """Politique explicite."""
     return bool(diagnostic['station_jours_communs']>0 and diagnostic['absents_E2']==0
         and diagnostic['supplementaires_E2']==0 and np.isfinite(diagnostic['ecart_journalier_max'])
         and diagnostic['ecart_journalier_max']<=maximum+1e-10)

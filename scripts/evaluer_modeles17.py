@@ -1,4 +1,4 @@
-"""Figer puis évaluer les checkpoints existants, sans entraînement."""
+"""Figer puis évaluer les checkpoints existants."""
 
 import argparse
 import json

@@ -1,4 +1,4 @@
-"""Exécution autonome GPU du paquet Chronos-2 Small, sans accès au test final."""
+"""Exécution autonome GPU du paquet Chronos-2 Small."""
 
 import argparse
 import hashlib
