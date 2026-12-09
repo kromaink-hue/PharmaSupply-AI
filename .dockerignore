@@ -16,3 +16,15 @@ output
 **/.pytest_cache
 **/.ruff_cache
 **/*.egg-info
+# Défense complémentaire 18c : actifs privés hors du contexte de construction.
+**/*.safetensors
+**/*.gguf
+**/*.ckpt
+**/*.pt
+**/*.pth
+**/*.parquet
+**/*.csv
+**/*.xlsx
+**/*.zip
+**/*.pem
+**/*.p12

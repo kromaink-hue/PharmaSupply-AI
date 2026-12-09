@@ -1,0 +1,61 @@
+name: PharmaSupply AI - CI 18c
+
+on:
+  push:
+    branches: [feat/connexion-api-moteur-v1]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci18c-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      USE_TF: '0'
+      USE_FLAX: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.13.6'
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv python install 3.11.18
+      - name: Verifier les fichiers et l'historique publies
+        run: uv run --no-project --python 3.11.18 python scripts/verifier_publication18c.py --base HEAD
+      - name: Verifier le verrou et installer sans les modeles
+        run: |
+          uv lock --check --python 3.11.18
+          uv sync --frozen --python 3.11.18 --extra app --extra corpus --extra sources --group test
+      - name: Tests CI sans donnees ni poids prives
+        run: uv run --frozen --no-sync python -m pytest tests/ci -q --tb=short
+
+  docker:
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Construire depuis les bases publiques et le verrou
+        run: docker build --pull --tag pharmasupply-v1:ci --file deploy/pharmasupply18c/Dockerfile .
+      - name: Tester les imports et FastAPI sans actifs prives
+        run: python3 scripts/verifier_image18c.py --image pharmasupply-v1:ci
+      - name: Bilan de livraison
+        run: |
+          echo '### Image V1 construite et API verifiee sans donnees privees' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Aucun registre, serveur, secret de production ou deploiement modifie.' >> "$GITHUB_STEP_SUMMARY"

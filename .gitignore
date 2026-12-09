@@ -26,3 +26,7 @@ __pycache__/
 tmp/
 .pytest_cache/
 .ruff_cache/
+*.ckpt
+*.onnx
+*.pem
+*.p12
