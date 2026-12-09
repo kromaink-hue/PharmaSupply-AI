@@ -124,7 +124,6 @@ def finaliser_gru12(racine: Path, references: dict, sortie: Path, tables: dict,
         "canal_pharmasentinel": False,
     }
     (sortie / "schema_modele.json").write_text(json.dumps(schema, ensure_ascii=False, indent=2), encoding="utf-8")
-    cours = Path(r"~\Downloads\ai-dev-teaching-hub-main\Deep-Learning\Live_2\Alyra - RNN_LSTM_GRU_Series_Temporelles.ipynb")
     notebook = racine / "notebooks/12_entrainement_gru_base.ipynb"
     cellules = json.loads(notebook.read_text(encoding="utf-8"))["cells"]
     code = "\n".join("".join(c["source"]) for c in cellules if c["cell_type"] == "code")
@@ -139,9 +138,6 @@ def finaliser_gru12(racine: Path, references: dict, sortie: Path, tables: dict,
         "previsions11_sha256": empreinte(reference11 / "previsions_validation.parquet"),
         "code_notebook_sha256": hashlib.sha256(code.encode("utf-8")).hexdigest(),
         "module_exports_sha256": empreinte(Path(__file__)),
-        "support_alyra": {"fichier": str(cours), "sha256": empreinte(cours),
-                          "cellules": [9, 14, 39, 41, 43, 51],
-                          "adaptation": "Progression séquences/GRU/Adam/MSE/early stopping/évaluation ; API Keras adaptée à PyTorch"},
         "reglages": reglages, "tailles_comparees": [16, 32, 64], "hidden_size_retenu": int(taille),
         "choix_architecture": "WAPE global du pilote essentiel, W12, H1, retard3 ; égalité départagée par paramètres puis durée",
         "architectures": architectures, "modeles_retenus": modeles,

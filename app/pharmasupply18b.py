@@ -1,4 +1,4 @@
-"""Entree Streamlit historique conservee pour les deploiements existants."""
+"""Lancement du tableau de bord d'actualisation des données."""
 
 import runpy
 import sys

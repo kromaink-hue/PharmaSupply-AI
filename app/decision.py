@@ -1,4 +1,4 @@
-"""Compatibilite historique ; implementation dans front.decision."""
+"""Tableau de bord Smart Reorder."""
 
 import sys
 from importlib import import_module

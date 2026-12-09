@@ -1,4 +1,4 @@
-"""Interface de PharmaSupply AI ; modèles et services d'inférence inchangés."""
+"""Interface Streamlit de PharmaSupply AI."""
 
 import sys
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Compatibilite historique ; implementation dans pharmasupply.smart_reorder.decision."""
+"""Calculs et recommandations Smart Reorder."""
 
 import sys
 from importlib import import_module

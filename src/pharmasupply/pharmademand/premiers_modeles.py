@@ -148,8 +148,6 @@ def finaliser_exports(racine: Path, entree: Path, sortie: Path, previsions: pd.D
     (sortie / "schema_entrees.json").write_text(json.dumps(liste_entrees, ensure_ascii=False, indent=2), encoding="utf-8")
     (sortie / "reglages.json").write_text(json.dumps(reglages, ensure_ascii=False, indent=2), encoding="utf-8")
     reference = json.loads((entree / "manifeste_preparation.json").read_text(encoding="utf-8"))
-    cours = Path(r"~\Downloads\ai-dev-teaching-hub-main")
-    references_alyra = [{"fichier": s, "sha256": empreinte(cours / s)} for s in supports]
     notebook = racine / "notebooks/11_premiers_modeles_prevision.ipynb"
     cellules = json.loads(notebook.read_text(encoding="utf-8"))["cells"]
     code = "\n".join("".join(c["source"]) for c in cellules if c["cell_type"] == "code")
@@ -162,7 +160,7 @@ def finaliser_exports(racine: Path, entree: Path, sortie: Path, previsions: pd.D
         "execute_le_utc": pd.Timestamp.now(tz="UTC").isoformat(),
         "reference_medicam_naive": reference["reference09"]["dossier"] + "/base_historique_commune.parquet",
         "reference_medicam_sha256": reference["entrees09"]["base_historique_commune.parquet"],
-        "supports_alyra": references_alyra, "reglages": reglages, "cas": descriptions,
+        "reglages": reglages, "cas": descriptions,
         "versions": {n: importlib.metadata.version(n) for n in ["numpy", "pandas", "torch", "scikit-learn", "joblib"]},
         "previsions_validation": len(previsions), "nombre_ridge": len(descriptions), "nombre_mlp": len(descriptions),
         "test_charge_pour_modeles": False, "test_evalue": False,

@@ -262,12 +262,7 @@ plt.show()
 
 # Cellule 10
 # Enregistrer les résultats et leur provenance, sans recopier les données du notebook 10.
-supports = [
-    "Machine-Learning/Part1/Alyra-intro-ML.ipynb",
-    "Machine-Learning/Evaluation/Evaluation_regression.ipynb",
-    "Deep-Learning/Live_1/2_simple_ann.ipynb",
-    "Deep-Learning/Live_2/Alyra - RNN_LSTM_GRU_Series_Temporelles.ipynb",
-]
+supports = []
 manifeste = finaliser_exports(
     RACINE, ENTREE, SORTIE, previsions, metriques, par_classe, comparatif,
     descriptions, reglages, supports,

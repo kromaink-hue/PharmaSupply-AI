@@ -1,4 +1,4 @@
-"""Compatibilite historique ; implementation dans pharmasupply.api.main."""
+"""API FastAPI de PharmaSupply AI."""
 
 import sys
 from importlib import import_module

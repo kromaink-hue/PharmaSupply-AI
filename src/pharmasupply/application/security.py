@@ -1,4 +1,4 @@
-"""Compatibilite historique ; implementation dans pharmasupply.api.security."""
+"""Authentification des requêtes API."""
 
 import sys
 from importlib import import_module

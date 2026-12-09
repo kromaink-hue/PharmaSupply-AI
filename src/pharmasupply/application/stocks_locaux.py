@@ -1,4 +1,4 @@
-"""Compatibilite historique ; implementation dans pharmasupply.smart_reorder.stocks."""
+"""Import, contrôle et analyse des stocks d'officine."""
 
 import sys
 from importlib import import_module

@@ -1,4 +1,4 @@
-"""Entree Streamlit historique conservee pour les deploiements existants."""
+"""Lancement de l'interface Streamlit PharmaSupply AI."""
 
 import runpy
 import sys

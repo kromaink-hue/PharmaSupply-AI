@@ -12,7 +12,7 @@ from pharmasupply.ingestion.public_archive import atomic_json,utcnow
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--root',type=Path,required=True)
-parser.add_argument('--pharmasupply-run',type=Path,help='Après les collectes existantes, publier le snapshot Alyra et vérifier les prévisions V1')
+parser.add_argument('--pharmasupply-run',type=Path,help='Après les collectes existantes, publier le snapshot mensuel et vérifier les prévisions V1')
 args=parser.parse_args()
 report={'cree_le':utcnow(),'inference_executee':False,'sources':{}}
 for name,collect in [('meteo',update_weather),('pollution',update_pollution),('pollen',update_pollen)]:

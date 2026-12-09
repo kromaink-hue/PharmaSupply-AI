@@ -1,4 +1,4 @@
-"""Porte de validation locale inspirée de la CI du support Alyra."""
+"""Validation locale de la livraison PharmaSupply AI."""
 
 import re
 import subprocess

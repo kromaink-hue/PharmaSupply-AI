@@ -1,6 +1,6 @@
 # CI et livraison du moteur V1 — notebook 18c
 
-Adaptation de `MLOps/learn-ci-cd/02-fichiers-et-roles.md` et `03-exemple-workflow.md` fournis par Alyra : checkout → uv → Pytest → Docker.
+Pipeline : checkout → uv → Pytest → Docker.
 
 Le workflow `.github/workflows/ci18c.yml` démarre sur cette branche, les PR vers main et demande manuelle. Les permissions sont en lecture seule. Aucun secret n'est nécessaire. Le job Docker dépend des tests ; il ne publie pas d'image et ne déploie rien. La publication DockerHub et les modifications de main de l'exemple restent hors périmètre.
 

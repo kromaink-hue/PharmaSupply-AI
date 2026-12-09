@@ -1,4 +1,4 @@
-"""Compatibilite historique ; implementation dans front.officine."""
+"""Import et analyse des stocks d'officine."""
 
 import sys
 from importlib import import_module

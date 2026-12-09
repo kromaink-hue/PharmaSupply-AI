@@ -1,4 +1,4 @@
-"""Compatibilite historique ; implementation dans pharmasupply.api.schemas."""
+"""Schémas des requêtes et réponses de l'API."""
 
 import sys
 from importlib import import_module

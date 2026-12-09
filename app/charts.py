@@ -1,4 +1,4 @@
-"""Compatibilite historique ; implementation dans front.charts."""
+"""Graphiques de demande pharmaceutique."""
 
 import sys
 from importlib import import_module

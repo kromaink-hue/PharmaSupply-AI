@@ -1,4 +1,4 @@
-"""Compatibilite historique ; implementation dans front.ui."""
+"""Vues Streamlit de PharmaSupply AI."""
 
 import sys
 from importlib import import_module

@@ -1,4 +1,4 @@
-"""Compatibilite historique ; implementation dans front.theme."""
+"""Thème visuel de PharmaSupply AI."""
 
 import sys
 from importlib import import_module

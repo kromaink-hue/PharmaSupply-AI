@@ -21,11 +21,11 @@ app/                            Entrées historiques, outils CLI et config compa
 cloud/                          Entrée et dépendances légères Streamlit Cloud
 ```
 
-Les implémentations déplacées ne sont pas dupliquées. `app/*.py` et les anciens modules `application.api`, `schemas`, `security`, `stocks_locaux` et `decision` conservent les imports et commandes des notebooks, conteneurs et tâches Windows. Les routes restent regroupées dans la factory `api/main.py` pour préserver leur injection de dépendances. `application/client.py` reste partagé avec les workers ; `front/client.py` donne accès au même client sans importer de moteur. `app/config.json` reste à son chemin historique pour les jobs existants. Ces écarts évitent de modifier les contrats déployés.
+L’interface communique avec FastAPI par HTTP. Les jobs, workers et planificateurs sont regroupés dans `application/` ; les routes et schémas API sont dans `api/`.
 
 Python 3.11, uv 0.13.6 et Docker Linux x86_64. Versions et empreintes : `uv.lock`. Gemma est utilisé avec le RAG, sans fine-tuning.
 
-Le [parcours des notebooks](docs/parcours_notebooks.md) recense les carnets conservés et les retraits justifiés. Les originaux pédagogiques restent locaux ; leurs cellules de calcul sont exportées sans Markdown ni sorties dans `notebook_code/`.
+Les originaux pédagogiques restent locaux ; leurs cellules de calcul sont exportées sans Markdown ni sorties dans `notebook_code/`.
 
 ```sh
 uv sync --frozen --extra app --extra corpus --extra sources --group test
@@ -40,4 +40,4 @@ Frontend Community Cloud : branche `main`, entrée `cloud/streamlit_app.py`, Pyt
 
 Backend : Docker sur Windows, modèles et données conservés localement ; HTTPS temporaire par Cloudflare Quick Tunnel. Démarrage : `powershell -ExecutionPolicy Bypass -File scripts/demarrer_demo.ps1` depuis le projet local avec ses actifs privés. L'URL du tunnel change à sa recréation : actualiser alors le secret Streamlit. Le PC doit rester allumé.
 
-Aucune donnée, aucun poids, corpus, index ou secret inclus. Les stocks restent en mémoire de session ; la démonstration publique demande une confirmation et des données fictives. Les entraînements nécessitent leurs données locales ; les scripts ne constituent pas un lancement global automatique. La refactorisation reste sur sa branche de validation : aucun changement de main ou de production avant accord.
+Aucune donnée, aucun poids, corpus, index ou secret inclus. Les stocks restent en mémoire de session ; la démonstration publique demande une confirmation et des données fictives. Les entraînements nécessitent leurs données locales ; les scripts ne constituent pas un lancement global automatique.

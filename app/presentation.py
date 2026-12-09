@@ -1,4 +1,4 @@
-"""Compatibilite historique ; implementation dans front.presentation."""
+"""Mise en forme des résultats de l'application."""
 
 import sys
 from importlib import import_module
