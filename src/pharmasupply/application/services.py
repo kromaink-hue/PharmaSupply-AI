@@ -85,14 +85,15 @@ def prevoir(root, params, destination):
 
 
 def repondre(root, params, destination):
+    question = str(params.get("question", "")).strip()
+    if not question or len(question) > 600:
+        raise ValueError("La question doit contenir entre 1 et 600 caractères.")
+
     from pharmasupply.pharmasentinel.gemma_rag import serveur_local, sha256
     from pharmasupply.pharmasentinel.preuves_v2 import generer_v2, messages_v2, verifier_reponse
     from pharmasupply.pharmasentinel.recherche import IndexRecherche
     from pharmasupply.pharmasentinel.recherche_v2 import rechercher_v2
 
-    question = str(params.get("question", "")).strip()
-    if not question or len(question) > 600:
-        raise ValueError("La question doit contenir entre 1 et 600 caractères.")
     root, destination = Path(root), Path(destination)
     app_config = lire(root / "app/config.json")
     config = lire(root / app_config["sentinel_config"])

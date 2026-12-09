@@ -853,6 +853,7 @@ notebook = [
 ]
 test = [
     { name = "pytest" },
+    { name = "pyyaml" },
 ]
 
 [package.metadata]
@@ -896,7 +897,10 @@ notebook = [
     { name = "nbclient", specifier = "==0.11.0" },
     { name = "nbformat", specifier = "==5.11.1" },
 ]
-test = [{ name = "pytest", specifier = "==9.2.0" }]
+test = [
+    { name = "pytest", specifier = "==9.2.0" },
+    { name = "pyyaml", specifier = "==6.0.4" },
+]
 
 [[package]]
 name = "pillow"

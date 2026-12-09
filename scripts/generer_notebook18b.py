@@ -45,7 +45,7 @@ import pandas as pd
 from IPython.display import display
 ROOT=Path(os.environ.get('PHARMASUPPLY_DATA_ROOT',Path.cwd())).resolve()
 if ROOT.name=='notebooks': ROOT=ROOT.parent
-CODE=Path(os.environ.get('PHARMASUPPLY_CODE_ROOT',ROOT/'tmp/connexion_api_moteur_v1'))
+CODE=Path(os.environ.get('PHARMASUPPLY_CODE_ROOT',{str(repo)!r}))
 RUN=ROOT/'reports/pharmasupply18b/validation_locale_v1'
 GENERATED=RUN/'code_modifiable'
 GENERATED.mkdir(parents=True,exist_ok=True)
@@ -128,7 +128,7 @@ display(forecast_figure(forecasts,history,'R06A'))
 
 Les fichiers générés sont superposés à une copie de préparation du code existant. Cela ne réécrit pas le checkout. Le déploiement local utilise ces fichiers éditables, conserve les volumes et les ports 8018/8518, et ne copie aucune donnée ni aucun poids dans l’image.''')
     code('''BUILD=RUN/'contexte_docker_modifiable'
-for name in ['src','config','app']:
+for name in ['src','config','app','front']:
     shutil.copytree(CODE/name,BUILD/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.key','secrets.toml','.env'))
 for relative in FILES:
     target=BUILD/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(GENERATED/relative,target)
@@ -178,6 +178,11 @@ Les nouveaux mois Medic’AM restent bloqués par la vérification humaine. Geod
     print('Notebook exécuté :',path,flush=True)
 
 
-if __name__=='__main__':
+def main() -> None:
+    """Partager les arguments des anciennes commandes de génération du 18b."""
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,required=True);p.add_argument('--run',type=Path,required=True)
     a=p.parse_args();execute(a.root,a.run)
+
+
+if __name__=='__main__':
+    main()

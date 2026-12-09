@@ -9,5 +9,6 @@ RUN UV_PROJECT_ENVIRONMENT=/usr/local UV_LINK_MODE=copy uv sync --frozen --extra
 COPY --chown=pharma:pharma src /workspace/src
 COPY --chown=pharma:pharma config /workspace/config
 COPY --chown=pharma:pharma app /workspace/app
+COPY --chown=pharma:pharma front /workspace/front
 USER pharma
 EXPOSE 8000 8501

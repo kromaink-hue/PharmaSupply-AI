@@ -19,16 +19,16 @@ def nettoyer(text):
 def preparer():
     TARGET.mkdir(parents=True, exist_ok=True)
     paths = []
-    for folder in ['src', 'scripts', 'tests', 'app', 'cloud', 'config', 'deploy']:
+    for folder in ['src', 'scripts', 'tests', 'app', 'front', 'cloud', 'config', 'deploy', '.github']:
         for p in (ROOT / folder).rglob('*'):
             if not p.is_file() or '__pycache__' in p.parts:
                 continue
-            if p.suffix not in {'.py', '.ps1', '.toml', '.yaml', '.json', '.txt'} and p.name not in {'Dockerfile', 'Caddyfile', '.env.example'}:
+            if p.suffix not in {'.py', '.ps1', '.toml', '.yaml', '.yml', '.json', '.txt'} and p.name not in {'Dockerfile', 'Caddyfile', '.env.example'}:
                 continue
             if p.name.startswith('preparer_notebook') or p.name in {'preparer_notebook.py', 'produire_bilan.py', 'sources_locales_20261106.json'}:
                 continue
             paths.append(p)
-    paths += [ROOT / n for n in ['compose.yaml', 'pyproject.toml', '.dockerignore', '.env.example', '.streamlit/config.toml', '.streamlit/secrets.example.toml', 'requirements-geodair.txt', 'telecharger_geodair_corrige.py', 'telecharger_pollution_kaggle.py']]
+    paths += [ROOT / n for n in ['compose.yaml', 'pyproject.toml', 'uv.lock', '.python-version', '.dockerignore', '.env.example', '.streamlit/config.toml', '.streamlit/secrets.example.toml', 'requirements-geodair.txt', 'telecharger_geodair_corrige.py', 'telecharger_pollution_kaggle.py']]
     for p in paths:
         name = p.relative_to(ROOT)
         dest = TARGET / name

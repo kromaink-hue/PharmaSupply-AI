@@ -8,4 +8,4 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 os.environ["PHARMASUPPLY_DEPLOYMENT"] = "public"
-runpy.run_path(str(ROOT / "app/streamlit_app.py"), run_name="__main__")
+runpy.run_path(str(ROOT / "front/streamlit_app.py"), run_name="__main__")

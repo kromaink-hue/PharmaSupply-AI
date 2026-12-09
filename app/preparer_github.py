@@ -17,6 +17,10 @@ FRONTEND = ["app/__init__.py", "app/streamlit_app.py", "app/ui.py", "app/charts.
             "src/pharmasupply/application/client.py", "src/pharmasupply/application/security.py",
             "src/pharmasupply/referentiels/__init__.py", "src/pharmasupply/referentiels/atc3.py",
             "cloud/streamlit_app.py", "cloud/requirements.txt", ".streamlit/secrets.example.toml", ".streamlit/config.toml"]
+FRONTEND += ["front/__init__.py", "front/streamlit_app.py", "front/ui.py", "front/charts.py",
+             "front/theme.py", "front/presentation.py", "front/decision.py", "front/officine.py", "front/client.py",
+             "src/pharmasupply/api/__init__.py", "src/pharmasupply/api/security.py",
+             "src/pharmasupply/smart_reorder/__init__.py", "src/pharmasupply/smart_reorder/stocks.py"]
 
 PUBLIC_README = """# PharmaSupply AI
 
@@ -38,7 +42,7 @@ def preparer(root=ROOT):
     frontend["README.md"] = PUBLIC_README.encode("utf-8")
     frontend[".gitignore"] = b".streamlit/secrets.toml\n.env\n__pycache__/\n*.key\n"
     backend_paths = sorted({*root.glob("src/**/*.py"), *root.glob("config/**/*.json"),
-                            *root.glob("app/*.py"), *root.glob("deploy/backend/*")})
+                            *root.glob("app/*.py"), *root.glob("front/*.py"), *root.glob("deploy/backend/*")})
     backend_paths += [root / "deploy/backend/.env.example", root / "app/Dockerfile", root / "app/requirements.txt", root / "app/requirements-officine.txt",
                       root / "scripts/requirements-chronos16.txt", root / ".dockerignore",
                       root / ".streamlit/config.toml", root / "docs/deploiement25.md", root / "docs/pharmadecision.md"]

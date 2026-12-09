@@ -18,6 +18,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 COPY src ./src
 COPY config ./config
 COPY app ./app
+COPY front ./front
 COPY scripts ./scripts
 RUN useradd --uid 1000 --create-home pharma && \
     mkdir -p /state /workspace/data /cache/huggingface && \

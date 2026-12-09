@@ -32,6 +32,7 @@ RUN python -m pip install --no-cache-dir -r /tmp/officine-requirements.txt
 COPY src ./src
 COPY config ./config
 COPY app ./app
+COPY front ./front
 COPY .streamlit/config.toml ./.streamlit/config.toml
 RUN python app/runtime_manifest.py --server /opt/llama/bin/llama-server --output /opt/llama/runtime.json && \
     useradd --uid 1000 --create-home pharma && mkdir -p /state /workspace/data /workspace/models && \
