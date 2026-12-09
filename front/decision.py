@@ -6,6 +6,7 @@ import streamlit as st
 from front.charts import forecast_figure
 from front.presentation import mois, nombre
 from front.theme import cartes_prevision, entete
+from front.ui import message_indisponible
 from pharmasupply.referentiels.atc3 import libelle
 
 NIVEAUX = ["élevée", "modérée", "faible", "indéterminée"]
@@ -60,6 +61,7 @@ def table_affichage(rows, echeances):
 
 
 @st.fragment(run_every=5)
+@message_indisponible
 def tableau():
     from front import ui
 

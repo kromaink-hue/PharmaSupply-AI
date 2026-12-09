@@ -12,6 +12,23 @@ from pharmasupply.pharmademand.actualisation import echeances
 from pharmasupply.referentiels.atc3 import NOMS
 
 
+def test_tableau_erreur_api_est_masquee(monkeypatch):
+    from unittest.mock import Mock
+    from streamlit.testing.v1 import AppTest
+    from front import ui
+    from front.client import ApiError
+
+    client = Mock()
+    client.decision.side_effect = ApiError("API HTTP 500 : detail technique prive")
+    monkeypatch.setattr(ui, "runtime", lambda: client)
+    interface = AppTest.from_string("from app.decision import tableau\ntableau()").run()
+
+    assert not interface.exception
+    assert len(interface.error) == 1
+    assert "indisponible" in interface.error[0].value
+    assert "detail technique prive" not in str(interface)
+
+
 @pytest.fixture
 def setup(monkeypatch, tmp_path):
     state = {**echeances('2026-12-05'), 'empreinte_sources':'docs-test', 'empreinte_previsions':'forecast-test'}
