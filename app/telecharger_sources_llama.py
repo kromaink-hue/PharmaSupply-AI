@@ -1,4 +1,4 @@
-"""Récupération HTTPS de l'archive officielle au commit prévu."""
+"""Téléchargement des sources de llama.cpp."""
 
 import argparse
 import hashlib

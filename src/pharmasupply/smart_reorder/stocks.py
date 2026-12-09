@@ -166,7 +166,6 @@ def importer(contenu: bytes, nom_fichier: str) -> list[dict[str, Any]]:
             continue
         if len(values) != len(headers):
             raise ValueError(f"Ligne {numero} : nombre de colonnes incorrect.")
-        # Les colonnes supplémentaires ne rejoignent jamais les lignes de session.
         source = {k: v for k, v in zip(headers, values) if k in COLONNES}
         row = {key: None for key in COLONNES}
         cip = str(source["cip13"]).strip()

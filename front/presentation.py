@@ -1,4 +1,4 @@
-"""Formats et lectures descriptives pour l'interface."""
+"""Formatage des données affichées."""
 
 import json
 import math
@@ -37,7 +37,7 @@ def nombre(value):
 
 
 def tendance(prevision, historique, atc3, cible):
-    """Comparaison d'affichage au même mois de l'an passé."""
+    """Variation par rapport au même mois de l'année précédente."""
     reference_month = pd.Timestamp(cible).to_period("M") - 12
     selected = historique.loc[historique.atc3.eq(atc3)].copy()
     selected = selected.loc[pd.to_datetime(selected.periode).dt.to_period("M").eq(reference_month)]

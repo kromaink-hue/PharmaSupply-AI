@@ -1,4 +1,4 @@
-"""Parcours réel Smart Reorder : API, Streamlit et résultats des moteurs existants."""
+"""Vérification de Smart Reorder avec FastAPI et AppTest."""
 
 import json
 import os

@@ -1,4 +1,4 @@
-"""Préparer une copie publique du code versionné."""
+"""Préparation du code pour GitHub."""
 
 import json
 import re
@@ -17,7 +17,6 @@ def nettoyer(text):
 
 
 def preparer():
-    # Réutiliser la sélection Git et les exports Python déjà préparés.
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z"], cwd=ROOT
     ).decode("utf-8").split("\0")
@@ -34,7 +33,6 @@ def preparer():
             content = content.replace(
                 "Le [parcours des notebooks](docs/parcours_notebooks.md) recense les carnets conservés et les retraits justifiés. ", ""
             )
-        # Garde de publication existante : ne jamais copier une signature de secret.
         if any(re.search(pattern, content.encode("utf-8")) for pattern in SIGNATURES):
             raise ValueError(f"Publication refusée : {name}")
         dest = TARGET / name

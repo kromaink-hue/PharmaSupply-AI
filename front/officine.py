@@ -19,7 +19,7 @@ from pharmasupply.referentiels.atc3 import NOMS, libelle
 
 @st.cache_data(ttl=300, show_spinner=False)
 def _references_publiques():
-    # Exclusivement la BDPM publique ; aucun argument ni résultat d'officine.
+    # Cache partagé du référentiel BDPM public.
     from front.ui import runtime
 
     return runtime().referentiel_cip13()
@@ -144,7 +144,6 @@ def officine():
             st.session_state.officine_lignes = importer(data, upload.name)
             st.session_state.officine_signature = signature
         except (ValueError, UnicodeError):
-            # Les erreurs de validation ne reprennent jamais le contenu des cellules.
             st.error(
                 "Import refusé. Vérifiez les colonnes, les CIP13, les doublons et les nombres ; utilisez un CSV ou un .xlsx sans formule."
             )

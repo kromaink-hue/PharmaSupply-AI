@@ -1,4 +1,4 @@
-"""Archives de code revues par liste explicite."""
+"""Préparation des archives de publication."""
 
 import hashlib
 import json

@@ -1,4 +1,4 @@
-"""Validation locale de la livraison PharmaSupply AI."""
+"""Vérification de l'application avant lancement."""
 
 import re
 import subprocess

@@ -1,4 +1,4 @@
-"""Démarrage de l'archive publique avec les seules dépendances d'interface installées."""
+"""Vérification de l'interface Cloud avec AppTest."""
 
 import json
 import sys
@@ -20,7 +20,6 @@ def verifier():
             if not destination.is_relative_to(target.resolve()):
                 raise ValueError("Chemin d'archive invalide.")
         archive.extractall(target)
-    # L'archive est un dépôt autonome : les imports doivent provenir de son contenu.
     sys.path[:0] = [str(target), str(target / "src")]
     app = AppTest.from_file(str(target / "cloud/streamlit_app.py"), default_timeout=30).run()
     assert not app.exception

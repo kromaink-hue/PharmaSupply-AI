@@ -1,4 +1,4 @@
-"""Actualisation traçable du contrat LoRA V1.
+"""Actualisation des covariables Chronos V1.
 
 Les sources incompatibles sont documentées, jamais converties implicitement.
 Les absences restent NaN, comme dans les entrées natives d'entraînement Chronos.

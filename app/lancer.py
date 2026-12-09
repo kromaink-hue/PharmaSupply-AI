@@ -1,4 +1,4 @@
-"""Lance FastAPI puis Streamlit ; ferme uniquement les processus créés ici."""
+"""Démarrage local de FastAPI et Streamlit."""
 
 import argparse
 import os

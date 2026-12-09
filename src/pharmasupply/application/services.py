@@ -170,8 +170,7 @@ def synchroniser_veille(root, params, destination):
         with verrou_processus(root / config["runtime_path"] / "calcul.lock"):
             return actualiser_index(*args)
 
-    # BDPM/ANSM et associations ATC : même déclenchement quotidien et à l'ouverture.
-    # Un problème de référentiel conserve le dernier snapshot, sans inventer d'alerte.
+    # Actualisation quotidienne et à l'ouverture.
     from pharmasupply.referentiels.bdpm import actualiser, contexte
     from pharmasupply.pharmademand.actualisation import date_paris
     bdpm = contexte(root, "R06A")

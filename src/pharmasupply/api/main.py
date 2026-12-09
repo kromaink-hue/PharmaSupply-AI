@@ -72,7 +72,6 @@ def create_app(root: Path | str = ROOT, manager=None) -> FastAPI:
 
             return JSONResponse({"detail": "Requête trop volumineuse."}, status_code=413)
         response = await call_next(request)
-        # Aucun corps, en-tête d'authentification ou texte de question n'est journalisé.
         app.state.logger.info(
             "%s %s %d %.3fs",
             request.method,
