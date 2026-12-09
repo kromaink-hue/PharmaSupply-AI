@@ -9,9 +9,10 @@ from pharmasupply.ingestion.geodair_actualise import RENAME, daily_v1, monthly_v
 from pharmasupply.ingestion.public_archive import digest, atomic_json
 
 
-def geodair(root, output):
+def geodair(root, output, report=None):
     root=Path(root)
-    report=json.loads((root/'data/processed/geodair_actualise_v1/bilan.json').read_text(encoding='utf-8'))
+    if report is None:
+        report=json.loads((root/'data/processed/geodair_actualise_v1/bilan.json').read_text(encoding='utf-8'))
     month=pd.Timestamp(report['reproduction_figee']['mois']+'-01')
     frozen=[]
     start_column=next(k for k,v in RENAME.items() if v=='debut')
@@ -46,5 +47,11 @@ def geodair(root, output):
         'mensuels_v1_et_E2':report['comparaison'],'mensuels_arrondi_test_seulement':rounding[['variable','valeur']].to_dict('records'),
         'correction_appliquee':False,
         'conclusion':'Même panel station/jour ; les moyennes des heures E2 publiées ne reproduisent pas les journaliers qualifiés V1. Un simple arrondi ne suffit pas. Précision et validation amont non reconstituées : E2 reste exclu.'}
+    policy_path=Path(__file__).resolve().parents[3]/'config/pharmademand/geodair_e2_policy18b.json'
+    if policy_path.exists():
+        from pharmasupply.ingestion.geodair_actualise import accepted_tolerance
+        policy=json.loads(policy_path.read_text(encoding='utf-8'))
+        diagnostic['accepted_under_tolerance']=bool(policy['enabled'] and accepted_tolerance(diagnostic,policy['maximum_daily_delta_ug_m3']))
+        diagnostic['conclusion']='Équivalence exacte V1 non atteinte. '+(policy['label'] if diagnostic['accepted_under_tolerance'] else 'Tolérance non satisfaite : E2 non injecté.')
     atomic_json(output,diagnostic)
     return diagnostic

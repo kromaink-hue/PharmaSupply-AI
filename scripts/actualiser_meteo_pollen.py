@@ -22,7 +22,7 @@ for name,collect in [('meteo',update_weather),('pollution',update_pollution),('p
     except Exception as e:
         report['sources'][name]={'statut':'erreur','erreur':type(e).__name__+': '+str(e)}
 ok=(report['sources']['meteo']['statut'].startswith('compatible')
-    and report['sources']['pollution']['statut'] in ['compatible','partiel_e2_incompatible']
+    and report['sources']['pollution']['statut'] in ['compatible','compatible_sous_tolerance','partiel_e2_incompatible']
     and report['sources']['pollen']['statut']=='termine')
 report['statut']=('termine_raccordement_pollution_partiel' if ok and report['sources']['pollution']['statut']!='compatible'
                   else 'termine' if ok else 'collecte_partielle')

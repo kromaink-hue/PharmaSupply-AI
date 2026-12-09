@@ -172,6 +172,8 @@ def update(root, run, reference=None):
                     status['sources'][source]['last_collection_check']=quality.get('cree_le')
                     if quality.get('statut','').startswith(('partiel','bloque')):
                         status['alerts'].append(source+' : '+quality.get('motif',quality.get('erreur',quality['statut'])))
+                    elif quality.get('accepted_under_tolerance'):
+                        status['alerts'].append(source+' : '+quality['tolerance_policy']['label'])
                 except Exception as error:
                     status['sources'][source]={'status':'error','message':str(error)}
                     status['alerts'].append(source+' : '+str(error))

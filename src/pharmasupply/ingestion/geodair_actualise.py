@@ -90,6 +90,27 @@ def compatibility(delta):
     return covered==set(VARIABLES.values()) and bool(delta.conforme.all())
 
 
+def accepted_tolerance(diagnostic, maximum):
+    """Politique explicite, sans déclarer un arrondi ou une équivalence exacte."""
+    return bool(diagnostic['station_jours_communs']>0 and diagnostic['absents_E2']==0
+        and diagnostic['supplementaires_E2']==0 and np.isfinite(diagnostic['ecart_journalier_max'])
+        and diagnostic['ecart_journalier_max']<=maximum+1e-10)
+
+
+def authorize_e2(root, folder, report):
+    policy_path=Path(__file__).resolve().parents[3]/'config/pharmademand/geodair_e2_policy18b.json'
+    if not policy_path.exists():return False
+    policy=json.loads(policy_path.read_text(encoding='utf-8'))
+    if not policy['enabled'] or not report['reproduction_figee']['compatible']:return False
+    from pharmasupply.pharmademand.diagnostics18b import geodair
+    diagnostic=geodair(root,Path(folder)/'diagnostic_tolerance.json',report)
+    approved=accepted_tolerance(diagnostic,policy['maximum_daily_delta_ug_m3'])
+    report['accepted_under_tolerance']=approved
+    report['tolerance_policy']=policy
+    report['motif']=policy['label'] if approved else 'Tolérance E2 dépassée ou panel différent : E2 non injecté.'
+    return approved
+
+
 def frozen_control(root,baseline,month,folder):
     registry=json.loads((root/'data/metadata/consolidation_sources_autorisees.json').read_text(encoding='utf-8'))
     source=next(s for s in registry['sources'] if s['code']=='geodair')
@@ -116,15 +137,16 @@ def frozen_control(root,baseline,month,folder):
 
 
 def publish_accepted(folder,qualified,e2,overlap,report):
-    """Origines explicites : journaliers V1 locaux et E2 seulement si équivalent."""
+    """Origines explicites : journaliers V1 locaux et E2 si compatible ou accepté sous tolérance explicite."""
     local=qualified.loc[qualified.periode>overlap].copy()
     local['source']='Geodair : exports journaliers qualifies V1 locaux, collecte du 2026-11-05'
     local['sha256_source']=hashlib.sha256(''.join(p['sha256'] for p in report['reproduction_figee']['fichiers']).encode()).hexdigest()
     local['available_at']=report['cree_le']
     pieces=[local]
-    if report.get('compatible'):
+    if report.get('compatible') or report.get('accepted_under_tolerance'):
         recent=e2.loc[(e2.periode>overlap)&~e2.periode.isin(local.periode)].copy()
-        recent['source']=CATALOGUE;recent['available_at']=max(s['first_seen'] for s in report['sources'])
+        recent['source']=CATALOGUE+(' — E2 provisoire, tolérance explicite 0.5 ug/m3' if report.get('accepted_under_tolerance') else '')
+        recent['available_at']=max(s['first_seen'] for s in report['sources'])
         recent['sha256_source']=hashlib.sha256(''.join(s['sha256'] for s in report['sources']).encode()).hexdigest()
         pieces.append(recent)
     accepted=pd.concat(pieces,ignore_index=True)
@@ -241,6 +263,9 @@ def update_pollution(root,start=None,end=None):
         report['nature']='E2 provisoire ; moyenne des valeurs horaires publiées, sans arrondi quotidien supposé'
         if report['compatible']:
             report['statut']='compatible'
+            publish_accepted(folder,qualified,monthly,overlap,report)
+        elif authorize_e2(root,folder,report):
+            report['statut']='compatible_sous_tolerance'
             publish_accepted(folder,qualified,monthly,overlap,report)
         else:
             report['statut']='partiel_e2_incompatible'

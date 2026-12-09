@@ -9,6 +9,8 @@ import nbformat
 from nbclient import NotebookClient
 
 FILES=[
+('pyproject.toml','Déclarer les dépendances avec uv','Les versions du runtime fonctionnel sont conservées. Chronos reste sur son archive Git exacte et PyTorch sur l’index CPU officiel, pour Windows et Linux x86_64.'),
+('config/pharmademand/geodair_e2_policy18b.json','Déclarer la tolérance E2','Tolérance opérationnelle explicitement retenue : écart journalier maximal de 0,5 µg/m³ sur le même panel. L’historique V1 et les valeurs E2 ne sont pas réarrondis.'),
 ('src/pharmasupply/pharmademand/alimentation18b.py','Raccorder les mensuels qualifiés','Lit les lots autorisés, vérifie les empreintes et prépare le moteur en mémoire. Aucun poids ni historique n’est réécrit.'),
 ('src/pharmasupply/pharmademand/sources18b.py','Cadencer les sources et lire Medic’AM','Réutilise les caches et les connecteurs. La feuille ATC3 total est contrôlée dans le classeur, pas dans son nom. Les liens officiels directs ne contournent pas les vérifications humaines.'),
 ('src/pharmasupply/pharmademand/automatisation18b.py','Publier les snapshots et invalider le cache','Signe les valeurs qualifiées, publie atomiquement et réutilise le job si ses entrées sont identiques. Les métadonnées seules ne déclenchent pas d’inférence.'),
@@ -20,7 +22,8 @@ FILES=[
 ('deploy/pharmasupply18b/Dockerfile','Construire sans données ni poids','Réutilise l’image de dépendances et ajoute uniquement le code.'),
 ('deploy/pharmasupply18b/compose.yaml','Relier les services Docker','Conserve les ports 8018/8518 et les volumes de données, résultats et clés.'),
 ('tests/test_pharmasupply18b_reel.py','Tester les données et HTTP','Contrôle les résultats réels, les dates, l’authentification, les quantiles et les volumes Docker.'),
-('tests/test_automatisation18b.py','Tester les changements et les pannes','Contrôle les signatures, doublons, erreurs et caches dans des copies temporaires, sans prédictions simulées.')]
+('tests/test_automatisation18b.py','Tester les changements et les pannes','Contrôle les signatures, doublons, erreurs et caches dans des copies temporaires, sans prédictions simulées.'),
+('tests/test_geodair_tolerance18b.py','Contrôler la tolérance explicite','Accepte la limite demandée, refuse les dépassements, valeurs non finies et changements de panel.')]
 
 
 def execute(root,run):
@@ -65,9 +68,23 @@ display(pd.DataFrame({'Covariables':config.values['covariates']}))
     for i,(relative,title,explanation) in enumerate(FILES):
         md('### '+title+'\n\n'+explanation+'\n\n**Sortie :** `'+relative+'`.')
         code('%%writefile "{FILE_'+str(i)+'}"\n'+(repo/relative).read_text(encoding='utf-8'))
+    md('''### Verrouiller et réutiliser l’environnement avec uv
+
+`pyproject.toml` déclare les dépendances ; `uv.lock` fige leur résolution et les empreintes des distributions. Chronos conserve la révision `1224fafa91e1ecd6674f5204066b159e40b5e4a1`, PyTorch reste en **2.13.0+cpu** et FastAPI en **0.165.0**. Python 3.11.9 ou ultérieur dans la série 3.11 est utilisé. Les contraintes reprennent les versions du conteneur fonctionnel.
+
+La cellule vérifie le verrou sans modifier l’environnement existant. Pour reconstruire un environnement distinct : `uv sync --frozen --extra chronos --extra app --extra corpus --group test --group notebook`. Les tests utilisent `uv run --frozen --no-sync` pour préserver l’environnement déjà validé. Voir le [guide uv](https://docs.astral.sh/uv/concepts/projects/sync/) et l’[index PyTorch CPU](https://docs.astral.sh/uv/guides/integration/pytorch/).''')
+    code('''shutil.copy2(CODE/'uv.lock',GENERATED/'uv.lock')
+checked=subprocess.run(['uv','lock','--check','--offline','--project',str(GENERATED),'--python',sys.executable,'--no-python-downloads'],capture_output=True,text=True,encoding='utf-8')
+checked.check_returncode()
+print('uv.lock vérifié ; environnement fonctionnel non modifié.')
+import tomllib
+locked=tomllib.loads((GENERATED/'uv.lock').read_text(encoding='utf-8'))
+versions={p['name']:p['version'] for p in locked['package']}
+display(pd.DataFrame([{'Paquet':name,'Version verrouillée':versions[name]} for name in ['torch','chronos-forecasting','fastapi','transformers','peft','pandas','numpy']]))
+''')
     md('''## 3. Collecte indépendante de l’interface
 
-[Sentinelles](https://www.sentiweb.fr/?page=api) publie chaque semaine : contrôle de version au plus une fois par jour. [Météo-France](https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes) actualise quotidiennement ses fichiers récents. [Geod’air](https://www.data.gouv.fr/datasets/donnees-temps-reel-de-mesure-des-concentrations-de-polluants-atmospheriques-reglementes-1) fournit des observations horaires, mais seuls les mois compatibles V1 sont injectés. Les calendriers sont vérifiés chaque semaine et selon leur couverture. [Medic’AM](https://www.assurance-maladie.ameli.fr/etudes-et-donnees/medicaments-classe-atc-medicam) est une série mensuelle.
+[Sentinelles](https://www.sentiweb.fr/?page=api) publie chaque semaine : contrôle de version au plus une fois par jour. [Météo-France](https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes) actualise quotidiennement ses fichiers récents. [Geod’air](https://www.data.gouv.fr/datasets/donnees-temps-reel-de-mesure-des-concentrations-de-polluants-atmospheriques-reglementes-1) fournit des observations horaires, mais seuls les mois compatibles V1 ou acceptés sous la tolérance E2 explicite sont injectés. Les calendriers sont vérifiés chaque semaine et selon leur couverture. [Medic’AM](https://www.assurance-maladie.ameli.fr/etudes-et-donnees/medicaments-classe-atc-medicam) est une série mensuelle.
 
 Entrées du bloc : les caches et lots qualifiés. Sortie : un snapshot atomique et un job V1. Deux passages identiques doivent conserver le même snapshot et le même job. La tâche existante reste à 9 h, heure de Paris ; elle ne dépend pas de Streamlit.''')
     code('''import pharmasupply.pharmademand as package
@@ -87,7 +104,7 @@ for message in state.get('alerts',[]): print('Alerte :',message)
 
 **Medic’AM :** la page et les deux ZIP officiels renvoient HTTP 403 avec une vérification humaine. Un en-tête de navigateur ne suffit pas. Le collecteur prévoit les liens directs, mais n’essaie pas de contourner cette vérification. Les nouveaux mois restent exclus tant que le fichier n’est pas téléchargé puis validé : feuille ATC3 total, seize classes, volumes, doublons et recouvrement exact avec V1.
 
-**Geod’air :** les 10 568 couples station/jour concordent, mais seules 316 valeurs journalières sont identiques. Un arrondi à une décimale n’en reproduit que 7 765 ; l’écart maximal est 0,5 µg/m³. Les journaliers qualifiés ne sont donc pas reproduits à partir des heures E2 publiées. Les moyennes nationales restent différentes. La précision ou validation amont n’étant pas reconstituée, E2 reste exclu.
+**Geod’air :** les 10 568 couples station/jour concordent et l’écart maximal est 0,5 µg/m³. Les E2 sont désormais conservés sous cette **tolérance opérationnelle explicite**, sans modifier l’historique V1. L’équivalence exacte n’est pas revendiquée : seules 316 valeurs sont identiques, et un arrondi à une décimale n’en reproduit que 7 765. La provenance signale « E2 provisoire accepté sous tolérance » ; le contrôle bloquera si cette limite ou le panel ne sont plus respectés.
 
 Le code suivant relit seulement les archives existantes et produit un diagnostic. Il ne corrige aucune concentration.''')
     code('''from pharmasupply.pharmademand.diagnostics18b import geodair
@@ -115,9 +132,10 @@ for name in ['src','config','app']:
     shutil.copytree(CODE/name,BUILD/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.key','secrets.toml','.env'))
 for relative in FILES:
     target=BUILD/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(GENERATED/relative,target)
+shutil.copy2(GENERATED/'uv.lock',BUILD/'uv.lock')
 env=dict(os.environ,PHARMASUPPLY_18B_DATA=str(ROOT),PHARMASUPPLY_18B_RUN=str(RUN),PHARMASUPPLY_18B_HF_CACHE=str(Path.home()/'.cache/huggingface'))
 compose=['docker','compose','--project-directory',str(BUILD),'-f',str(BUILD/'deploy/pharmasupply18b/compose.yaml')]
-build=subprocess.run(['docker','build','--network=none','-t','pharmasupply-ai18b:local','-f',str(BUILD/'deploy/pharmasupply18b/Dockerfile'),str(BUILD)],env=env,capture_output=True,text=True,encoding='utf-8')
+build=subprocess.run(['docker','build','-t','pharmasupply-ai18b:local','-f',str(BUILD/'deploy/pharmasupply18b/Dockerfile'),str(BUILD)],env=env,capture_output=True,text=True,encoding='utf-8')
 (RUN/'automation/docker_modifiable.log').write_text(build.stdout+build.stderr,encoding='utf-8');build.check_returncode()
 started=subprocess.run(compose+['up','-d','--wait'],env=env,capture_output=True,text=True,encoding='utf-8');started.check_returncode()
 container=subprocess.check_output(compose+['ps','-q','api'],env=env,text=True).strip()
@@ -128,8 +146,8 @@ print('PharmaSupply AI : http://127.0.0.1:8518 — FastAPI : http://127.0.0.1:80
     md('''## 7. Tests ciblés et invariants
 
 Les cellules de test ci-dessus restent modifiables. Leur exécution contrôle les données réelles, les erreurs, les signatures et HTTP. Les cas de panne n’affectent que des copies temporaires. AppTest interroge l’API réelle depuis le conteneur ; ce n’est pas un test navigateur. La clé n’est jamais affichée.''')
-    code('''test_env=dict(env,PYTHONPATH=os.pathsep.join([str(CODE/'src'),str(CODE)]))
-tests=subprocess.run([sys.executable,'-m','pytest','-c',str(CODE/'pyproject.toml'),'--rootdir',str(CODE),str(GENERATED/'tests/test_pharmasupply18b_reel.py'),str(GENERATED/'tests/test_automatisation18b.py'),'-q','--tb=short'],cwd=CODE,env=test_env,capture_output=True,text=True,encoding='utf-8')
+    code('''test_env=dict(env,PYTHONPATH=os.pathsep.join([str(CODE/'src'),str(CODE)]),UV_PROJECT_ENVIRONMENT=sys.prefix)
+tests=subprocess.run(['uv','run','--project',str(CODE),'--frozen','--no-sync','python','-m','pytest','-c',str(CODE/'pyproject.toml'),'--rootdir',str(CODE),str(GENERATED/'tests/test_pharmasupply18b_reel.py'),str(GENERATED/'tests/test_automatisation18b.py'),str(GENERATED/'tests/test_geodair_tolerance18b.py'),'-q','--tb=short'],cwd=CODE,env=test_env,capture_output=True,text=True,encoding='utf-8')
 (RUN/'automation/tests_presentation.log').write_text(tests.stdout+tests.stderr,encoding='utf-8');print(tests.stdout);tests.check_returncode()
 ui_code="import json; from streamlit.testing.v1 import AppTest; at=AppTest.from_file('/workspace/app/pharmasupply18b.py',default_timeout=45).run(); print(json.dumps({'exceptions':len(at.exception),'tables':len(at.dataframe),'graphiques':len(at.get('plotly_chart'))})); assert not at.exception and len(at.get('plotly_chart'))>=1"
 ui=subprocess.run(['docker','exec','pharmasupply-ai18b-interface-1','python','-c',ui_code],capture_output=True,text=True,encoding='utf-8');ui.check_returncode();print(ui.stdout)
@@ -141,7 +159,7 @@ display(pd.DataFrame([{'V1 et poids intacts':intact,'Tests réussis':tests.retur
 
 PharmaSupply AI conserve V1 et ses transformations. Les cellules éditables génèrent les fichiers dans un dossier isolé ; les composants historiques sont importés. La collecte alimente directement le moteur et fonctionne indépendamment de l’interface. Les anciens résultats et notebooks sont archivés, pas supprimés.
 
-Les nouveaux mois Medic’AM restent bloqués par la vérification humaine ; Geod’air E2 reste exclu car ses journaliers ne reproduisent pas V1. Ces limites ne sont pas masquées par des données inventées. Le PC, la session et Docker doivent être disponibles pour le passage de 9 h. Aucun entraînement, hébergement distant ou merge Git n’est effectué.''')
+Les nouveaux mois Medic’AM restent bloqués par la vérification humaine. Geod’air E2 est retenu sous tolérance explicite de 0,5 µg/m³, avec sa provenance provisoire conservée. Le PC, la session et Docker doivent être disponibles pour le passage de 9 h. Aucun entraînement, hébergement distant ou merge Git n’est effectué.''')
     nb=nbformat.v4.new_notebook(cells=cells,metadata={'kernelspec':{'name':'pharmasupply18b','display_name':'PharmaSupply AI — Python','language':'python'}})
     path=root/'notebooks/18b_moteur_alimente_pharmasupply_ai.ipynb'
     old=root/'notebooks/18b_moteur_alimente_alyra.ipynb'
