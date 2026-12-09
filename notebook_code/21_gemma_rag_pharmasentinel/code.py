@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 from pathlib import Path
 
@@ -16,7 +18,7 @@ config = charger_configuration(racine)
 dossier = racine / config["output_path"]
 pd.set_option("display.max_colwidth", 85)
 
-# Cellule 3
+# Cellule 2
 # Fixer la configuration de génération pour les deux conditions.
 pd.DataFrame({
     "Paramètre": ["Modèle", "Quantification", "Calcul", "Contexte", "Réponse maximale", "Température", "Graine", "Recherche"],
@@ -24,7 +26,7 @@ pd.DataFrame({
                config["max_tokens"], config["temperature"], config["seed"], "Hybride RRF, top-5"],
 })
 
-# Cellule 5
+# Cellule 3
 jeu = questions(config)
 questions_table = pd.DataFrame(jeu)
 display(questions_table[["question_id", "categorie", "question", "repondable"]])
@@ -34,7 +36,7 @@ exemple_reference = next(q for q in jeu if q["question_id"] == "H01")
 display(Markdown("**Référence H01 :** " + exemple_reference["reponse_reference"]))
 display(pd.DataFrame(exemple_reference["preuves"])[["quote", "titre", "url_officielle"]])
 
-# Cellule 7
+# Cellule 4
 # Suivre une question depuis la recherche jusqu'aux messages envoyés au modèle.
 contextes = lire(dossier / "contextes.json")
 exemple_contexte = next(q for q in contextes["questions"] if q["question_id"] == "A04")
@@ -48,7 +50,7 @@ source = exemple_contexte["passages"][0]
 display(Markdown("**Extrait S1 :** " + source["texte"]))
 display(Markdown(f"**Source :** [{source['titre']}]({source['url_officielle']}) — {source['organisme_source']}, passage `{source['passage_id']}`."))
 
-# Cellule 9
+# Cellule 5
 # Exécuter les générations manquantes ou relire l'expérience déjà sauvegardée.
 dossier = executer_experience(config)
 reponses = lire(dossier / "reponses.json")
@@ -60,7 +62,7 @@ display(Markdown(
     f"Chargement de l'encodeur de recherche : **{contextes['chargement_encodeur_secondes']:.1f} s**."
 ))
 
-# Cellule 11
+# Cellule 6
 # Relier chaque note à la réponse et à sa référence documentaire.
 details, scores = evaluer_reponses(
     dossier, racine / "config/pharmasentinel/revue_gemma21_v1.json"
@@ -85,7 +87,7 @@ display(Markdown(
     "L'existence d'une citation ne suffit donc pas à valider son contenu."
 ))
 
-# Cellule 12
+# Cellule 7
 # Comparer la qualité et le temps de réponse sans confondre leurs unités.
 figure, axes = plt.subplots(1, 2, figsize=(10, 3.5))
 couleurs = ["#007F86", "#B56B2B"]
@@ -101,7 +103,7 @@ figure.tight_layout()
 figure.savefig(dossier / "comparaison_qualite_latence.png", dpi=150, bbox_inches="tight")
 plt.show()
 
-# Cellule 14
+# Cellule 8
 # Lire une réussite, une erreur temporelle, un dosage et une abstention.
 for identifiant in ["A04", "P02", "H01", "N02"]:
     exemple = details[details.question_id.eq(identifiant)]

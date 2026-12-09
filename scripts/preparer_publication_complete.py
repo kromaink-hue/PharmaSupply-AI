@@ -44,7 +44,7 @@ def preparer():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(content, encoding='utf-8')
     manifest = []
-    for nb in sorted((ROOT / 'notebooks').glob('*.ipynb')) + [ROOT / 'Projet.ipynb']:
+    for nb in sorted((ROOT / 'notebooks').glob('*.ipynb')):
         cells = json.loads(nb.read_text(encoding='utf-8'))['cells']
         pieces = []
         for i, cell in enumerate(cells):

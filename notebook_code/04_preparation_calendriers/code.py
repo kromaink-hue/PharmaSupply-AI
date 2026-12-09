@@ -1,4 +1,6 @@
-# Cellule 2
+
+
+# Cellule 1
 # Importer les bibliothèques nécessaires à la préparation.
 from pathlib import Path
 from datetime import datetime, timezone
@@ -33,7 +35,7 @@ def montrer(nom):
     plt.show()
     plt.close()
 
-# Cellule 4
+# Cellule 2
 # Rechercher les fichiers calendaires dans les sous-dossiers.
 cles = ["calend", "vacanc", "scolair", "ferie", "féri"]
 fichiers = sorted(
@@ -81,7 +83,7 @@ display(
 print("Période :", DEBUT, "à", FIN)
 print("Producteur :", preuve_vacances["producer"])
 
-# Cellule 6
+# Cellule 3
 # Charger le CSV en conservant les valeurs sources sous forme de texte.
 vacances = pd.read_csv(fichier_vacances, dtype=str)
 colonnes = ["date", "vacances_zone_a", "vacances_zone_b", "vacances_zone_c", "nom_vacances"]
@@ -104,7 +106,7 @@ print(
     vacances.date.max().date(),
 )
 
-# Cellule 9
+# Cellule 4
 # Distinguer les ponts des vacances principales à partir du libellé source.
 est_pont = vacances.nom_vacances.fillna("").str.contains("Pont", case=False, regex=False)
 lignes = []
@@ -134,7 +136,7 @@ display(
     )
 )
 
-# Cellule 12
+# Cellule 5
 # Charger les dates et conserver leur fichier d’origine.
 lignes = []
 for path in feries_paths:
@@ -162,7 +164,7 @@ quotidien["mois"] = quotidien.date.dt.strftime("%Y-%m")
 display(controle_feries.to_frame("dates_feriees"))
 display(feries.head())
 
-# Cellule 15
+# Cellule 6
 # Regrouper les journées par zone et mois.
 mensuels_zones = quotidien.groupby(["zone", "mois"], as_index=False).agg(
     jours_mois=("date", "size"),
@@ -217,7 +219,7 @@ mensuel = mensuel.reset_index()
 display(mensuel.head())
 display(mensuels_zones.groupby(["zone", "qualite"]).size().to_frame("mois"))
 
-# Cellule 18
+# Cellule 7
 # Comparer les totaux annuels et les jours fériés tombant en semaine.
 fig, axes = plt.subplots(1, 2, figsize=(13, 4))
 controle_feries.plot.bar(ax=axes[0], title="Jours fériés communs par année")
@@ -281,7 +283,7 @@ ax.set(title="Vacances par zone en 2026", xlabel="Mois", ylabel="Jours")
 montrer("06_zoom_2026")
 display(exemple)
 
-# Cellule 21
+# Cellule 8
 # Identifier les fichiers des jours fériés et des vacances.
 hash_feries = hashlib.sha256(
     "".join(sorted((sha256(p) for p in feries_paths))).encode()
@@ -367,7 +369,7 @@ for r in mensuel.itertuples():
 signaux = pd.DataFrame(signaux)
 display(signaux[["indicateur", "periode", "valeur", "unite"]].head())
 
-# Cellule 24
+# Cellule 9
 # Enregistrer les tableaux propres et les variables mensuelles.
 variables = [
     "jours_feries",

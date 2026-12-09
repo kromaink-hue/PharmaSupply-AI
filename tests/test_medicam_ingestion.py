@@ -93,7 +93,7 @@ def test_real_sources_reproducible():
     raw = root / "data/raw/medicam"
     if not raw.exists():
         pytest.skip("Sources locales non distribuees")
-    protected = [root / "Projet.ipynb", *root.glob("notebooks/*.ipynb")]
+    protected = [*root.glob("*.ipynb"), *root.glob("notebooks/*.ipynb")]
     before = {p: sha256(p) for p in protected}
     one, _, report = consolidate(raw)
     two, _, _ = consolidate(raw)

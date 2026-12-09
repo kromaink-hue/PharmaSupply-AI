@@ -1,4 +1,6 @@
-# Cellule 2
+
+
+# Cellule 1
 # Charger les références et préparer la période commune.
 from pathlib import Path
 import json, re, unicodedata
@@ -43,7 +45,7 @@ def graphique(nom):
 sources_retenues = pd.DataFrame(REGISTRE["sources"])
 display(sources_retenues[["source", "lot"]])
 
-# Cellule 5
+# Cellule 2
 # Harmoniser les mois sans changer les valeurs des exports.
 medicam = charger("medicam").rename(columns={"mois": "periode"})
 medicam["periode"] = pd.to_datetime(medicam.periode).astype("datetime64[ns]")
@@ -108,7 +110,7 @@ rnsa = charger("rnsa")
 rnsa["variable"] = "rnsa__" + rnsa.taxon.str.lower() + "__" + rnsa.methode
 ajouter(rnsa, "rnsa")
 
-# Cellule 8
+# Cellule 3
 # Conserver les variables calendaires et leurs dates de constat.
 calendrier = charger("vacances")
 definitions_cal = {
@@ -180,7 +182,7 @@ signaux.loc[instantane, "snapshot_seen_at"] = signaux.loc[instantane, "available
 signaux["publication_historique_documentee"] = False
 signaux["regle_disponibilite_resolue"] = signaux.nature.eq("calcul_date")
 
-# Cellule 11
+# Cellule 4
 # Une ligne par mois et ATC3, sans additionner les indicateurs externes.
 variables_mensuelles = signaux.pivot(index="periode", columns="variable", values="valeur").reindex(
     MOIS
@@ -204,7 +206,7 @@ print(
     f"{len(base):,} lignes, {base.periode.nunique()} mois, {base.atc3.nunique()} classes et {variables_mensuelles.shape[1]} indicateurs externes."
 )
 
-# Cellule 14
+# Cellule 5
 # Distinguer les absences structurelles des lacunes internes.
 def lacunes(serie):
     connu = serie.notna().to_numpy()
@@ -331,7 +333,7 @@ ax.set(
 )
 graphique("01_couverture")
 
-# Cellule 17
+# Cellule 6
 # Décrire les distributions sans correction automatique.
 statistiques = variables_mensuelles.agg(["count", "min", "max", "std", "skew"]).T.rename(
     columns={
@@ -385,7 +387,7 @@ statistiques_cible = (
     medicam.groupby("atc3").nombre_boites.agg(["count", "min", "max", "std", "skew"]).reset_index()
 )
 
-# Cellule 20
+# Cellule 7
 # Comparer des distributions représentatives, dans leurs unités propres.
 variable_grippe = spf.loc[
     spf.theme.eq("grippe") & spf.mesure.eq("passages") & spf.age.str.contains("Tous", case=False),
@@ -419,7 +421,7 @@ for ax, (titre, valeurs, unite) in zip(axes.flat, exemples):
     ax.set(title=f"{titre} (n={valeurs.notna().sum()})", xlabel=unite, ylabel="Mois")
 graphique("02_distributions")
 
-# Cellule 23
+# Cellule 8
 # Décrire les choix à comparer après la séparation chronologique.
 dictionnaire["imputation_proposee"] = np.where(
     dictionnaire.mois_valides.eq(175),
@@ -519,7 +521,7 @@ display(
     .to_frame()
 )
 
-# Cellule 26
+# Cellule 9
 # Conserver les masques séparément des valeurs.
 masque_manquant = variables_mensuelles.isna()
 qualite_mensuelle = signaux[
@@ -629,7 +631,7 @@ architecture = {
 }
 parametres["architecture"] = architecture
 
-# Cellule 29
+# Cellule 10
 # Définir la structure des futurs signaux numériques, sans créer d'observation.
 champs_signaux = {
     "indicateur": ("string", "Nom stable de l’indicateur quantifié."),
@@ -807,7 +809,7 @@ entrees_modeles = pd.DataFrame(
 display(entrees_modeles)
 print(f"{len(signaux_module2)} signal récent enregistré ; aucune valeur simulée.")
 
-# Cellule 32
+# Cellule 11
 # Exporter les valeurs et les informations nécessaires à leur réutilisation.
 tables = {
     "base_historique_commune": base,

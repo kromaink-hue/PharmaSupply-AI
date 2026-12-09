@@ -1,4 +1,6 @@
-# Cellule 2
+
+
+# Cellule 1
 from pathlib import Path
 from datetime import date, datetime, timezone
 import hashlib, html, io, json, re
@@ -41,7 +43,7 @@ def montrer(nom):
     plt.show()
     plt.close()
 
-# Cellule 4
+# Cellule 2
 # Rechercher les fichiers bruts dans les sous-dossiers concernés.
 fichiers = sorted((p for p in BRUT.rglob("*") if p.is_file()))
 inventaire = pd.DataFrame(
@@ -60,7 +62,7 @@ display(inventaire[["fichier", "extension", "octets"]].head(5))
 print(inventaire.groupby("extension").size())
 inventaire.to_csv(SORTIE / "inventaire_sources.csv", index=False, encoding="utf-8-sig")
 
-# Cellule 7
+# Cellule 3
 # Repérer le catalogue décrivant les indicateurs Sentinelles.
 catalogues = [p for p in fichiers if p.name == "indicators.json"]
 catalogue = json.loads(catalogues[0].read_text(encoding="utf-8-sig"))
@@ -85,7 +87,7 @@ for path in [p for p in fichiers if p.suffix.lower() == ".csv"]:
     aperçus[path] = (texte, d)
 display(next(iter(aperçus.values()))[1].head())
 
-# Cellule 10
+# Cellule 4
 # Définir les colonnes attendues dans les fichiers Sentinelles.
 colonnes = [
     "week",
@@ -162,7 +164,7 @@ display(
     observations.groupby(["indicator", "territoire"]).size().to_frame("lignes_sources").head(20)
 )
 
-# Cellule 13
+# Cellule 5
 # Retrouver le lundi correspondant à une semaine ISO valide.
 def debut_iso(semaine):
     return pd.Timestamp(date.fromisocalendar(int(str(semaine)[:4]), int(str(semaine)[4:]), 1))
@@ -210,7 +212,7 @@ print(
 )
 display(hebdo.groupby(["indicator", "qualite"]).size().to_frame("observations"))
 
-# Cellule 16
+# Cellule 6
 couvertures = []
 for (ind, geo), g in hebdo.groupby(["indicator", "geo_insee"]):
     attendues = pd.date_range(g.debut.min(), g.debut.max(), freq="7D")
@@ -236,7 +238,7 @@ display(stats)
 print("Valeurs absentes nationales :")
 display(national[national.inc100.isna()][["indicator", "week", "inc100", "fichier_source"]])
 
-# Cellule 19
+# Cellule 7
 # Créer la figure et ses axes pour présenter les résultats.
 fig, axes = plt.subplots(3, 1, figsize=(14, 10), sharex=True)
 for ax, ind in zip(axes, ["3", "6", "25"]):
@@ -259,7 +261,7 @@ for ax, ind in zip(axes, ["3", "6", "25"]):
     ax.axvspan(pd.Timestamp("2020-01-01"), pd.Timestamp("2023-01-01"), alpha=0.12, color="gray")
 montrer("02_zoom_2018_2023")
 
-# Cellule 22
+# Cellule 8
 # Sélectionner la période réservée à l’exploration descriptive.
 exploration = national[national.debut.between("2012-01-01", "2025-12-31")].copy()
 exploration["semaine_iso"] = exploration.debut.dt.isocalendar().week.astype(int)
@@ -286,7 +288,7 @@ display(
     )
 )
 
-# Cellule 25
+# Cellule 9
 # Sélectionner les séries régionales et conserver leurs territoires.
 regions = hebdo[~hebdo.geo_insee.eq("FR")].copy()
 display(
@@ -305,7 +307,7 @@ for ax, ind in zip(axes, ["3", "6"]):
     ax.set_xlabel("Taux hebdo / 100 000")
 montrer("05_regions_exploration")
 
-# Cellule 28
+# Cellule 10
 # Calculer un résumé mensuel uniquement lorsque tous les jours sont couverts.
 def moyenne_mensuelle_complete(semaine):
     base = semaine[["debut", "inc100", "observation_id", "available_at", "qualite"]].reset_index(
@@ -365,7 +367,7 @@ display(
     ]
 )
 
-# Cellule 31
+# Cellule 11
 # Résumer la couverture des séries mensuelles.
 bilan_mensuel = (
     mensuels.groupby(["indicator", "indicateur", "territoire", "geo_name"])
@@ -407,7 +409,7 @@ ax.set_title(
 )
 montrer("07_couverture_mensuelle")
 
-# Cellule 35
+# Cellule 12
 # Enregistrer les résultats dans le dossier de sortie.
 observations.to_parquet(SORTIE / "observations_sources.parquet", index=False)
 hebdo.to_parquet(SORTIE / "sentinelles_hebdomadaire.parquet", index=False)

@@ -2,7 +2,7 @@
 
 Livrables locaux : `notebooks/27_colab_chronos2_lora_v2_pollens.ipynb` et un ZIP
 privé sous `data/processed/chronos_v2_pollen27/colab/pollen27_<horodatage>/`.
-Le notebook 27 initial est conservé. Le ZIP contient les données minimales
+Le protocole est conservé dans la configuration et les modules de préparation. Le ZIP contient les données minimales
 jusqu'à décembre 2024, le protocole, le runner autonome, les fonctions V1
 réutilisées, les versions et les deux adaptateurs V1 copiés pour comparaison.
 Ni données ni poids ni ZIP ne doivent être publiés sur GitHub.

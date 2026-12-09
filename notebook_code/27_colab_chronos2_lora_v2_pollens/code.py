@@ -1,3 +1,6 @@
+
+
+# Cellule 1
 from pathlib import Path
 import hashlib, json, zipfile, sys, subprocess, os, uuid
 EXPECTED_ZIP_SHA256 = '032e352033ce522ece8dc5a16200418c7e180c79fa203d4f792f3e2f1959f228'
@@ -24,6 +27,7 @@ OUTPUT = DRIVE / 'runs' / 'pollen27_20261208T021444125393Z' / RUN_ID
 FENETRES = [12, 24]  # 12 principale ; 24 secondaire, reprise indépendante par fenêtre.
 print('Source privée :', BUNDLE_ZIP.name)
 
+# Cellule 2
 assert BUNDLE_ZIP.is_file(), 'Le ZIP doit être présent dans le panneau Fichiers de Colab (/content)'
 def digest(path):
     with path.open('rb') as f:
@@ -51,6 +55,7 @@ for name, expected in manifest['files'].items():
     assert p.resolve().is_relative_to(BUNDLE.resolve()) and digest(p) == expected, name
 print('Intégrité validée :', len(manifest['files']), 'fichiers')
 
+# Cellule 3
 env = json.loads((BUNDLE / 'environment.json').read_text())
 subprocess.run([sys.executable, '-m', 'pip', 'uninstall', '-y', 'torchvision', 'torchaudio'], check=True)
 subprocess.run([sys.executable, '-m', 'pip', 'install', '--upgrade', '-r', str(BUNDLE / 'requirements-colab.txt')], check=True)
@@ -63,21 +68,25 @@ import runner_v2 as runner
 runner.verify_tree(BUNDLE)
 print('Versions requises :', env['versions'])
 
+# Cellule 4
 CHECKS = runner.data_check(BUNDLE)
 print(json.dumps(CHECKS, indent=2))
 import pandas as pd
 display(pd.read_parquet(BUNDLE / 'data/plan_backtest_apparie.parquet')
         .groupby(['split', 'context_length']).agg(origines=('origin_month', 'nunique'), classes=('atc3', 'nunique'), exemples=('atc3', 'size')))
 
+# Cellule 5
 GPU_CHECK = runner.gpu_check(BUNDLE)
 print(json.dumps(GPU_CHECK, indent=2))
 
+# Cellule 6
 RESULTATS_TRAIN = runner.train(
     BUNDLE, OUTPUT, FENETRES,
     confirm=runner.TOKEN, resume=True,
 )
 print(json.dumps(RESULTATS_TRAIN, indent=2))
 
+# Cellule 7
 BACKTEST_DIR = Path(runner.evaluate(BUNDLE, OUTPUT, FENETRES))
 SCORES = pd.read_csv(BACKTEST_DIR / 'metriques.csv')
 print('Comparaison globale sur le test historique :')
@@ -91,6 +100,7 @@ display(Image(filename=str(BACKTEST_DIR / 'global.png')))
 display(Image(filename=str(BACKTEST_DIR / 'R06A.png')))
 print('Delta V2 moins V1 négatif : erreur plus faible avec pollen sur ce backtest.')
 
+# Cellule 8
 EXPORT_ZIP = Path(runner.export_results(BUNDLE, OUTPUT, FENETRES))
 print('Export Drive :', EXPORT_ZIP)
 print('SHA256 :', runner.sha(EXPORT_ZIP))

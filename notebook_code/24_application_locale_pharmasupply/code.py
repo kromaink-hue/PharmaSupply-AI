@@ -1,4 +1,6 @@
-# Cellule 2
+
+
+# Cellule 1
 from pathlib import Path
 import sys
 ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / 'app/config.json').is_file())
@@ -11,7 +13,7 @@ from app.charts import forecast_figure_static
 api = ApiClient(ROOT)
 api.request('GET', '/health')
 
-# Cellule 5
+# Cellule 2
 from typing import Annotated
 from pydantic import Field, StrictInt, field_validator
 from pharmasupply.application.schemas import Entree
@@ -35,7 +37,7 @@ class Prevision(Entree):
             raise ValueError("Horizons disponibles : 1, 3 et 6 mois.")
         return value
 
-# Cellule 7
+# Cellule 3
 from inspect import getsource
 from IPython.display import Code
 from pharmasupply.application.api import create_app
@@ -44,7 +46,7 @@ for chemin in ['/v1/catalogue', '/v1/previsions', '/v1/questions']:
     route = next(r for r in backend.routes if r.path == chemin)
     display(Code(getsource(route.endpoint), language='python'))
 
-# Cellule 8
+# Cellule 4
 from pharmasupply.application.client import ApiError
 try:
     api.request('POST', '/v1/previsions', json={
@@ -52,7 +54,7 @@ try:
 except ApiError as erreur:
     print(erreur)
 
-# Cellule 10
+# Cellule 5
 demande = Prevision(origine='2026-06', classes=['R06A', 'J01C'], horizons=[1, 3, 6])
 display(demande.model_dump())
 couverture = api.catalogue(demande.classes, demande.horizons)
@@ -61,7 +63,7 @@ display(pd.DataFrame([{
     'Fin des calendriers': couverture['fin_calendrier'], 'Dernière origine H1/H3/H6': couverture['origine_max']
 }]))
 
-# Cellule 13
+# Cellule 6
 import time
 
 def prevoir(root, params, destination):
@@ -82,7 +84,7 @@ def prevoir(root, params, destination):
             "modele": result.provenance["effectifs_statuts"], "secondes": time.perf_counter() - start,
             "repli": bool(result.forecasts.statut_inference.ne("chronos_ok").any())}
 
-# Cellule 14
+# Cellule 7
 id_prevision = api.submit('demand', demande.model_dump())
 etat_prevision = api.wait(id_prevision)
 resultat = api.result(id_prevision)
@@ -94,14 +96,14 @@ display(previsions[['atc3', 'mois_cible', 'horizon', 'prevision_boites', 'p10', 
 display({'État': etat_prevision['statut'], 'Repli saisonnier': etat_prevision['resultat']['repli'],
          'Adaptation': resultat['provenance']['adapter_version']})
 
-# Cellule 15
+# Cellule 8
 figure = forecast_figure_static(previsions, historique, 'R06A')
 figure.savefig(ROOT / 'reports/application24/previsions_reelles.png', dpi=150, bbox_inches='tight')
 display(figure)
 import matplotlib.pyplot as plt
 plt.close(figure)
 
-# Cellule 18
+# Cellule 9
 controle_veille = lire(ROOT / 'reports/application24/veille_idempotence.json')
 bilans = [p['bilan'] for p in controle_veille['passages']]
 display(pd.DataFrame([{
@@ -112,14 +114,14 @@ display(pd.DataFrame([{
 display({'Corpus et index inchangés au second passage': controle_veille['empreintes_inchangees'],
          'Identifiants uniques': controle_veille['aucun_doublon_identifiant']})
 
-# Cellule 19
+# Cellule 10
 documents = pd.DataFrame(api.publications()['documents'])
 display(documents.loc[documents.date_publication.notna(),
     ['titre', 'organisme_source', 'date_publication', 'format', 'url_officielle']].head(6))
 display({'Documents consultables': len(documents),
          'Date de publication non vérifiée': int(documents.date_publication.isna().sum())})
 
-# Cellule 23
+# Cellule 11
 import gc
 from pharmasupply.pharmasentinel.recherche import IndexRecherche
 from pharmasupply.pharmasentinel.recherche_v2 import rechercher_v2
@@ -133,14 +135,14 @@ display(passages[['titre', 'organisme_source', 'url_officielle']].head(3))
 del index
 gc.collect()
 
-# Cellule 25
+# Cellule 12
 from pharmasupply.application.services import repondre
 source_gemma = getsource(repondre)
 debut = source_gemma.index('        with serveur_local(config)')
 fin = source_gemma.index('    if generated:', debut)
 display(Code(source_gemma[debut:fin], language='python'))
 
-# Cellule 26
+# Cellule 13
 id_question = api.submit('sentinel', {
     'question': 'Que dit le bulletin du 2 décembre 2026 sur la grippe ?'})
 etat_question = api.wait(id_question)
@@ -151,7 +153,7 @@ display(pd.DataFrame(reponse['preuves_acceptees'])[
 display({'Gemma exécuté': reponse['generation_executee'], 'Abstention': reponse['abstention_finale'],
          'Index utilisé': reponse['index'], 'Durée totale (s)': round(reponse['secondes'], 1)})
 
-# Cellule 28
+# Cellule 14
 from pharmasupply.pharmasentinel.preuves_v2 import verifier_reponse
 controle = verifier_reponse(reponse['question'], reponse['reponse_brute'],
     reponse['passages_effectifs'], reponse['diagnostic'])
@@ -160,13 +162,13 @@ display({'Abstention après contrôle': controle['abstention_finale'],
 for preuve in controle['preuves_acceptees']:
     display(Markdown(f"**Source [{preuve['source']}]** : [{preuve['titre']}]({preuve['url']})"))
 
-# Cellule 29
+# Cellule 15
 absence = api.result(lire(ROOT / 'reports/application24/absence_http.json')['job'])
 display(Markdown('**Question hors du corpus :** ' + absence['question']))
 display(Markdown(absence['reponse']))
 display({'Abstention': absence['abstention_finale'], 'Gemma exécuté': absence['generation_executee']})
 
-# Cellule 32
+# Cellule 16
 tests = lire(ROOT / 'reports/application24/tests_resultats.json')
 parcours = lire(ROOT / 'reports/application24/parcours_reel.json')
 deploiement = lire(ROOT / 'reports/application24/deploiement.json')
@@ -177,7 +179,7 @@ display(pd.DataFrame([
     {'Vérification': 'Construction et lancement Docker', 'Résultat': 'Non exécutés : Docker absent du poste'}
 ]))
 
-# Cellule 34
+# Cellule 17
 ecrire(ROOT / 'reports/application24/notebook_execution.json', {
     'demand_job': id_prevision, 'sentinel_job': id_question,
     'index': reponse['index'], 'index_sha256': reponse['index_sha256'],

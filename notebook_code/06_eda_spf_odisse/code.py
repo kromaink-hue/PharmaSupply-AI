@@ -1,4 +1,6 @@
-# Cellule 2
+
+
+# Cellule 1
 # Importer les bibliothèques nécessaires à l’analyse.
 from pathlib import Path
 import hashlib, json, re, unicodedata
@@ -44,7 +46,7 @@ def graphique(nom):
 
 print("Cible :", len(CIBLE), "mois ; horizons :", HORIZONS_MOIS)
 
-# Cellule 4
+# Cellule 2
 # Inventorier les fichiers et repérer les copies binaires.
 fichiers = sorted(
     (
@@ -132,7 +134,7 @@ print(
     inventaire.copie_binaire.sum(),
 )
 
-# Cellule 7
+# Cellule 3
 # Lire les CSV en détectant leur séparateur réel.
 observations, audits, tableaux_bord, variantes = ([], [], [], [])
 for p in fichiers:
@@ -354,7 +356,7 @@ print(
     len(cles_conflit),
 )
 
-# Cellule 10
+# Cellule 4
 # Mesurer la couverture réelle de chaque série nationale.
 national = hebdo.loc[
     hebdo.niveau.eq("national") & hebdo.date.between("2012-01-01", "2026-12-31")
@@ -408,7 +410,7 @@ ax.set(
 )
 graphique("01_couverture")
 
-# Cellule 13
+# Cellule 5
 # Tracer séparément chaque mesure SurSaUD de la grippe.
 def tracer_sursaud(themes, nom):
     fig, axes = plt.subplots(len(themes), 1, figsize=(13, 3.2 * len(themes)), squeeze=False)
@@ -437,7 +439,7 @@ display(
     ]
 )
 
-# Cellule 16
+# Cellule 6
 # Comparer la bronchiolite clinique et les pourcentages de positivité VRS.
 tracer_sursaud(["bronchio"], "03_bronchiolite")
 fig, ax = plt.subplots(figsize=(13, 4))
@@ -450,7 +452,7 @@ ax.set(xlabel="Semaine", ylabel="Positivité (%)", title="VRS : réseaux de labo
 ax.legend()
 graphique("04_vrs_virologie")
 
-# Cellule 19
+# Cellule 7
 # Afficher les recours aux soins et la virologie COVID séparément.
 tracer_sursaud(["covid"], "05_covid_sursaud")
 fig, ax = plt.subplots(figsize=(13, 4))
@@ -465,7 +467,7 @@ ax.set(xlabel="Semaine", ylabel="Positivité (%)", title="SARS-CoV-2 : positivit
 ax.legend()
 graphique("06_covid_virologie")
 
-# Cellule 22
+# Cellule 8
 # Comparer les autres taux nationaux de passages aux urgences.
 tracer_sursaud(["ira", "bronchite", "pneumopathie", "gastro"], "07_autres_signaux")
 deces = national.loc[national.reseau.eq("CepiDc") & national.age.eq("Tous âges")].sort_values(
@@ -492,7 +494,7 @@ if not variants.empty:
 bord = pd.concat(tableaux_bord, ignore_index=True)
 print("Tableau de bord IRA audité séparément :", len(bord), "lignes")
 
-# Cellule 25
+# Cellule 9
 # Répartir les semaines sur les jours qu’elles couvrent, sans imputation.
 jours = national.loc[national.date_valide].copy()
 jours = jours.loc[jours.index.repeat(7)].copy()
@@ -547,7 +549,7 @@ bilan = (
 display(bilan)
 print("Lignes mensuelles :", len(mensuels), "; liens de provenance :", len(liens))
 
-# Cellule 28
+# Cellule 10
 # Tracer les médianes mensuelles et les quartiles interannuels.
 saison = principal_mois.loc[principal_mois.periode.between("2021-01-01", "2025-12-01")].copy()
 saison["mois"] = saison.periode.dt.month
@@ -572,7 +574,7 @@ pics = (
 )
 display(pics)
 
-# Cellule 31
+# Cellule 11
 # Charger le lot Medic’AM validé sans modifier ses données.
 chemin_medicam = RACINE / "data/processed/medicam_20261104T161143750368Z/medicam_atc3.parquet"
 medicam = pd.read_parquet(chemin_medicam)
@@ -642,7 +644,7 @@ interet = (
 interet["interpretation"] = "association exploratoire ; apport au GRU non évalué"
 display(interet[["atc3", "theme", "rho_spearman", "n", "interpretation"]])
 
-# Cellule 34
+# Cellule 12
 # Préparer l’interface commune et bloquer les jointures historiques non prouvées.
 signaux = mensuels.copy()
 signaux["indicateur"] = "spf | " + signaux.serie_id
@@ -677,7 +679,7 @@ exemples_horizons = pd.DataFrame(
 exemples_horizons["statut"] = "exemple de calendrier, pas une prévision"
 display(exemples_horizons)
 
-# Cellule 37
+# Cellule 13
 # Exporter les données et leur provenance sans modifier les bruts.
 recap = (
     signaux.loc[signaux.periode.isin(CIBLE)]

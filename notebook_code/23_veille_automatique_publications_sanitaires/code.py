@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 import json
 import sys
@@ -18,7 +20,7 @@ configuration = lire(RACINE / "config/pharmasentinel/veille23.json")
 pd.set_option("display.max_colwidth", 100)
 plt.rcParams.update({"figure.dpi": 110, "axes.spines.top": False, "axes.spines.right": False})
 
-# Cellule 3
+# Cellule 2
 base_corpus = lire(RACINE / configuration["base_corpus_pointer"])
 corpus_initial = pd.read_parquet(RACINE / base_corpus["dossier"] / "corpus_exploitable.parquet")
 sources = pd.DataFrame([
@@ -32,7 +34,7 @@ sources = pd.DataFrame([
 display(sources)
 display(corpus_initial.groupby("organisme_source").size().rename("Documents au départ").to_frame())
 
-# Cellule 5
+# Cellule 3
 repere = RACINE / "reports/veille23/demonstration.json"
 if repere.exists():
     demonstration = lire(repere)
@@ -50,7 +52,7 @@ display(Markdown(f'Passage réel terminé le **{premiere["date_fin_utc"]}** (UTC
 display(candidats.groupby("organisme").size().rename("Liens uniques trouvés").to_frame())
 display(candidats[["organisme", "titre", "url", "decouvert_depuis"]].head(8))
 
-# Cellule 7
+# Cellule 4
 libelles = {
     "ajoute": "Document ajouté", "mis_a_jour": "Document mis à jour",
     "inchange_http": "Inchangé : HTTP 304", "inchange_sha256": "Inchangé : fichier identique",
@@ -69,7 +71,7 @@ display(Markdown(
     'Ces deux compteurs portent sur des étapes différentes et ne doivent pas être additionnés.'
 ))
 
-# Cellule 9
+# Cellule 5
 ids_nouveaux = set(journal.loc[journal.statut.isin(["ajoute", "mis_a_jour"]), "document_id"])
 nouveaux = documents.loc[documents.document_id.isin(ids_nouveaux)].copy()
 nouveaux = nouveaux.sort_values("date_publication", ascending=False, na_position="last")
@@ -82,7 +84,7 @@ if len(nouveaux):
     print(exemple_document.texte[:900])
     display(nouveaux[["document_id", "sha256_original", "chemin_original", "statut_corpus"]].head(3))
 
-# Cellule 11
+# Cellule 6
 problemes = journal.loc[journal.statut.isin(["erreur", "extraction_a_verifier"])].copy()
 colonnes = [c for c in ["organisme", "titre", "url", "statut", "erreur", "qualite"] if c in problemes]
 display(problemes[colonnes])
@@ -93,7 +95,7 @@ display(Markdown(
     f'**{premiere["erreurs_decouverte"]} erreurs de découverte** sont enregistrées.'
 ))
 
-# Cellule 12
+# Cellule 7
 # Lire le bilan par source, puis visualiser le devenir des liens uniques.
 bilan_sources = pd.DataFrame.from_dict(premiere["par_source"], orient="index")
 bilan_sources.index = bilan_sources.index.map({
@@ -110,14 +112,14 @@ ax.legend(loc="upper center", bbox_to_anchor=(.5, -.2), ncol=2, frameon=False)
 plt.tight_layout()
 plt.show()
 
-# Cellule 14
+# Cellule 8
 display(pd.Series(premiere["index"], name="Premier passage").to_frame())
 display(pd.DataFrame({
     "État": ["Avant la veille", "Après le premier passage"],
     "Documents actifs": [premiere["documents_actifs_avant"], premiere["documents_actifs_apres"]],
 }))
 
-# Cellule 16
+# Cellule 9
 seconde = synchroniser(RACINE)
 demonstration["second_dossier"] = seconde["dossier"]
 ecrire(repere, demonstration)
@@ -138,7 +140,7 @@ display(Markdown(
     f'L’index est {"réutilisé sans nouvel encodage" if seconde["index"].get("index_reutilise") else "actualisé avec les changements observés"}.'
 ))
 
-# Cellule 18
+# Cellule 10
 courant = lire(RACINE / configuration["pointer_path"])
 index = IndexRecherche(RACINE, RACINE / courant["index"])
 configuration_recherche = lire(RACINE / "config/pharmasentinel/rag21_v2.json")
@@ -161,7 +163,7 @@ ecrire(RACINE / "reports/veille23/exemple_recherche.json", {
     "index": courant["index"], "contexte": contexte,
 })
 
-# Cellule 21
+# Cellule 11
 display(Markdown(
     f'Le corpus actif passe de **{premiere["documents_actifs_avant"]} à '
     f'{seconde["documents_actifs_apres"]} documents** après les deux passages. '

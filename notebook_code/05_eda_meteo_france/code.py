@@ -1,4 +1,6 @@
-# Cellule 2
+
+
+# Cellule 1
 # Importer les bibliothèques de traitement et de visualisation.
 from pathlib import Path
 import hashlib, json, re
@@ -33,7 +35,7 @@ def graphique(nom):
 
 print("Cible Medic’AM :", len(CIBLE), "mois")
 
-# Cellule 5
+# Cellule 2
 # Inventorier les fichiers et conserver leurs empreintes.
 fichiers = sorted(
     (
@@ -89,7 +91,7 @@ display(
     ]
 )
 
-# Cellule 8
+# Cellule 3
 # Lire les fichiers puis agréger chaque station et chaque mois.
 colonnes = [
     "NUM_POSTE",
@@ -224,7 +226,7 @@ display(audit.select_dtypes("number").sum().to_frame("effectif"))
 display(qualite_codes.groupby(["variable", "code"]).lignes.sum().unstack(fill_value=0))
 display(anomalies.head())
 
-# Cellule 11
+# Cellule 4
 # Décrire les stations et la couverture des groupes départementaux.
 station_resume = stations_mois.groupby("NUM_POSTE").agg(
     nom=("nom", "first"),
@@ -289,7 +291,7 @@ axes[1].plot(MOIS, couverture.sum())
 axes[1].set(xlabel="Mois", ylabel="Stations", title="Nombre de stations complètes")
 graphique("01_couverture")
 
-# Cellule 14
+# Cellule 5
 # Calculer les températures par groupe puis les proxys métropolitains.
 departements_mois = (
     val.groupby(["departement", "periode"])
@@ -324,7 +326,7 @@ axes[1].set(ylabel="Groupes présents", xlabel="Mois")
 graphique("02_agregations")
 display(national.describe())
 
-# Cellule 17
+# Cellule 6
 # Fixer le panel sans sélectionner les stations sur les années futures.
 reference = stations_mois.loc[stations_mois.periode.between("2012-01-01", "2019-12-01")]
 stabilite = reference.groupby("NUM_POSTE").agg(
@@ -382,7 +384,7 @@ if national.tm_panel_fixe.notna().sum() == 0:
 graphique("03_panel_fixe")
 display(selection.head())
 
-# Cellule 20
+# Cellule 7
 # Comparer les profils mensuels et les différences entre années.
 serie = national.loc["2012":"2025", "tm_groupes"]
 profils = pd.DataFrame({"temperature": serie, "mois": serie.index.month, "annee": serie.index.year})
@@ -415,7 +417,7 @@ annuel = annuel.groupby("annee").agg(
 annuel["tm_annuelle"] = (annuel.somme / annuel.jours).where(annuel.mois.eq(12))
 display(annuel[["tm_annuelle", "mois"]])
 
-# Cellule 23
+# Cellule 8
 # Comparer seulement les groupes présents sur les 96 mois de référence.
 geographie = (
     departements_mois.loc[departements_mois.periode.between("2012-01-01", "2019-12-01")]
@@ -447,7 +449,7 @@ graphique("05_geographie")
 display(geo_complete.head())
 display(geo_complete.tail())
 
-# Cellule 26
+# Cellule 9
 # Calculer les écarts au profil passé et les jours de gel/chaleur.
 base = (
     national.loc["2012":"2019", "tm_groupes"]
@@ -479,7 +481,7 @@ tries = national[["tm_ecart_reference", "groupes"]].dropna().sort_values("tm_eca
 display(pd.concat([tries.head(3), tries.tail(3)]))
 display(extremes[["stations_tn", "stations_tx"]].describe())
 
-# Cellule 29
+# Cellule 10
 # Préparer les signaux sans inventer les dates de publication.
 variantes = {
     "tm_groupes": "meteo_tm_groupes_panel_variable",
@@ -510,7 +512,7 @@ signaux["groupes_panel_attendus"] = np.where(
 )
 display(signaux[["indicateur", "periode", "valeur", "unite"]].head())
 
-# Cellule 32
+# Cellule 11
 # Présenter le bilan chiffré et les limites pour validation.
 tables = {
     "inventaire_sources": inventaire,

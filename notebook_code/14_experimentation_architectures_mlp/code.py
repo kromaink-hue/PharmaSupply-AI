@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 import json
 from pathlib import Path
@@ -19,19 +21,19 @@ pilote = donnees_cas(str(RACINE), ("essentielle", 12, 1, 3))
 X_train, y_train = vectoriser(pilote["train"]), pilote["train"]["y"]
 X_val, y_val = vectoriser(pilote["validation"]), pilote["validation"]["y"]
 
-# Cellule 3
+# Cellule 2
 focus = resultats.query("configuration == 'essentielle' and fenetre == 12 and retard_medicam == 3")
 architecture = focus.query("horizon == 1").set_index("architecture")
 architecture["Couches cachées"] = [" → ".join(map(str, ARCHITECTURES[a])) for a in architecture.index]
 architecture["Dropout"] = [.2 if a == "M4" else 0 for a in architecture.index]
 display(architecture[["Couches cachées", "Dropout", "parametres", "val_mse"]].round({"val_mse": 3}))
 
-# Cellule 5
+# Cellule 3
 # Comparer les trois horizons et les deux lectures du WAPE, sur les mêmes cibles.
 perf = comparaisons.query("configuration == 'essentielle' and fenetre == 12 and retard_medicam == 3")
 display(perf.pivot(index="architecture", columns="horizon", values=["WAPE", "WAPE_moyen_classes"]).round(2))
 
-# Cellule 6
+# Cellule 4
 # Lire les courbes déjà sauvegardées ; aucun entraînement n'est relancé.
 source11 = RACINE / json.loads((RACINE / "data/metadata/premiers_modeles_export_courant.json").read_text(encoding="utf-8"))["dossier"]
 fig, axes = plt.subplots(1, 2, figsize=(11, 3.5))
@@ -46,7 +48,7 @@ for ax, titre in zip(axes, ["Entraînement", "Validation"]):
 plt.tight_layout()
 plt.show()
 
-# Cellule 8
+# Cellule 5
 retenue = manifeste["architecture_retenue"]
 p = comparaisons.pivot(index=CLES, columns="architecture", values="WAPE").reset_index()
 fig, axes = plt.subplots(1, 2, figsize=(11, 3.5), sharey=True)

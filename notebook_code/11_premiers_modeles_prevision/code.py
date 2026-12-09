@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 from pathlib import Path
 import copy
@@ -33,7 +35,7 @@ SORTIE.mkdir()
 for nom in ["modeles", "apprentissages", "figures"]:
     (SORTIE / nom).mkdir()
 
-# Cellule 3
+# Cellule 2
 # Retrouver les volumes exacts pour la référence saisonnière.
 limite_reference = metadonnees.loc[metadonnees.jeu.eq("validation"), "dernier_mois_medicam"].max()
 consommations = pd.read_parquet(
@@ -79,7 +81,7 @@ exemple["mois_reference"] = naive_demo.loc[exemple_r06a.to_numpy(), "mois_utilis
 exemple["prevision_boites"] = naive_demo.loc[exemple_r06a.to_numpy(), "prediction_boites"].to_numpy()
 display(exemple.head(3).reset_index(drop=True))
 
-# Cellule 6
+# Cellule 3
 # Aplatir les fenêtres déjà préparées ; aucun nouveau scaler n'est calculé.
 def vectoriser(lot):
     historique = lot["X"].flatten(start_dim=1)
@@ -108,7 +110,7 @@ ridge_demo = ajuster_ridge(X_train_vecteurs, y_train)
 pred_ridge_demo = ridge_demo.predict(X_val_vecteurs.numpy())
 print("Ridge :", len(x_train), "exemples d'entraînement ;", x_train.shape[1], "entrées par exemple.")
 
-# Cellule 8
+# Cellule 4
 def creer_mlp(nombre_entrees):
     return nn.Sequential(
         nn.Linear(nombre_entrees, 64), nn.ReLU(),
@@ -159,7 +161,7 @@ mlp_demo, histoire_demo = entrainer_mlp(
 with torch.no_grad():
     pred_mlp_demo = mlp_demo(X_val_vecteurs).numpy().ravel()
 
-# Cellule 9
+# Cellule 5
 # Observer l'apprentissage sur le cas d'exemple.
 fig, ax = plt.subplots(figsize=(8, 3))
 ax.plot(histoire_demo.epoque, histoire_demo.train_mse, label="Entraînement")
@@ -171,7 +173,7 @@ plt.tight_layout()
 plt.savefig(SORTIE / "figures/apprentissage_exemple.png", dpi=140)
 plt.show()
 
-# Cellule 12
+# Cellule 6
 # Répéter la même expérience, en réutilisant les modèles du cas d'exemple.
 grille = index_lots.loc[index_lots.jeu.eq("train")].sort_values(
     ["configuration", "retard_medicam", "fenetre", "horizon"]
@@ -198,7 +200,7 @@ for cas in grille.itertuples():
 previsions = pd.concat(previsions, ignore_index=True)
 print(len(descriptions), "cas comparés sur la validation ;", len(descriptions), "Ridge et", len(descriptions), "MLP sauvegardés.")
 
-# Cellule 14
+# Cellule 7
 def mesurer(table):
     reel = table.observe_boites.to_numpy(dtype=float)
     predit = table.prediction_boites.to_numpy(dtype=float)
@@ -228,7 +230,7 @@ display(focus[["horizon", "methode", "MAE", "RMSE", "WAPE", "WAPE_moyen_classes"
     ["horizon", "WAPE"]
 ).round({"MAE": 0, "RMSE": 0, "WAPE": 2, "WAPE_moyen_classes": 2}).reset_index(drop=True))
 
-# Cellule 15
+# Cellule 8
 # Comparer les configurations sans mélanger les scénarios de publication.
 display(comparatif.round(2))
 
@@ -240,7 +242,7 @@ display(classes_focus.drop_duplicates(["atc3", "methode"]).pivot(
     index="atc3", columns="methode", values="WAPE"
 ).round(2))
 
-# Cellule 16
+# Cellule 9
 # Visualiser R06A avec les trois méthodes, sur les mêmes mois cibles.
 courbes = previsions.query(
     "configuration == 'essentielle' and fenetre == 12 and horizon == 1 "
@@ -258,7 +260,7 @@ plt.tight_layout()
 plt.savefig(SORTIE / "figures/previsions_r06a.png", dpi=140)
 plt.show()
 
-# Cellule 18
+# Cellule 10
 # Enregistrer les résultats et leur provenance, sans recopier les données du notebook 10.
 supports = [
     "Machine-Learning/Part1/Alyra-intro-ML.ipynb",

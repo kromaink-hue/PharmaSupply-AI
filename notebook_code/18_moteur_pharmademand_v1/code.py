@@ -1,4 +1,6 @@
-# Cellule 4
+
+
+# Cellule 2
 from pathlib import Path
 import sys
 
@@ -25,13 +27,13 @@ display(pd.Series({
     "Indicateurs externes": len(configuration["covariates"]),
 }, name="Configuration active").to_frame())
 
-# Cellule 6
+# Cellule 3
 # Les tables ont été lues et harmonisées par ForecastData.
 donnees = moteur.data.frame
 calendrier = moteur.data.calendar
 display(donnees[["periode", "atc3", "nombre_boites"]].head())
 
-# Cellule 8
+# Cellule 4
 # Distinguer les variables connues dans le futur des mesures historiques.
 variables = pd.DataFrame({
     "Variable entraînée": configuration["covariates"],
@@ -43,7 +45,7 @@ variables = pd.DataFrame({
 })
 display(variables)
 
-# Cellule 10
+# Cellule 5
 # Choisir une origine compatible ; None conserve les 16 classes.
 ORIGINE = "2026-06"
 HORIZONS = [1, 3, 6]
@@ -58,7 +60,7 @@ display(pd.Series({
     "Fin du calendrier disponible": couverture["fin_calendrier"],
 }, name="Couverture pour les horizons choisis").to_frame())
 
-# Cellule 14
+# Cellule 6
 # Construire les dates du contexte et des cibles à partir de l'origine.
 origine_mois = pd.Period(ORIGINE, freq="M").start_time
 dernier_mois_connu = origine_mois - pd.DateOffset(months=configuration["medicam_lag"])
@@ -73,7 +75,7 @@ protocole = pd.DataFrame({
 })
 display(protocole)
 
-# Cellule 15
+# Cellule 7
 # Extraire la fenêtre puis masquer les consommations indisponibles selon le retard Medic’AM.
 contexte_exemple = moteur.data.series.loc[CLASSE_EXEMPLE].reindex(mois_contexte).copy()
 contexte_exemple.loc[mois_contexte > dernier_mois_connu, "nombre_boites"] = float("nan")
@@ -90,12 +92,12 @@ display(apercu.rename(columns={
     "periode": "Mois du contexte", "nombre_boites": "Consommation accessible (boîtes)"
 }).style.format({"Consommation accessible (boîtes)": "{:,.0f}"}, na_rep="Indisponible", thousands=" "))
 
-# Cellule 17
+# Cellule 8
 # Préparer les cinq variables calendaires des mois futurs, sans autre indicateur.
 calendrier_futur = calendrier.reindex(mois_futurs)
 display(calendrier_futur.rename_axis("Mois cible").round(3))
 
-# Cellule 18
+# Cellule 9
 # Construire une entrée native : cible masquée, passé et calendrier futur.
 entree_chronos = {
     "target": contexte_exemple.nombre_boites.to_numpy("float32"),
@@ -120,7 +122,7 @@ display(pd.DataFrame({
     ],
 }))
 
-# Cellule 21
+# Cellule 10
 # Afficher les mois réellement utilisés par la référence saisonnière.
 reference = entrees.naive.loc[entrees.naive.atc3.eq(CLASSE_EXEMPLE),
     ["horizon", "cible_mois", "mois_reference_naive", "prevision_naive"]].copy()
@@ -131,7 +133,7 @@ display(reference.rename(columns={
     "mois_reference_naive": "Mois repris", "prevision_naive": "Référence (boîtes)"
 }).reset_index(drop=True))
 
-# Cellule 25
+# Cellule 11
 # Charger une seule fois le checkpoint déjà entraîné sur le CPU.
 pipeline = moteur.predictor.load()
 trace = moteur.predictor.trace
@@ -143,7 +145,7 @@ display(pd.Series({
     "Paramètres entraînables": trace["parametres_entrainables"],
 }, name="Modèle chargé").to_frame())
 
-# Cellule 30
+# Cellule 12
 # Charger Chronos + LoRA et produire les prévisions des classes retenues.
 resultat = moteur.forecast(ORIGINE, classes=CLASSES, horizons=HORIZONS)
 previsions = resultat.forecasts
@@ -157,7 +159,7 @@ display(Markdown(
     'Aucun entraînement pendant cette exécution.'
 ))
 
-# Cellule 32
+# Cellule 13
 # Présenter les trois horizons pour R06A, en nombre de boîtes remboursées.
 exemple = previsions.loc[previsions.atc3.eq(CLASSE_EXEMPLE)].sort_values("horizon").copy()
 colonnes = ["mois_cible", "horizon", "prevision_boites", "p10", "p90", "prevision_naive", "statut_inference"]
@@ -170,7 +172,7 @@ display(tableau.reset_index(drop=True).style.format(
     thousands=" ", na_rep="—",
 ))
 
-# Cellule 33
+# Cellule 14
 # Situer les prévisions par rapport aux seules consommations connues à l'origine.
 dates_cibles = pd.to_datetime(exemple.mois_cible)
 fig, ax = plt.subplots(figsize=(10, 4.5))
@@ -193,7 +195,7 @@ fig.autofmt_xdate(rotation=30)
 fig.tight_layout()
 plt.show()
 
-# Cellule 37
+# Cellule 15
 # Identifier les versions et les fichiers qui ont produit les prévisions.
 display(pd.Series({
     "Moteur": configuration["engine_id"],
@@ -205,7 +207,7 @@ display(pd.Series({
     "Disponibilité": configuration["availability_policy"],
 }, name="Provenance du lot").to_frame())
 
-# Cellule 38
+# Cellule 16
 # Créer un lot distinct à chaque exécution, sans écraser les sorties précédentes.
 DOSSIER_SORTIE = RACINE / "data/processed" / ("pharmademand_v1_" + pd.Timestamp.now(tz="UTC").strftime("%Y%m%dT%H%M%S%fZ"))
 resultat.export(DOSSIER_SORTIE)

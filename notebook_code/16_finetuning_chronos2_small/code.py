@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 import json
 from pathlib import Path
@@ -21,7 +23,7 @@ scores, previsions = resultats["scores"], resultats["previsions"]
 wape = scores.pivot(index=["fenetre", "modele"], columns="horizon", values="WAPE")
 couleurs = dict(zip(MODELES, ["#92969C", "#6B8EA4", "#315A7D", "#C49B62", "#4F846B"]))
 
-# Cellule 6
+# Cellule 2
 # Reprendre les entrées du lot existant, sans recréer les exports.
 FENETRE = 12
 config = resultats["manifeste"]["configuration"]
@@ -36,7 +38,7 @@ display(pd.DataFrame({
     "Étiquettes ajoutées à target": [config["prediction_length"], 0],
 }))
 
-# Cellule 8
+# Cellule 3
 # Distinguer les trois consommations masquées des six étiquettes apprises.
 i = description_train.index[description_train.atc3.eq("R06A")][0]
 exemple_train = train[i]
@@ -52,7 +54,7 @@ apercu_train = pd.DataFrame({
 display(apercu_train.tail(9).style.format(
     {"Medic’AM dans target (boîtes)": "{:,.0f}"}, thousands=" ", na_rep="Manquant"))
 
-# Cellule 11
+# Cellule 4
 # Lire les hyperparamètres du fine-tuning déjà exécuté.
 display(pd.Series({
     "Modèle": config["model_id"],
@@ -66,11 +68,11 @@ display(pd.Series({
     "Modules adaptés": ", ".join(config["lora_config"]["target_modules"]),
 }, name="Configuration enregistrée").to_frame())
 
-# Cellule 12
+# Cellule 5
 # Présenter les réglages et la dernière perte enregistrée, sans longs journaux.
 display(resultats["parametres"].style.format({"Loss au pas 200": "{:.4f}"}))
 
-# Cellule 14
+# Cellule 6
 # Charger le modèle Chronos-2 préentraîné
 base = Chronos2Pipeline.from_pretrained(
     config["model_id"],
@@ -92,7 +94,7 @@ finetuned = base.fit(
     validation_inputs=None
 )
 
-# Cellule 19
+# Cellule 7
 # Retrouver les deux checkpoints déjà produits, sans les modifier.
 checkpoints = pd.DataFrame({
     "Fenêtre (mois)": config["pilote"]["fenetres"],
@@ -103,20 +105,20 @@ checkpoints = pd.DataFrame({
 })
 display(checkpoints)
 
-# Cellule 21
+# Cellule 8
 display(tableau_performances(scores, 12))
 
-# Cellule 23
+# Cellule 9
 display(tableau_performances(scores, 24))
 
-# Cellule 25
+# Cellule 10
 # Comparer les deux versions de Chronos sur les mêmes cibles.
 chronos = scores.loc[scores.modele.isin(["Chronos zero-shot", "Chronos LoRA"])]
 apport = chronos.pivot(index=["fenetre", "horizon"], columns="modele", values="WAPE")
 apport["Gain LoRA (points)"] = apport["Chronos zero-shot"] - apport["Chronos LoRA"]
 display(tableau_apport_lora(chronos))
 
-# Cellule 26
+# Cellule 11
 # Comparer les cinq modèles aux trois horizons, pour chaque fenêtre.
 fig, axes = plt.subplots(1, 2, figsize=(12, 4), sharey=True)
 for ax, fenetre in zip(axes, [12, 24]):
@@ -130,7 +132,7 @@ fig.suptitle("Performances des cinq modèles sur la validation")
 plt.tight_layout(rect=[0, .1, 1, .94])
 plt.show()
 
-# Cellule 27
+# Cellule 12
 # Lire séparément l'effet de la longueur du contexte pour Chronos.
 fig, ax = plt.subplots(figsize=(9.5, 3.5))
 for modele in ["Chronos zero-shot", "Chronos LoRA"]:
@@ -143,7 +145,7 @@ ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False, fontsize=9)
 plt.tight_layout()
 plt.show()
 
-# Cellule 28
+# Cellule 13
 # Illustrer les prévisions de la classe R06A, sans généraliser ce seul exemple.
 t = previsions.query("fenetre == 12 and horizon == 1 and atc3 == 'R06A'")
 observe = t[["cible_mois", "observe_boites"]].drop_duplicates().sort_values("cible_mois")

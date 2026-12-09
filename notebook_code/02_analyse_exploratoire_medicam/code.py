@@ -1,4 +1,6 @@
-# Cellule 2
+
+
+# Cellule 1
 # Bibliothèques et accès aux données
 from pathlib import Path
 from datetime import datetime, timezone
@@ -34,7 +36,7 @@ print("Python :", sys.version.split()[0])
 
 print("Classe étudiée :", CLASSE_ETUDIEE)
 
-# Cellule 4
+# Cellule 2
 # Charger le lot et conserver son empreinte
 LOT_CHOISI = "medicam_20261104T161143750368Z"
 # Repérer les dossiers de données déjà consolidées
@@ -72,7 +74,7 @@ print("Dimensions :", df.shape)
 # Afficher les 8 premières lignes du tableau
 display(df[["mois", "atc3", "nombre_boites", "libelle_atc3"]].head(8))
 
-# Cellule 6
+# Cellule 3
 # Contrôler les types, les volumes et les identifiants
 colonnes_requises = {
     "mois",
@@ -105,7 +107,7 @@ print("Valeur minimale :", int(volumes.min()))
 print("Valeur maximale :", int(volumes.max()))
 print("Doublons mois/classe :", int(df.duplicated(["mois", "atc3"]).sum()))
 
-# Cellule 7
+# Cellule 4
 # Comparer les dates observées au calendrier attendu
 calendrier = pd.date_range(df["date"].min(), df["date"].max(), freq="MS")
 # Rassembler les contrôles de continuité par classe
@@ -130,7 +132,7 @@ display(couverture)
 # Vérifier la cohérence des données avant de poursuivre
 assert couverture["mois_absents"].eq(0).all(), "Investiguer les mois absents avant la suite."
 
-# Cellule 10
+# Cellule 5
 # Importer les bibliothèques nécessaires à cette étape
 from openpyxl import load_workbook
 
@@ -171,7 +173,7 @@ display(
 # Afficher les informations utiles à la lecture des résultats
 print("Valeur Excel et empreinte source vérifiées.")
 
-# Cellule 13
+# Cellule 6
 # Repérer les années complètes et préparer le dossier de résultats
 df["annee"] = df.date.dt.year
 # Extraire le mois pour comparer les profils saisonniers
@@ -189,7 +191,7 @@ SORTIE = (
 # Créer le dossier de sortie sans remplacer un lot existant
 SORTIE.mkdir(exist_ok=False)
 
-# Cellule 15
+# Cellule 7
 # Tracer les historiques en millions de boîtes
 fig, axes = plt.subplots(4, 4, figsize=(18, 12), sharex=True)
 for classe, ax in zip(CLASSES, axes.flat):
@@ -204,7 +206,7 @@ fig.tight_layout()
 # Afficher le graphique sous la cellule
 plt.show()
 
-# Cellule 18
+# Cellule 8
 # Calculer les statistiques et les totaux des années complètes
 statistiques = df.groupby("atc3")["nombre_boites"].agg(["count", "mean", "std", "min", "max"])
 # Rapporter l’écart-type à la moyenne pour comparer la dispersion relative
@@ -224,7 +226,7 @@ totaux_annuels.to_csv(SORTIE / "totaux_annuels_complets.csv")
 # Afficher le tableau des résultats sous la cellule
 display(statistiques.round(3))
 
-# Cellule 19
+# Cellule 9
 # Visualiser les tendances annuelles, avec une échelle propre à chaque classe
 fig, axes = plt.subplots(4, 4, figsize=(17, 12), sharex=True)
 for code_atc, ax in zip(CLASSES, axes.flat):
@@ -239,7 +241,7 @@ fig.savefig(SORTIE / "01_tendances_annuelles.png", dpi=130)
 # Afficher le graphique sous la cellule
 plt.show()
 
-# Cellule 22
+# Cellule 10
 # Calculer les indices saisonniers par classe
 moyennes_annuelles = annuel.groupby(["atc3", "annee"])["nombre_boites"].transform("mean")
 # Ramener chaque année à une moyenne de référence de 100
@@ -251,7 +253,7 @@ profils = (
 # Enregistrer les résultats dans le dossier de sortie
 profils.to_csv(SORTIE / "profils_saisonniers_base100.csv")
 
-# Cellule 23
+# Cellule 11
 # Comparer les douze mois avec une même échelle de couleurs
 fig, ax = plt.subplots(figsize=(12, 8))
 # Centrer les indices saisonniers autour de leur référence de 100
@@ -272,7 +274,7 @@ fig.savefig(SORTIE / "02_saisonnalite.png", dpi=130)
 # Afficher le graphique sous la cellule
 plt.show()
 
-# Cellule 26
+# Cellule 12
 # Sélectionner la classe étudiée et tracer les cinq dernières années
 serie = df.loc[df.atc3.eq(CLASSE_ETUDIEE)].sort_values("date").copy()
 # Limiter l’affichage aux cinq dernières années disponibles
@@ -287,7 +289,7 @@ fig.savefig(SORTIE / "06_zoom_classe_reference.png", dpi=130)
 # Afficher le graphique sous la cellule
 plt.show()
 
-# Cellule 27
+# Cellule 13
 # Calculer les écarts annuels sans modifier les observations
 serie_mensuelle = serie.set_index("date")["nombre_boites"].reindex(calendrier)
 # Décaler la série de douze mois pour comparer les mêmes mois
@@ -308,7 +310,7 @@ display(a_examiner.nlargest(10, "amplitude_pct"))
 # Afficher les informations utiles à la lecture des résultats
 print("Aucune observation supprimée ou corrigée.")
 
-# Cellule 30
+# Cellule 14
 # Calculer les autocorrélations des résidus aux principaux retards
 autocorrelations = []
 # Traiter séparément chaque groupe pour respecter sa période et son territoire
@@ -328,7 +330,7 @@ acf.to_csv(SORTIE / "autocorrelations_detrend.csv")
 # Afficher le tableau des résultats sous la cellule
 display(acf.round(3))
 
-# Cellule 31
+# Cellule 15
 # Visualiser les retards de 12 et 24 mois
 ax = acf[["acf_12", "acf_24"]].plot.bar(figsize=(13, 5))
 ax.set(title="Récurrence annuelle après retrait de tendance", ylabel="Corrélation", ylim=(-1, 1))
@@ -339,7 +341,7 @@ plt.savefig(SORTIE / "03_autocorrelations.png", dpi=130)
 # Afficher le graphique sous la cellule
 plt.show()
 
-# Cellule 34
+# Cellule 16
 # Repérer les écarts au profil habituel de chaque mois
 groupes = annuel.groupby(["atc3", "mois_calendaire"])["nombre_boites"]
 # Calculer le premier quartile de chaque groupe comparable
@@ -365,7 +367,7 @@ display(atypiques.loc[atypiques.atc3.eq("R06A")])
 # Afficher les informations utiles à la lecture des résultats
 print("Aucune valeur supprimée ou imputée.")
 
-# Cellule 37
+# Cellule 17
 # Calculer les niveaux moyens et les écarts à la période de référence
 periodes = annuel.loc[annuel.annee.between(2017, 2025)].copy()
 periodes["periode"] = np.select(
@@ -382,7 +384,7 @@ niveaux.to_csv(SORTIE / "comparaison_periodes.csv")
 # Afficher le tableau des résultats sous la cellule
 display(niveaux.round(2))
 
-# Cellule 38
+# Cellule 18
 # Comparer les écarts entre classes
 ax = niveaux[["ecart_2020_2022_pct", "ecart_2023_2025_pct"]].plot.bar(figsize=(13, 5))
 ax.set(
@@ -396,7 +398,7 @@ plt.savefig(SORTIE / "04_comparaison_periodes.png", dpi=130)
 # Afficher le graphique sous la cellule
 plt.show()
 
-# Cellule 41
+# Cellule 19
 # Décrire la transformation logarithmique et compter les fenêtres candidates
 df["log1p_boites"] = np.log1p(df.nombre_boites)
 # Réutiliser les statistiques brutes déjà calculées.
@@ -427,7 +429,7 @@ display(transformations[["ecart_type_log1p"]].round(3))
 # Afficher le tableau des résultats sous la cellule
 display(fenetres)
 
-# Cellule 42
+# Cellule 20
 # Examiner la dispersion après transformation logarithmique
 fig, ax = plt.subplots(figsize=(12, 4))
 ax.boxplot([df.loc[df.atc3.eq(c), "log1p_boites"] for c in CLASSES], tick_labels=CLASSES)
@@ -442,7 +444,7 @@ fig.savefig(SORTIE / "05_echelles_transformations.png", dpi=130)
 # Afficher le graphique sous la cellule
 plt.show()
 
-# Cellule 45
+# Cellule 21
 # Examiner la disponibilité et confirmer l’intégrité des données
 etat_disponibilite = df.groupby("available_at_quality", dropna=False).size().rename("observations")
 # Afficher le tableau des résultats sous la cellule
@@ -456,7 +458,7 @@ assert sha256(source) == empreinte
 # Afficher les informations utiles à la lecture des résultats
 print("Le Parquet chargé est inchangé.")
 
-# Cellule 48
+# Cellule 22
 # Enregistrer les principaux constats et vérifier l’intégrité de la source
 synthese = {
     "lot": LOT_CHOISI,

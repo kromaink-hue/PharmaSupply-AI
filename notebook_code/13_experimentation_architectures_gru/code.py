@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 from pathlib import Path
 import json
@@ -16,7 +18,7 @@ pilote = donnees_cas(str(RACINE), ("essentielle", 12, 1, 3))
 X_train, y_train = pilote["train"]["X"], pilote["train"]["y"]
 X_val, y_val = pilote["validation"]["X"], pilote["validation"]["y"]
 
-# Cellule 3
+# Cellule 2
 # Compter les couches paramétrées et les paramètres, sur 22 canaux.
 display(pd.DataFrame([
     {"Architecture": nom, "GRU": s["couches"], "Dropout": s["dropout"],
@@ -26,7 +28,7 @@ display(pd.DataFrame([
     for nom, s in ARCHITECTURES.items()
 ]))
 
-# Cellule 6
+# Cellule 3
 pilotes = resultats.query("configuration == 'essentielle' and fenetre == 12 and retard_medicam == 3 and seed == 42")
 reference11 = pd.read_parquet(DOSSIER / "references11.parquet").query(
     "configuration == 'essentielle' and fenetre == 12 and retard_medicam == 3"
@@ -36,7 +38,7 @@ table = synthese.pivot(index="architecture", columns="horizon", values="WAPE")
 table["Finaliste"] = table.index.isin(manifeste["finalistes"])
 display(table.round(2))
 
-# Cellule 7
+# Cellule 4
 fig, axes = plt.subplots(1, 2, figsize=(11, 3.5), sharey=True)
 for ax, configuration in zip(axes, ["essentielle", "etendue"]):
     for nom in manifeste["finalistes"]:
@@ -50,7 +52,7 @@ axes[0].set_ylabel("Gain médian face à G1 (points WAPE)")
 plt.tight_layout()
 plt.show()
 
-# Cellule 9
+# Cellule 5
 stabilite = pd.read_parquet(DOSSIER / "stabilite_synthese.parquet")
 fig, axes = plt.subplots(1, 3, figsize=(12, 3.5))
 for ax, (cas, t) in zip(axes, stabilite.groupby(CLES, sort=False)):

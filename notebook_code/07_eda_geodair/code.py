@@ -1,4 +1,6 @@
-# Cellule 2
+
+
+# Cellule 1
 from pathlib import Path
 import gzip, hashlib, json, unicodedata
 import numpy as np
@@ -44,7 +46,7 @@ def graphique(nom):
 
 print("Fréquence modèle : mensuelle ; horizons :", HORIZONS_MOIS)
 
-# Cellule 4
+# Cellule 2
 # Rechercher les fichiers Geod’air et les exports CSV du dossier pollution.
 bases = [
     RACINE / "data/raw/geodair",
@@ -113,7 +115,7 @@ audit = pd.DataFrame(audits)
 display(natifs.head())
 display(audit.head(5))
 
-# Cellule 7
+# Cellule 3
 # Harmoniser les champs sans altérer le tableau natif.
 renommage = {
     "Date de début": "debut",
@@ -248,7 +250,7 @@ display(
     )
 )
 
-# Cellule 10
+# Cellule 4
 # Décrire la couverture des mesures à leur fréquence quotidienne d’origine.
 station_resume = (
     quotidien.groupby(["station", "polluant"])
@@ -296,7 +298,7 @@ display(
     .reset_index()
 )
 
-# Cellule 13
+# Cellule 5
 # Préparer les moyennes mensuelles des stations fixes métropolitaines.
 q = quotidien.loc[
     quotidien.concentration.notna()
@@ -348,7 +350,7 @@ for ax, (pol, g) in zip(axes, stations_mois.groupby("polluant")):
     ax.set(title=pol, xlabel="Fraction des jours valides", ylabel="Mois-stations")
 graphique("02_couverture_mensuelle")
 
-# Cellule 16
+# Cellule 6
 # Calculer les moyennes par organisme et le proxy métropolitain de fond.
 fond = stations_mois.loc[stations_mois.influence.eq("Fond") & stations_mois.retenu].copy()
 organismes_mois = (
@@ -451,7 +453,7 @@ display(
 )
 display(sensibilite.groupby(["polluant", "couverture_min"]).valeur.agg(["count", "mean"]))
 
-# Cellule 19
+# Cellule 7
 # Fixer les groupes de surveillance avec la seule référence 2013–2019.
 reference = organismes_mois.loc[organismes_mois.periode.between("2013-01-01", "2019-12-01")]
 groupes_fixes = (
@@ -486,7 +488,7 @@ graphique("05_groupes_constants")
 display(groupes_fixes)
 display(nationaux.groupby("polluant").groupes_constants.count())
 
-# Cellule 22
+# Cellule 8
 # Comparer les cycles de NO₂ et de PM2.5.
 serie = nationaux.reset_index()
 saison = serie.loc[serie.periode.between("2013-01-01", "2025-12-01")].copy()
@@ -526,7 +528,7 @@ annuel_proxy = saison.groupby(["polluant", "annee"]).agg(
 annuel_proxy["valeur"] = (annuel_proxy.somme / annuel_proxy.jours).where(annuel_proxy.mois.eq(12))
 display(annuel_proxy[["valeur", "mois"]])
 
-# Cellule 25
+# Cellule 9
 # Comparer les territoires de surveillance et la localisation des stations.
 geographie = reference.groupby(["polluant", "organisme"]).agg(
     valeur=("valeur", "mean"), mois=("periode", "nunique")
@@ -553,7 +555,7 @@ for ligne, polluant in enumerate(["NO2", "PM2.5"]):
 graphique("07_geographie")
 display(geographie)
 
-# Cellule 28
+# Cellule 10
 # Calculer les concentrations quotidiennes de fond par organisme.
 quotidien_fond = q.loc[q.influence.eq("Fond")]
 jours_org = (
@@ -599,7 +601,7 @@ display(
     ]
 )
 
-# Cellule 31
+# Cellule 11
 # Charger les consommations mensuelles validées.
 chemin_medicam = RACINE / "data/processed/medicam_20261104T161143750368Z/medicam_atc3.parquet"
 medicam = pd.read_parquet(chemin_medicam)
@@ -655,7 +657,7 @@ respiratoires = correlations.loc[
 ]
 display(respiratoires[["polluant", "atc3", "mode", "n", "rho_spearman"]])
 
-# Cellule 34
+# Cellule 12
 # Construire les signaux descriptifs sans inventer les dates de publication.
 signaux = nationaux.reset_index().melt(
     id_vars=[
@@ -691,7 +693,7 @@ signaux["couverture_min_station_mois"] = COUVERTURE_MOIS_MIN
 signaux["organismes_attendus_panel_fixe"] = signaux.polluant.map(attendus)
 display(signaux[["polluant", "periode", "valeur", "unite"]].head())
 
-# Cellule 37
+# Cellule 13
 # Relier chaque moyenne de station à ses jours sources retenus.
 recap = (
     signaux.loc[signaux.periode.isin(CIBLE)]

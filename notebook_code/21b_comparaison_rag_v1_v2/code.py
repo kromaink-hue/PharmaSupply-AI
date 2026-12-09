@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 from pathlib import Path
 
@@ -16,7 +18,7 @@ config = configuration(racine)
 dossier = racine / config["output_path"]
 pd.set_option("display.max_colwidth", 80)
 
-# Cellule 3
+# Cellule 2
 # Suivre la date demandée jusqu'aux passages réellement retenus.
 contextes = lire(dossier / "contextes.json")["questions"]
 exemple = next(q for q in contextes if q["question_id"] == "P02" and q["version"] == "V2")
@@ -27,7 +29,7 @@ display(pd.DataFrame(exemple["passages"])[["citation", "titre", "date_publicatio
 comparaison_semaines = next(q for q in contextes if q["question_id"] == "H02" and q["version"] == "V2")
 display(pd.DataFrame(comparaison_semaines["passages"])[["citation", "semaine_mesure", "valeur", "unite"]])
 
-# Cellule 5
+# Cellule 3
 # Exécuter les réponses manquantes ; les générations terminées sont réutilisées.
 dossier = executer(config)
 details, scores = evaluer(dossier, racine / "config/pharmasentinel/revue_rag_v2.json")
@@ -46,7 +48,7 @@ for jeu, titre in [("developpement", "16 questions connues"), ("inedit", "6 ques
                      "erreurs_temporelles", "generation_mediane_secondes"]].round(1).rename(columns={
         "version": "Version", "abstentions_sur_repondables": "Faux refus", "erreurs_temporelles": "Erreurs de période", "generation_mediane_secondes": "Génération (s)"}))
 
-# Cellule 7
+# Cellule 4
 # Comparer la couverture des réponses, sans confondre les tailles des deux jeux.
 figure, axes = plt.subplots(1, 2, figsize=(9, 3.2))
 for ax, jeu, titre in zip(axes, ["developpement", "inedit"], ["Questions connues", "Questions inédites"]):
@@ -59,7 +61,7 @@ figure.tight_layout()
 figure.savefig(dossier / "comparaison_couverture.png", dpi=150, bbox_inches="tight")
 plt.show()
 
-# Cellule 8
+# Cellule 5
 # Relire la sortie brute, puis appliquer les mêmes contrôles au cas Sentinelles.
 exemple = next(r for r in reponses if r["question_id"] == "H02" and r["version"] == "V2")
 display(Markdown("**Sélection brute de Gemma :**\n```json\n" + exemple["reponse_brute"] + "\n```"))

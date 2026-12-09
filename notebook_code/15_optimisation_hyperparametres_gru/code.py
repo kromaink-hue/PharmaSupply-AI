@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 import json
 from pathlib import Path
@@ -21,7 +23,7 @@ X_train, y_train = pilote["train"]["X"], pilote["train"]["y"]
 X_val, y_val = pilote["validation"]["X"], pilote["validation"]["y"]
 retenu = manifeste["reglage_retenu"]
 
-# Cellule 3
+# Cellule 2
 # Résumer le pilote : WAPE par horizon et moyenne des WAPE des classes.
 focus = resultats.query("configuration == 'essentielle' and fenetre == 12 and retard_medicam == 3 and seed == 42")
 reglages = focus.loc[focus.essai.isin(list(VARIATIONS) + ["COMB"])]
@@ -32,7 +34,7 @@ variations = {n: ", ".join(f"{k}={v}" for k, v in spec.items() if v != manifeste
 table["Variation"] = table.index.map(variations)
 display(table.round(2))
 
-# Cellule 6
+# Cellule 3
 modeles = list(dict.fromkeys(["P0", retenu, "G1", "C3G", "MLP", "Naïf saisonnier"]))
 t = comparaisons.loc[comparaisons.essai.isin(modeles) & comparaisons.seed.eq(42)]
 display(t.groupby(["essai", "horizon"])[["WAPE", "WAPE_moyen_classes"]].median().unstack("horizon").round(2))
@@ -51,7 +53,7 @@ axes[0].set_ylabel("Gain médian de 24 mois (points WAPE)")
 plt.tight_layout()
 plt.show()
 
-# Cellule 8
+# Cellule 4
 # Comparer les extensions sur les trois horizons, puis les familles sur H1 et H6.
 extensions = focus.loc[focus.essai.isin(list(dict.fromkeys(["P0", retenu, "RES", "EMB"])))]
 display(extensions.pivot(index="essai", columns="horizon", values=["WAPE", "WAPE_moyen_classes"]).round(2))
@@ -61,7 +63,7 @@ familles["Familles"] = ["Medic’AM + calendrier" if e == "A0" else "+ Sentinell
 ordre = ["Medic’AM + calendrier", "+ Sentinelles", "+ météo", "+ pollution", "+ RNSA et SPF"]
 display(familles.pivot(index="Familles", columns="horizon", values="WAPE").reindex(ordre).round(2))
 
-# Cellule 10
+# Cellule 5
 fig, ax = plt.subplots(figsize=(7, 3.5))
 for nom, s in stabilite.groupby("essai"):
     s = s.sort_values("horizon")

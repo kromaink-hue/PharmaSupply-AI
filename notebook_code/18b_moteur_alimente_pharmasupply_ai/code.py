@@ -1,3 +1,6 @@
+
+
+# Cellule 1
 from pathlib import Path
 import hashlib, json, os, shutil, subprocess, sys
 import pandas as pd
@@ -15,13 +18,13 @@ for number,relative in enumerate(FILES):
     file=GENERATED/relative;file.parent.mkdir(parents=True,exist_ok=True)
     globals()['FILE_'+str(number)]=str(file)
 
-
+# Cellule 2
 from pharmasupply.pharmademand.donnees_moteur import EngineConfig
 config=EngineConfig.load(ROOT)
 display(pd.DataFrame([{'Modèle':config.values['model_id'],'Adaptateur':config.values['adapter_version'],'Fenêtre':config.values['context_length'],'Classes':len(config.values['atc3'])}]))
 display(pd.DataFrame({'Covariables':config.values['covariates']}))
 
-
+# Cellule 18
 shutil.copy2(CODE/'uv.lock',GENERATED/'uv.lock')
 checked=subprocess.run(['uv','lock','--check','--offline','--project',str(GENERATED),'--python',sys.executable,'--no-python-downloads'],capture_output=True,text=True,encoding='utf-8')
 checked.check_returncode()
@@ -31,7 +34,7 @@ locked=tomllib.loads((GENERATED/'uv.lock').read_text(encoding='utf-8'))
 versions={p['name']:p['version'] for p in locked['package']}
 display(pd.DataFrame([{'Paquet':name,'Version verrouillée':versions[name]} for name in ['torch','chronos-forecasting','fastapi','transformers','peft','pandas','numpy']]))
 
-
+# Cellule 19
 import pharmasupply.pharmademand as package
 package.__path__.insert(0,str(GENERATED/'src/pharmasupply/pharmademand'))
 from scripts.actualiser_pharmasupply18b import execute as actualiser
@@ -45,13 +48,13 @@ state=client.request('GET','/v1/alimentation')
 display(pd.DataFrame([{'Source':name,**value} for name,value in state['sources'].items()]))
 for message in state.get('alerts',[]): print('Alerte :',message)
 
-
+# Cellule 20
 from pharmasupply.pharmademand.diagnostics18b import geodair
 diagnostic=geodair(ROOT,RUN/'automation/diagnostic_geodair.json')
 display(pd.DataFrame([{k:v for k,v in diagnostic.items() if not isinstance(v,(list,dict))}]))
 display(pd.DataFrame(diagnostic['mensuels_v1_et_E2']))
 
-
+# Cellule 21
 state=client.request('GET','/v1/alimentation')
 result=client.result(state['forecasts']['job_id'])
 forecasts=pd.DataFrame(result['previsions'])
@@ -61,7 +64,7 @@ from app.charts import forecast_figure
 history=pd.DataFrame(result['historique']);history['periode']=pd.to_datetime(history.periode)
 display(forecast_figure(forecasts,history,'R06A'))
 
-
+# Cellule 22
 BUILD=RUN/'contexte_docker_modifiable'
 for name in ['src','config','app']:
     shutil.copytree(CODE/name,BUILD/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.key','secrets.toml','.env'))
@@ -78,7 +81,7 @@ inspection=json.loads(subprocess.check_output(['docker','inspect',container],tex
 (RUN/'docker_pharmasupply_api.json').write_text(json.dumps({k:inspection[k] for k in ['Id','Image','Mounts']},indent=2),encoding='utf-8')
 print('PharmaSupply AI : http://127.0.0.1:8518 — FastAPI : http://127.0.0.1:8018/docs')
 
-
+# Cellule 23
 test_env=dict(env,PYTHONPATH=os.pathsep.join([str(CODE/'src'),str(CODE)]),UV_PROJECT_ENVIRONMENT=sys.prefix)
 tests=subprocess.run(['uv','run','--project',str(CODE),'--frozen','--no-sync','python','-m','pytest','-c',str(CODE/'pyproject.toml'),'--rootdir',str(CODE),str(GENERATED/'tests/test_pharmasupply18b_reel.py'),str(GENERATED/'tests/test_automatisation18b.py'),str(GENERATED/'tests/test_geodair_tolerance18b.py'),'-q','--tb=short'],cwd=CODE,env=test_env,capture_output=True,text=True,encoding='utf-8')
 (RUN/'automation/tests_presentation.log').write_text(tests.stdout+tests.stderr,encoding='utf-8');print(tests.stdout);tests.check_returncode()

@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 from pathlib import Path
 import copy
@@ -30,7 +32,7 @@ SORTIE.mkdir()
 for nom in ["modeles", "apprentissages", "figures"]:
     (SORTIE / nom).mkdir()
 
-# Cellule 3
+# Cellule 2
 # Charger le cas de comparaison demandé : essentielle, 12 mois, horizon 1, retard 3.
 cas_pilote = index_lots.query(
     "jeu == 'train' and configuration == 'essentielle' and fenetre == 12 "
@@ -56,7 +58,7 @@ display(pd.DataFrame({
 }))
 print("Entrée du GRU, cas pilote :", tuple(X_train.shape))
 
-# Cellule 5
+# Cellule 3
 class GRUBase(nn.Module):
     def __init__(self, input_size, hidden_size):
         super().__init__()
@@ -79,7 +81,7 @@ def creer_loader(lot, melanger=False):
     return DataLoader(donnees, batch_size=reglages["batch_size"], shuffle=melanger,
                       generator=generateur, num_workers=0)
 
-# Cellule 7
+# Cellule 4
 def predire_gru(modele, loader):
     # Prédire sans modifier les poids ni calculer de gradients.
     modele.eval()
@@ -135,7 +137,7 @@ def mesurer(table):
                       "WAPE": 100 * np.abs(reel - predit).sum() / np.abs(reel).sum(),
                       "exemples": len(table), "mois_cibles": table.cible_mois.nunique()})
 
-# Cellule 9
+# Cellule 5
 # Entraîner réellement les trois tailles, avec le même protocole.
 candidats, lignes_architectures = {}, []
 for taille in reglages["tailles_comparees"]:
@@ -158,7 +160,7 @@ display(architectures[["hidden_size", "parametres", "epoque_retenue", "epochs_ef
 display(architectures[["hidden_size", "MAE", "RMSE", "WAPE", "WAPE_moyen_classes", "retenu"]].round(2))
 print("Taille retenue selon le WAPE :", taille_retenue)
 
-# Cellule 10
+# Cellule 6
 # Comparer les courbes sur les mêmes cibles normalisées.
 fig, axes = plt.subplots(1, 2, figsize=(12, 3.5))
 for taille, candidat in candidats.items():
@@ -174,7 +176,7 @@ plt.tight_layout()
 plt.savefig(SORTIE / "figures/comparaison_architectures.png", dpi=140)
 plt.show()
 
-# Cellule 13
+# Cellule 7
 # Garder le pilote retenu et entraîner une fois les autres cas.
 grille = index_lots.loc[index_lots.jeu.eq("train")].sort_values(
     ["configuration", "retard_medicam", "fenetre", "horizon"]
@@ -198,7 +200,7 @@ for cas in grille.itertuples():
 previsions_gru = pd.concat(previsions_gru, ignore_index=True)
 print("36 cas disponibles ; taille cachée fixée à", taille_retenue, "; pilote réutilisé.")
 
-# Cellule 15
+# Cellule 8
 # Comparer uniquement les cohortes communes aux quatre modèles.
 verifier_cohortes(previsions_gru, references["previsions11"])
 colonnes = ["cas_id", "sample_id", "modele", "configuration", "fenetre", "horizon",
@@ -228,7 +230,7 @@ comparatif["gain_vs_MLP_points"] = comparatif.MLP - comparatif.GRU
 comparatif["gain_vs_naif_points"] = comparatif["Naïf saisonnier"] - comparatif.GRU
 display(comparatif.round(2))
 
-# Cellule 16
+# Cellule 9
 # Lire aussi les erreurs en boîtes sur le cas de présentation.
 focus = metriques.query("configuration == 'essentielle' and fenetre == 12 and retard_medicam == 3")
 display(focus[["horizon", "modele", "MAE", "RMSE", "WAPE", "WAPE_moyen_classes"]].sort_values(
@@ -244,7 +246,7 @@ display(classes_focus.pivot(
     index="atc3", columns=["modele", "horizon"], values="gain_WAPE_points"
 ).round(2))
 
-# Cellule 17
+# Cellule 10
 # Visualiser R06A sur les mêmes mois, sans réentraîner les modèles 11.
 courbes = previsions.query(
     "configuration == 'essentielle' and fenetre == 12 and horizon == 1 "
@@ -263,7 +265,7 @@ plt.tight_layout()
 plt.savefig(SORTIE / "figures/previsions_r06a.png", dpi=140)
 plt.show()
 
-# Cellule 19
+# Cellule 11
 # Sauvegarder seulement les nouveaux modèles et les résultats nécessaires.
 tables = {
     "comparaison_architectures": architectures.drop(columns="fichiers_entree"),

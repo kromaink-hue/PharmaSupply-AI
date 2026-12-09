@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 import json
 import sys
@@ -23,7 +25,7 @@ corpus = charger_corpus(RACINE, configuration)
 comparaison_config = json.loads((RACINE / "config/pharmasentinel/comparaison20_v1.json").read_text(encoding="utf-8"))
 NOMS_METHODES = {"bm25": "BM25", "dense": "E5 Small", "hybride": "Hybride RRF"}
 
-# Cellule 3
+# Cellule 2
 # Découper les textes sans modifier le corpus original.
 encodeur = EncodeurCPU(RACINE, configuration)
 passages = decouper_documents(corpus, encodeur.charger_tokenizer(),
@@ -37,7 +39,7 @@ display(apercu[["organisme_source", "titre", "page", "date_publication", "date_c
                      "date_publication": "Publication vérifiée", "date_collecte": "Collecte de la version"})
     .reset_index(drop=True).fillna({"Publication vérifiée": "Non vérifiée"}))
 
-# Cellule 4
+# Cellule 3
 # Construire une fois l'index persistant, ou réutiliser le même contrat déjà enregistré.
 index_construit = construire_ou_charger_index(RACINE)
 index = IndexRecherche(RACINE, index_construit.dossier)
@@ -51,7 +53,7 @@ display(Markdown(
     f'Index rechargé : **{len(index.passages)} passages**, vecteurs de **{index.vecteurs.shape[1]} dimensions**.'
 ))
 
-# Cellule 6
+# Cellule 4
 # Appliquer les deux alternatives sur la même question documentaire.
 recherche_semantique = index.rechercher(QUESTION_BASELINE, methode="dense", k=5)
 recherche_hybride = rechercher_hybride(index, QUESTION_BASELINE, k=5,
@@ -65,12 +67,12 @@ display(Markdown(
     f'**{len(pertinences)} passages annotés pertinents** après prise en compte du chevauchement.'
 ))
 
-# Cellule 8
+# Cellule 5
 # Mesurer les recherches réellement exécutées, sans modifier les hyperparamètres.
 metriques, details, classements = evaluer_recherche(index, questions, pertinences,
     comparaison=comparaison_config)
 
-# Cellule 10
+# Cellule 6
 # Comparer qualité de recherche et latence sur les mêmes 12 questions.
 colonnes = ["Recall@5", "MRR", "Temps médian (ms)", "Temps P95 (ms)", "Questions"]
 display(metriques.set_index("methode")[colonnes].rename(index=NOMS_METHODES)
@@ -81,7 +83,7 @@ display(Markdown(
     'Les temps dépendent de la machine et de sa charge ; les scores ne mesurent pas la qualité d’une réponse générée.'
 ))
 
-# Cellule 11
+# Cellule 7
 # Observer le compromis entre pertinence et temps de recherche.
 table = metriques.set_index("methode").rename(index=NOMS_METHODES)
 fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
@@ -95,7 +97,7 @@ for ax in axes:
 plt.tight_layout()
 plt.show()
 
-# Cellule 12
+# Cellule 8
 # Montrer trois thèmes et le cas le plus difficile pour l'hybride.
 recall = details.pivot(index="question_id", columns="methode", values="Recall@5")
 cas_difficile = recall["hybride"].idxmin()
@@ -106,7 +108,7 @@ cas["question"] = cas.question.str.slice(0, 85)
 display(cas.rename(columns=NOMS_METHODES | {"question": "Question (extrait)"})
     .rename_axis("Cas").style.format({nom: "{:.0f}" for nom in NOMS_METHODES.values()}, na_rep="Non retrouvé"))
 
-# Cellule 14
+# Cellule 9
 # Comparer un nom de médicament et une question de surveillance sanitaire.
 for identifiant in ["A03", "P02"]:
     question = questions.loc[questions.question_id.eq(identifiant), "question"].iloc[0]
@@ -126,7 +128,7 @@ for identifiant in ["A03", "P02"]:
             f'> {extrait}…'
         ))
 
-# Cellule 16
+# Cellule 10
 # Enregistrer l'évaluation sans écraser les résultats d'un autre contrat.
 DOSSIER_RESULTATS = exporter_evaluation(RACINE, index, questions, pertinences, annotations,
     metriques, details, classements)
@@ -135,7 +137,7 @@ display(Markdown(
     f'**Résultats :** `{DOSSIER_RESULTATS.relative_to(RACINE).as_posix()}`'
 ))
 
-# Cellule 17
+# Cellule 11
 # Résumer le rappel effectivement obtenu, sans optimiser sur ces questions.
 scores = metriques.set_index("methode")
 display(Markdown(" ; ".join(

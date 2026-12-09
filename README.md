@@ -23,7 +23,9 @@ cloud/                          Entrée et dépendances légères Streamlit Clou
 
 Les implémentations déplacées ne sont pas dupliquées. `app/*.py` et les anciens modules `application.api`, `schemas`, `security`, `stocks_locaux` et `decision` conservent les imports et commandes des notebooks, conteneurs et tâches Windows. Les routes restent regroupées dans la factory `api/main.py` pour préserver leur injection de dépendances. `application/client.py` reste partagé avec les workers ; `front/client.py` donne accès au même client sans importer de moteur. `app/config.json` reste à son chemin historique pour les jobs existants. Ces écarts évitent de modifier les contrats déployés.
 
-Python 3.11, uv 0.13.6 et Docker Linux x86_64. Versions et empreintes : `uv.lock`. QLoRA reste expérimental ; aucun résultat validé n'est revendiqué.
+Python 3.11, uv 0.13.6 et Docker Linux x86_64. Versions et empreintes : `uv.lock`. Gemma est utilisé avec le RAG, sans fine-tuning.
+
+Le [parcours des notebooks](docs/parcours_notebooks.md) recense les carnets conservés et les retraits justifiés. Les originaux pédagogiques restent locaux ; leurs cellules de calcul sont exportées sans Markdown ni sorties dans `notebook_code/`.
 
 ```sh
 uv sync --frozen --extra app --extra corpus --extra sources --group test

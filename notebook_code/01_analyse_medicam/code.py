@@ -1,4 +1,6 @@
-# Cellule 2
+
+
+# Cellule 1
 # Retrouver les classeurs depuis le projet ou le dossier notebooks.
 from pathlib import Path
 import pandas as pd
@@ -8,24 +10,24 @@ dossier_medicam = RACINE / "data/raw/medicam"
 fichiers_excel = sorted(dossier_medicam.rglob("*.xlsx"))
 print(len(fichiers_excel), "classeurs disponibles")
 
-# Cellule 3
+# Cellule 2
 # Sélectionner le premier fichier de la liste.
 premier_fichier = fichiers_excel[0]
 with pd.ExcelFile(premier_fichier) as classeur:
     feuilles = classeur.sheet_names
 feuilles
 
-# Cellule 4
+# Cellule 3
 # Lire le début de la feuille sans définir les en-têtes.
 apercu_atc3 = pd.read_excel(premier_fichier, sheet_name="2012_atc3_total", header=None, nrows=15)
 apercu_atc3
 
-# Cellule 5
+# Cellule 4
 # Utiliser la sixième ligne du fichier comme en-tête.
 medicam_atc3 = pd.read_excel(premier_fichier, sheet_name="2012_atc3_total", header=5)
 medicam_atc3.head()
 
-# Cellule 7
+# Cellule 5
 # Repérer les colonnes contenant les nombres de boîtes.
 colonnes_boites = [
     colonne for colonne in medicam_atc3.columns if "nombre de boites" in str(colonne).lower()
@@ -35,7 +37,7 @@ medicam_boites = medicam_atc3[colonnes_utiles].copy()
 print(f"Nombre de colonnes mensuelles : {len(colonnes_boites)}")
 medicam_boites.head()
 
-# Cellule 8
+# Cellule 6
 # Les 16 classes ATC3 retenues pour PharmaSupply AI.
 classes_atc3 = [
     "R06A",
@@ -61,7 +63,7 @@ classes_absentes = sorted(set(classes_atc3) - set(medicam_selection["Code ATC3"]
 print("Classes absentes :", classes_absentes)
 medicam_selection
 
-# Cellule 10
+# Cellule 7
 # Transformer les colonnes mensuelles en lignes.
 medicam_long = medicam_selection.melt(
     id_vars=["Code ATC3", "Libellé ATC3"],
@@ -72,14 +74,14 @@ medicam_long = medicam_selection.melt(
 print(f"Nombre d'observations : {len(medicam_long)}")
 medicam_long.head(10)
 
-# Cellule 11
+# Cellule 8
 # Extraire l'année et le mois du nom de la colonne d'origine.
 mois_extraits = medicam_long["periode_source"].str.extract("(\\d{4}-\\d{2})", expand=False)
 medicam_long["date"] = pd.to_datetime(mois_extraits, format="%Y-%m", errors="raise")
 print("Dates manquantes :", medicam_long["date"].isna().sum())
 medicam_long[["Code ATC3", "date", "boites"]].head(10)
 
-# Cellule 12
+# Cellule 9
 # Compter les observations et les classes.
 print("Observations :", len(medicam_long))
 print("Classes distinctes :", medicam_long["Code ATC3"].nunique())
@@ -91,7 +93,7 @@ print("Doublons classe-mois :", doublons.sum())
 print("Quantités négatives :", (medicam_long["boites"] < 0).sum())
 medicam_long.groupby("Code ATC3")["date"].nunique()
 
-# Cellule 13
+# Cellule 10
 # Garder les colonnes utiles et simplifier leurs noms.
 medicam_propre = (
     medicam_long[["Code ATC3", "Libellé ATC3", "date", "boites"]]
@@ -102,21 +104,21 @@ medicam_propre = (
 medicam_propre["fichier_source"] = str(premier_fichier.relative_to(dossier_medicam))
 medicam_propre.head(12)
 
-# Cellule 15
+# Cellule 11
 # Sélectionner le deuxième classeur.
 deuxieme_fichier = fichiers_excel[1]
 with pd.ExcelFile(deuxieme_fichier) as classeur:
     feuilles_deuxieme = classeur.sheet_names
 feuilles_deuxieme
 
-# Cellule 16
+# Cellule 12
 # Lire le début de la feuille du second semestre 2012.
 apercu_deuxieme = pd.read_excel(
     deuxieme_fichier, sheet_name="2012_atc3_total", header=None, nrows=10
 )
 apercu_deuxieme
 
-# Cellule 17
+# Cellule 13
 # Lire le second semestre avec les bons en-têtes.
 medicam_s2 = pd.read_excel(deuxieme_fichier, sheet_name="2012_atc3_total", header=5)
 colonnes_boites_s2 = [
@@ -129,7 +131,7 @@ print("Lignes retenues :", len(selection_s2))
 print("Colonnes mensuelles :", len(colonnes_boites_s2))
 selection_s2.head()
 
-# Cellule 18
+# Cellule 14
 # Transformer les colonnes mensuelles en lignes.
 medicam_s2_long = selection_s2.melt(
     id_vars=["Code ATC3", "Libellé ATC3"],
@@ -143,7 +145,7 @@ print("Observations :", len(medicam_s2_long))
 print("Dates manquantes :", medicam_s2_long["date"].isna().sum())
 medicam_s2_long[["Code ATC3", "date", "boites"]].head()
 
-# Cellule 19
+# Cellule 15
 # Sélectionner, renommer et trier les colonnes.
 medicam_s2_propre = (
     medicam_s2_long[["Code ATC3", "Libellé ATC3", "date", "boites"]]
@@ -154,7 +156,7 @@ medicam_s2_propre = (
 medicam_s2_propre["fichier_source"] = str(deuxieme_fichier.relative_to(dossier_medicam))
 medicam_s2_propre.head(12)
 
-# Cellule 20
+# Cellule 16
 # Empiler les lignes des deux semestres.
 medicam_2012 = (
     pd.concat([medicam_propre, medicam_s2_propre], ignore_index=True)
@@ -166,7 +168,7 @@ print("Nombre de classes :", medicam_2012["atc3"].nunique())
 print("Nombre de mois :", medicam_2012["date"].nunique())
 medicam_2012.head(12)
 
-# Cellule 21
+# Cellule 17
 print("Doublons classe-mois :", medicam_2012.duplicated(subset=["atc3", "date"]).sum())
 print("Dates manquantes :", medicam_2012["date"].isna().sum())
 print("Quantités manquantes :", medicam_2012["boites"].isna().sum())
@@ -177,7 +179,7 @@ controle_2012 = medicam_2012.groupby("atc3")["date"].agg(
 )
 controle_2012
 
-# Cellule 23
+# Cellule 18
 # 1. Lire la feuille.
 def preparer_medicam(fichier, feuille, classes):
     donnees = pd.read_excel(fichier, sheet_name=feuille, header=5)
@@ -203,7 +205,7 @@ def preparer_medicam(fichier, feuille, classes):
         .reset_index(drop=True)
     )
 
-# Cellule 24
+# Cellule 19
 # Préparer chaque fichier et conserver les tableaux séparément.
 tableaux_medicam = []
 for fichier in fichiers_excel:
@@ -217,7 +219,7 @@ for fichier in fichiers_excel:
     tableaux_medicam.append(tableau)
 print("Fichiers traités :", len(tableaux_medicam))
 
-# Cellule 25
+# Cellule 20
 # Réunir les données des 30 fichiers.
 medicam_complet = (
     pd.concat(tableaux_medicam, ignore_index=True)
@@ -233,7 +235,7 @@ print("Quantités absentes :", medicam_complet.boites.isna().sum())
 print("Couples classe/mois répétés :", medicam_complet.duplicated(["atc3", "date"]).sum())
 display(medicam_complet.head())
 
-# Cellule 27
+# Cellule 21
 # Choisir la classe à explorer.
 import matplotlib.pyplot as plt
 
@@ -248,7 +250,7 @@ ax.grid(alpha=0.3)
 plt.tight_layout()
 plt.show()
 
-# Cellule 28
+# Cellule 22
 # Conserver uniquement les années ayant 12 mois observés.
 serie = serie.copy()
 serie["annee"] = serie["date"].dt.year
@@ -268,7 +270,7 @@ plt.tight_layout()
 plt.show()
 print("Années utilisées :", annees_completes.min(), "à", annees_completes.max())
 
-# Cellule 29
+# Cellule 23
 # Une colonne par année, une ligne par mois.
 profils_annuels = serie_complete.pivot(index="mois", columns="annee", values="boites").reindex(
     range(1, 13)
@@ -300,7 +302,7 @@ ax.grid(alpha=0.3)
 plt.tight_layout()
 plt.show()
 
-# Cellule 30
+# Cellule 24
 # Regrouper les volumes par mois, sur les années complètes.
 volumes_par_mois = [
     serie_complete.loc[serie_complete["mois"] == mois, "boites"].to_numpy() / 1000000
@@ -315,7 +317,7 @@ ax.grid(axis="y", alpha=0.3)
 plt.tight_layout()
 plt.show()
 
-# Cellule 31
+# Cellule 25
 # Construire une série avec un calendrier mensuel régulier.
 volumes = serie.set_index("date")["boites"].sort_index().asfreq("MS")
 import numpy as np
@@ -341,7 +343,7 @@ plt.tight_layout()
 plt.show()
 print("Autocorrélation à 12 mois :", round(volumes_sans_tendance.autocorr(lag=12), 3))
 
-# Cellule 33
+# Cellule 26
 # Calculer les quartiles séparément pour chaque mois calendaire.
 analyse_atypiques = serie_complete.copy()
 groupes = analyse_atypiques.groupby("mois")["boites"]
@@ -359,7 +361,7 @@ observations_atypiques = analyse_atypiques.loc[
 print("Observations signalées :", len(observations_atypiques))
 display(observations_atypiques)
 
-# Cellule 34
+# Cellule 27
 # Historique complet de la classe étudiée.
 fig, ax = plt.subplots(figsize=(14, 5))
 ax.plot(
@@ -392,7 +394,7 @@ ax.grid(alpha=0.3)
 plt.tight_layout()
 plt.show()
 
-# Cellule 35
+# Cellule 28
 # Sélectionner trois périodes de trois années complètes.
 comparaison = serie_complete.loc[serie_complete["annee"].between(2017, 2025)].copy()
 comparaison["periode"] = comparaison["annee"].map(
@@ -425,7 +427,7 @@ ax.grid(alpha=0.3)
 plt.tight_layout()
 plt.show()
 
-# Cellule 36
+# Cellule 29
 # Ramener chaque période à une moyenne de 100.
 profils_base100 = profils_periodes.div(profils_periodes.mean(axis=0), axis="columns") * 100
 ax = profils_base100.plot(figsize=(13, 5), marker="o")
@@ -440,7 +442,7 @@ ax.grid(alpha=0.3)
 plt.tight_layout()
 plt.show()
 
-# Cellule 37
+# Cellule 30
 # Afficher les historiques des 16 classes.
 fig, axes = plt.subplots(4, 4, figsize=(18, 12), sharex=True)
 for classe_atc3, ax in zip(classes_atc3, axes.flat):
@@ -457,7 +459,7 @@ fig.suptitle("Évolution des consommations des 16 classes ATC3", fontsize=16)
 fig.tight_layout(rect=[0, 0, 1, 0.96])
 plt.show()
 
-# Cellule 39
+# Cellule 31
 # Préparer les informations calendaires.
 import numpy as np
 import matplotlib.pyplot as plt

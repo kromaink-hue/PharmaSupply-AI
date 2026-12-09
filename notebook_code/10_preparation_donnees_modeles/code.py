@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 from pathlib import Path
 import numpy as np
@@ -17,7 +19,7 @@ pretraitements = preparation["pretraitements"]
 base = pd.read_parquet(preparation["source09"] / "base_historique_commune.parquet")
 metadonnees = pd.read_parquet(DOSSIER / "metadonnees_fenetres.parquet")
 
-# Cellule 3
+# Cellule 2
 # Retrouver les colonnes sélectionnées, sans modifier la consolidation.
 configurations = pretraitements["configurations"]
 calendrier = parametres["calendrier_futur"]
@@ -27,7 +29,7 @@ display(pd.DataFrame([
     for nom, colonnes in configurations.items()
 ]))
 
-# Cellule 5
+# Cellule 3
 # Afficher les périodes conservées et leurs pauses de publication.
 decoupage = pd.read_parquet(DOSSIER / "decoupage_chronologique.parquet")
 periodes = decoupage[["periode", "debut_cible", "fin_cible"]].copy()
@@ -46,7 +48,7 @@ validation_saison = validation.groupby("horizon").cible_mois.agg(
 )
 display(validation_saison)
 
-# Cellule 8
+# Cellule 4
 # Illustrer une transformation déjà ajustée sur l'entraînement.
 variable = "meteo_tm_groupes_panel_variable"
 traces = pd.read_parquet(DOSSIER / "traces_ajustement_scalers.parquet")
@@ -64,7 +66,7 @@ axes[1].set(title="Après StandardScaler", ylabel="Valeur sans unité", xlabel="
 plt.tight_layout()
 plt.show()
 
-# Cellule 10
+# Cellule 5
 # Transformer trois consommations connues, puis retrouver les boîtes.
 boites = base.loc[
     base.atc3.eq("R06A") & base.periode.le("2021-12-01")
@@ -77,7 +79,7 @@ display(pd.DataFrame({
     "Retour en boîtes": retour_boites.ravel().round(0),
 }))
 
-# Cellule 13
+# Cellule 6
 # Comparer les deux fenêtres pour une même origine de prévision.
 cas_r06a = metadonnees.query(
     "jeu == 'train' and atc3 == 'R06A' "
@@ -95,7 +97,7 @@ display(comparaison.rename(columns={
 }).reset_index(drop=True))
 exemple = cas_r06a.loc[cas_r06a.fenetre.eq(12)].iloc[0]
 
-# Cellule 14
+# Cellule 7
 # Charger les séries normalisées et ne montrer que les consommations accessibles.
 series_train = pd.read_parquet(DOSSIER / "series_preparees/essentielle_train.parquet")
 r06a = series_train.query("atc3 == 'R06A'").set_index("periode").sort_index()
@@ -107,7 +109,7 @@ display(pd.DataFrame({
     "Medic’AM disponible": medicam_accessible,
 }))
 
-# Cellule 16
+# Cellule 8
 # Aligner les valeurs et les deux types de masques sur les mêmes mois.
 colonnes = ["y_normalise"] + essentielles
 valeurs = historique[colonnes].to_numpy(dtype=np.float32, copy=True)
@@ -129,7 +131,7 @@ X_numpy = np.concatenate([valeurs_codees, masque.astype(np.float32)], axis=1)[No
 y_numpy = r06a.loc[[exemple.cible_mois], ["y_normalise"]].to_numpy(dtype=np.float32, copy=True)
 calendrier_numpy = r06a.loc[[exemple.cible_mois], calendrier].to_numpy(dtype=np.float32, copy=True)
 
-# Cellule 18
+# Cellule 9
 # Convertir une fenêtre, sa cible et son calendrier futur.
 X = torch.from_numpy(X_numpy)
 y = torch.from_numpy(y_numpy)
@@ -138,7 +140,7 @@ atc3_id = torch.tensor([exemple.atc3_id], dtype=torch.int64)
 print("Exemple R06A : X", tuple(X.shape), "; y", tuple(y.shape),
       "; calendrier futur", tuple(calendrier_futur.shape))
 
-# Cellule 19
+# Cellule 10
 # Réutiliser le lot complet correspondant, sans le recréer ni l'écraser.
 index_lots = pd.read_parquet(DOSSIER / "index_sequences.parquet")
 reference_lot = index_lots.query(
@@ -158,7 +160,7 @@ dimensions = pd.read_parquet(DOSSIER / "dimensions_sequences.parquet")
 effectifs = dimensions.query("configuration == 'essentielle' and retard_medicam == 3")
 display(effectifs[["fenetre", "horizon", "train", "validation", "test"]].reset_index(drop=True))
 
-# Cellule 21
+# Cellule 11
 # Charger les lots de validation et de test déjà préparés, sans les transformer.
 references_formes = index_lots.query(
     "configuration == 'essentielle' and fenetre == 12 and horizon == 1 and retard_medicam == 3"

@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 from pathlib import Path
 import sys
@@ -11,14 +13,14 @@ from pharmasupply.application.deploiement import DockerValidation
 docker = DockerValidation(ROOT)
 rapport = lire(ROOT / 'reports/deploiement25/docker_resultats.json')
 
-# Cellule 3
+# Cellule 2
 diagnostic = rapport['diagnostic']
 display(pd.DataFrame([{'Vérification': nom, 'Commande': ' '.join(diagnostic[nom]['commande']),
     'Code retour': diagnostic[nom].get('code'), 'Délai dépassé': diagnostic[nom].get('delai_depasse', False)}
     for nom in ['client', 'moteur']]))
 display(diagnostic.get('ressources', {'Blocage': diagnostic.get('blocage')}))
 
-# Cellule 5
+# Cellule 3
 configuration = yaml.safe_load((ROOT / 'compose.yaml').read_text(encoding='utf-8'))
 display(pd.DataFrame([{'Service': nom, 'Ports hôte': service.get('ports', []),
     'Volumes persistants': len(service.get('volumes', [])), 'Attend l’API': 'depends_on' in service}
@@ -26,7 +28,7 @@ display(pd.DataFrame([{'Service': nom, 'Ports hôte': service.get('ports', []),
 controle_configuration = docker.compose(['config', '--quiet'], 'configuration_notebook', timeout=30)
 display(controle_configuration)
 
-# Cellule 8
+# Cellule 4
 etapes = []
 for nom in ['construction', 'demarrage', 'parcours_commande', 'redemarrage', 'recreation']:
     r = rapport.get(nom)
@@ -40,7 +42,7 @@ display({'Image construite': rapport.get('image_construite', False)})
 if rapport.get('erreur'):
     display(Markdown('**Point à résoudre :** ' + rapport['erreur']))
 
-# Cellule 10
+# Cellule 5
 parcours = rapport.get('parcours')
 if parcours:
     display(pd.DataFrame(parcours['previsions'])[
@@ -57,7 +59,7 @@ if parcours:
 else:
     display(Markdown('**Inférences Docker non exécutées.** Aucun résultat local du notebook 24 n’est présenté comme une validation Docker.'))
 
-# Cellule 11
+# Cellule 6
 routes_path = ROOT / 'reports/deploiement25/routes_reelles.json'
 if routes_path.exists():
     routes = lire(routes_path)
@@ -65,7 +67,7 @@ if routes_path.exists():
 else:
     display(Markdown('Contrôles HTTP complémentaires non exécutés.'))
 
-# Cellule 12
+# Cellule 7
 # Un appel réel depuis le conteneur Streamlit vers le service API.
 if rapport.get('tests_modeles_executes'):
     sante = docker.exec_json('interface',
@@ -75,7 +77,7 @@ if rapport.get('tests_modeles_executes'):
 else:
     display(Markdown('Appel interservices non exécuté.'))
 
-# Cellule 15
+# Cellule 8
 display(pd.DataFrame([
     {'Contrôle': 'Parcours avec les vrais modèles', 'Exécuté et réussi': rapport.get('tests_modeles_executes', False)},
     {'Contrôle': 'Empreintes et résultats persistés', 'Exécuté et réussi': rapport.get('persistance_testee', False)},
@@ -83,7 +85,7 @@ display(pd.DataFrame([
 if rapport.get('services'):
     display(pd.DataFrame(rapport['services'])[['Service', 'State', 'Health']])
 
-# Cellule 17
+# Cellule 9
 reprise_path = ROOT / 'reports/deploiement25/reprise_resultats.json'
 if reprise_path.exists():
     reprise = lire(reprise_path)
@@ -100,7 +102,7 @@ if reprise_path.exists():
 else:
     display(Markdown('Nouvelles inférences après recréation non exécutées.'))
 
-# Cellule 18
+# Cellule 10
 veille = lire(ROOT / 'reports/deploiement25/veille_docker.json')
 display(pd.DataFrame.from_dict(veille['par_source'], orient='index'))
 display({'Publications trouvées': veille['publications_trouvees'],
@@ -110,7 +112,7 @@ rag_repris = lire(ROOT / 'reports/deploiement25/rag_apres_recreation.json')
 display({'RAG hybride sur le corpus actualisé après recréation': rag_repris['reussi'],
          'Passages retournés': rag_repris['passages_retournes']})
 
-# Cellule 21
+# Cellule 11
 github = lire(ROOT / 'reports/deploiement25/github_preparation.json')
 display(pd.DataFrame([{'Archive': nom, 'Fichiers': len(r['fichiers']), 'Taille (Ko)': round(r['octets']/1024, 1),
     'Poids inclus': r['poids_et_donnees_inclus'], 'Publication exécutée': github['publication_executee']}
@@ -118,7 +120,7 @@ display(pd.DataFrame([{'Archive': nom, 'Fichiers': len(r['fichiers']), 'Taille (
 print((ROOT / 'cloud/requirements.txt').read_text())
 display(Code((ROOT / '.streamlit/secrets.example.toml').read_text(), language='toml'))
 
-# Cellule 23
+# Cellule 12
 frontend = lire(ROOT / 'reports/deploiement25/frontend_isole.json')
 proxy = lire(ROOT / 'reports/deploiement25/proxy_https.json')
 display(pd.DataFrame([
@@ -128,20 +130,20 @@ display(pd.DataFrame([
     {'Contrôle': 'Configuration Caddy acceptée dans Docker', 'Résultat': proxy['code'] == 0},
     {'Contrôle': 'Inférence sur une API HTTPS distante', 'Résultat': 'Non exécutée'}]))
 
-# Cellule 25
+# Cellule 13
 actifs = lire(ROOT / 'reports/deploiement25/actifs.json')
 table = pd.DataFrame(actifs['groupes'])
 table['Taille (Gio)'] = (table['octets'] / 1024**3).round(3)
 display(table[['categorie', 'fichiers', 'Taille (Gio)']])
 display(actifs['dimensionnement_propose'])
 
-# Cellule 27
+# Cellule 14
 hebergement = lire(ROOT / 'reports/deploiement25/hebergement.json')
 display(pd.DataFrame(hebergement['options']))
 for source in hebergement['sources']:
     display(Markdown(f"[{source['titre']}]({source['url']})"))
 
-# Cellule 29
+# Cellule 15
 import xml.etree.ElementTree as ET
 suite = ET.parse(ROOT / 'reports/deploiement25/tests_configuration.xml').getroot().find('testsuite')
 display({'Contrôles de configuration exécutés (sans inférence)': int(suite.attrib['tests']),
@@ -150,7 +152,7 @@ conservation = lire(ROOT / 'reports/deploiement25/conservation.json')
 display({'Fichiers protégés vérifiés par empreinte': conservation['fichiers_verifies'],
          'Notebooks précédents, modèles et calculs inchangés': conservation['inchanges']})
 
-# Cellule 30
+# Cellule 16
 reprise_validee = not reprise_path.exists() or reprise['reussi']
 statut = 'réussie' if rapport.get('reussi') and reprise_validee else 'incomplète'
 display(Markdown(f"**Validation Docker : {statut}.** Image construite : {rapport.get('image_construite', False)} ; "

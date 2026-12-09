@@ -1,3 +1,5 @@
+
+
 # Cellule 1
 from pathlib import Path
 import sys
@@ -16,7 +18,7 @@ from pharmasupply.pharmasentinel.corpus import (
 inventaire = inventorier_corpus(RACINE)
 sources = {"ansm": "ANSM", "sante_publique_france": "Santé publique France", "sentinelles": "Sentinelles"}
 
-# Cellule 3
+# Cellule 2
 # Comparer les organismes et les formats réellement présents.
 fichiers = inventaire.documents
 repartition = pd.crosstab(fichiers.organisme_source, fichiers["format"]).reindex(columns=["pdf", "html"], fill_value=0)
@@ -33,7 +35,7 @@ display(Markdown(
     f'Les {len(inventaire.candidats)} liens candidats ne sont pas comptés comme des documents manquants.'
 ))
 
-# Cellule 5
+# Cellule 3
 # Extraire un PDF réel de Santé publique France.
 choix_pdf = fichiers.loc[fichiers["format"].eq("pdf") & fichiers.organisme_source.eq("sante_publique_france")].iloc[0]
 exemple_pdf = extraire_pdf(RACINE / choix_pdf.chemin_original)
@@ -47,11 +49,11 @@ exemple_html = extraire_html(RACINE / choix_html.chemin_original)
 extrait_html = exemple_html["texte"][:480].rsplit(" ", 1)[0]
 display(Markdown(f'**HTML — {exemple_html["titre_extrait"]}**\n\n> ' + extrait_html.replace("\n", "\n> ")))
 
-# Cellule 6
+# Cellule 4
 # Appliquer l'extraction à tous les fichiers, en conservant les erreurs par document.
 documents = extraire_corpus(RACINE, inventaire)
 
-# Cellule 9
+# Cellule 5
 # Résumer la qualité sans afficher les longs journaux d'extraction.
 qualite = pd.crosstab(documents.organisme_source, documents.statut_corpus).reindex(
     columns=["exploitable", "a_verifier", "non_extractible"], fill_value=0)
@@ -66,7 +68,7 @@ display(Markdown(
     'Ces absences sont conservées et ne sont pas déduites des noms de fichiers, des URL ou des dates de collecte.'
 ))
 
-# Cellule 11
+# Cellule 6
 # Montrer une entrée exploitable par organisme, sans afficher les textes complets.
 corpus = documents.loc[documents.statut_corpus.eq("exploitable") & ~documents.doublon_exact]
 apercu = corpus.groupby("organisme_source", sort=False).head(1)[
@@ -78,7 +80,7 @@ display(apercu.rename(columns={"organisme_source": "Source", "titre": "Titre (ex
     "date_publication": "Publication vérifiée", "nombre_mots": "Mots", "document_id": "ID (début)"})
     .reset_index(drop=True).fillna("Non vérifiée"))
 
-# Cellule 12
+# Cellule 7
 # Séparer les textes exploitables, les documents à vérifier et les extractions échouées.
 DOSSIER_SORTIE, MANIFESTE = exporter_corpus(RACINE, inventaire, documents)
 display(Markdown(
@@ -86,7 +88,7 @@ display(Markdown(
     f'**Manifeste :** `{MANIFESTE.relative_to(RACINE).as_posix()}`'
 ))
 
-# Cellule 14
+# Cellule 8
 # Visualiser les années de publication réellement vérifiées.
 dates = documents.loc[documents.date_publication.notna()].copy()
 dates["Année"] = pd.to_datetime(dates.date_publication).dt.year
@@ -100,7 +102,7 @@ ax.legend(title="Diffuseur", frameon=False)
 plt.tight_layout()
 plt.show()
 
-# Cellule 15
+# Cellule 9
 # Résumer les résultats réellement obtenus et les limites de leur utilisation.
 repartition_corpus = corpus.organisme_source.value_counts()
 debut = dates.date_publication.min()

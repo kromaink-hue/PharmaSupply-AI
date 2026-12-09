@@ -1,4 +1,6 @@
-# Cellule 2
+
+
+# Cellule 1
 # Importer les outils de lecture et de visualisation.
 from pathlib import Path
 import hashlib, json, re
@@ -38,7 +40,7 @@ def graphique(nom):
     plt.show()
     plt.close("all")
 
-# Cellule 4
+# Cellule 2
 # Repérer uniquement les CSV locaux et afficher leur structure.
 fichiers = sorted(p for p in BRUT.rglob("*") if p.is_file() and p.suffix.lower() == ".csv")
 inventaire = pd.DataFrame(
@@ -74,7 +76,7 @@ creneaux_csv = pd.DataFrame(
 display(creneaux_csv[["code_source", "intervalle", "unite"]])
 print(len(inventaire), "CSV présents")
 
-# Cellule 7
+# Cellule 3
 # Lire les CSV sans remplacer les blancs par zéro.
 observations, statistiques, audits, qualite_totaux, dates_invalides = [], [], [], [], []
 for ligne in inventaire.itertuples():
@@ -196,7 +198,7 @@ lignes_dates_invalides = (
 display(audit.groupby("statut").agg(fichiers=("fichier", "size"), lignes=("lignes", "sum")))
 display(controle_totaux.drop(columns="source_id").sum().to_frame("effectif"))
 
-# Cellule 10
+# Cellule 4
 # Réunir les observations d'une même journée sans additionner les doublons.
 cles = ["station", "date", "taxon"]
 groupes = obs.groupby(cles, sort=False)
@@ -242,7 +244,7 @@ quotidien["qualite"] = np.select(
 )
 display(quotidien.groupby(["taxon", "qualite"]).size().unstack(fill_value=0))
 
-# Cellule 13
+# Cellule 5
 # Distinguer la présence de fichiers de la présence de comptages utilisables.
 quotidien["annee"] = quotidien.date.dt.year
 quotidien["station_renseignee"] = quotidien.station.where(quotidien.valeur.notna())
@@ -283,7 +285,7 @@ dates_presentes = (
 station_resume = station_resume.merge(dates_presentes, on=["station", "taxon"], how="left")
 display(station_resume.head())
 
-# Cellule 16
+# Cellule 6
 # Préparer les moyennes par station et les masques de couverture.
 quotidien["periode"] = quotidien.date.dt.to_period("M").dt.to_timestamp().astype("datetime64[ns]")
 station_mois = (
@@ -353,7 +355,7 @@ display(
 )
 display(sensibilite.groupby(["taxon", "seuil_jours_renseignes"])["mean"].count())
 
-# Cellule 19
+# Cellule 7
 # Comparer les profils saisonniers sans mélanger les taxons.
 saison = nationaux.reset_index()
 saison = saison.loc[saison.periode.between("2012-01-01", "2025-12-01")].copy()
@@ -377,7 +379,7 @@ pics = (
 )
 display(pics)
 
-# Cellule 22
+# Cellule 8
 # Comparer les stations sur la référence 2012–2019.
 spatial = (
     station_mois.loc[station_mois.periode.between("2012-01-01", "2019-12-01")]
@@ -404,7 +406,7 @@ for ax, taxon in zip(axes, ["GRAMINEE", "BETULA", "AMBROSIA"]):
 graphique("04_stations")
 display(spatial.sort_values("moyenne", ascending=False).groupby("taxon").head(5))
 
-# Cellule 25
+# Cellule 9
 # Charger le lot Medic’AM conservé par les notebooks précédents.
 chemin_medicam = RACINE / "data/processed/medicam_20261104T161143750368Z/medicam_atc3.parquet"
 medicam = pd.read_parquet(chemin_medicam)
@@ -461,7 +463,7 @@ display(
     ]
 )
 
-# Cellule 28
+# Cellule 10
 # Préparer le schéma commun avec les réserves explicites.
 signaux = nationaux.reset_index().melt(
     id_vars=["taxon", "periode", "stations_renseignees", "stations_90"],
@@ -493,7 +495,7 @@ recap["eda"] = "descriptif sous réserve de couverture"
 recap["gru_consolide"] = "candidat CSV ; couverture, représentativité et publication à documenter"
 display(recap)
 
-# Cellule 31
+# Cellule 11
 # Enregistrer les comptages, leur couverture et leur provenance.
 tables = {
     "creneaux_comptage_csv": creneaux_csv,
