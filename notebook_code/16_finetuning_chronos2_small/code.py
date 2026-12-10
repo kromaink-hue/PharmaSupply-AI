@@ -1,5 +1,7 @@
 
 
+# Chronos-2 Small et LoRA
+
 # Cellule 1
 import json
 from pathlib import Path
@@ -22,6 +24,9 @@ resultats = charger_resultats(DOSSIER)
 scores, previsions = resultats["scores"], resultats["previsions"]
 wape = scores.pivot(index=["fenetre", "modele"], columns="horizon", values="WAPE")
 couleurs = dict(zip(MODELES, ["#92969C", "#6B8EA4", "#315A7D", "#C49B62", "#4F846B"]))
+
+## Données
+### Entrées Chronos
 
 # Cellule 2
 # Reprendre les entrées du lot existant, sans recréer les exports.
@@ -54,6 +59,9 @@ apercu_train = pd.DataFrame({
 display(apercu_train.tail(9).style.format(
     {"Medic’AM dans target (boîtes)": "{:,.0f}"}, thousands=" ", na_rep="Manquant"))
 
+## Adaptation LoRA
+### Paramètres
+
 # Cellule 4
 # Lire les hyperparamètres du fine-tuning déjà exécuté.
 display(pd.Series({
@@ -71,6 +79,8 @@ display(pd.Series({
 # Cellule 5
 # Présenter les réglages et la dernière perte enregistrée, sans longs journaux.
 display(resultats["parametres"].style.format({"Loss au pas 200": "{:.4f}"}))
+
+### Chargement du modèle
 
 # Cellule 6
 # Charger le modèle Chronos-2 préentraîné
@@ -105,8 +115,14 @@ checkpoints = pd.DataFrame({
 })
 display(checkpoints)
 
+### Rechargement et prévisions
+## Comparaison des résultats
+### Contexte de 12 mois
+
 # Cellule 8
 display(tableau_performances(scores, 12))
+
+### Contexte de 24 mois
 
 # Cellule 9
 display(tableau_performances(scores, 24))
@@ -159,3 +175,5 @@ ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False)
 fig.autofmt_xdate()
 plt.tight_layout()
 plt.show()
+## Résultats
+

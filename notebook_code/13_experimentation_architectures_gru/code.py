@@ -1,5 +1,9 @@
 
 
+# Architectures GRU
+## Protocole court
+### Conditions de comparaison
+
 # Cellule 1
 from pathlib import Path
 import json
@@ -18,6 +22,8 @@ pilote = donnees_cas(str(RACINE), ("essentielle", 12, 1, 3))
 X_train, y_train = pilote["train"]["X"], pilote["train"]["y"]
 X_val, y_val = pilote["validation"]["X"], pilote["validation"]["y"]
 
+## Architectures
+
 # Cellule 2
 # Compter les couches paramétrées et les paramètres, sur 22 canaux.
 display(pd.DataFrame([
@@ -27,6 +33,9 @@ display(pd.DataFrame([
      "Paramètres": sum(p.numel() for p in ArchitectureGRU(22, nom).parameters())}
     for nom, s in ARCHITECTURES.items()
 ]))
+
+### Apprentissage et arrêt anticipé
+## Performances
 
 # Cellule 3
 pilotes = resultats.query("configuration == 'essentielle' and fenetre == 12 and retard_medicam == 3 and seed == 42")
@@ -52,6 +61,8 @@ axes[0].set_ylabel("Gain médian face à G1 (points WAPE)")
 plt.tight_layout()
 plt.show()
 
+## Stabilité
+
 # Cellule 5
 stabilite = pd.read_parquet(DOSSIER / "stabilite_synthese.parquet")
 fig, axes = plt.subplots(1, 3, figsize=(12, 3.5))
@@ -61,3 +72,5 @@ for ax, (cas, t) in zip(axes, stabilite.groupby(CLES, sort=False)):
     ax.set(title=f"{cas[0]} / F{cas[1]} / H{cas[2]} / R{cas[3]}", ylabel="WAPE (%)")
 plt.tight_layout()
 plt.show()
+## Les architectures les plus régulières
+

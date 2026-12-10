@@ -1,5 +1,7 @@
 
 
+# Application Docker
+
 # Cellule 1
 from pathlib import Path
 import sys
@@ -13,12 +15,16 @@ from pharmasupply.application.deploiement import DockerValidation
 docker = DockerValidation(ROOT)
 rapport = lire(ROOT / 'reports/deploiement25/docker_resultats.json')
 
+## Environnement Docker
+
 # Cellule 2
 diagnostic = rapport['diagnostic']
 display(pd.DataFrame([{'Vérification': nom, 'Commande': ' '.join(diagnostic[nom]['commande']),
     'Code retour': diagnostic[nom].get('code'), 'Délai dépassé': diagnostic[nom].get('delai_depasse', False)}
     for nom in ['client', 'moteur']]))
 display(diagnostic.get('ressources', {'Blocage': diagnostic.get('blocage')}))
+
+## Une image, trois services et des volumes
 
 # Cellule 3
 configuration = yaml.safe_load((ROOT / 'compose.yaml').read_text(encoding='utf-8'))
@@ -27,6 +33,8 @@ display(pd.DataFrame([{'Service': nom, 'Ports hôte': service.get('ports', []),
     for nom, service in configuration['services'].items()]))
 controle_configuration = docker.compose(['config', '--quiet'], 'configuration_notebook', timeout=30)
 display(controle_configuration)
+
+## Construction et démarrage
 
 # Cellule 4
 etapes = []
@@ -41,6 +49,8 @@ display(Code('\n'.join(commandes), language='shell'))
 display({'Image construite': rapport.get('image_construite', False)})
 if rapport.get('erreur'):
     display(Markdown('**Point à résoudre :** ' + rapport['erreur']))
+
+## Moteurs et communication HTTP
 
 # Cellule 5
 parcours = rapport.get('parcours')
@@ -84,6 +94,8 @@ display(pd.DataFrame([
     {'Contrôle': 'Redémarrage puis recréation', 'Exécuté et réussi': rapport.get('redemarrages_testes', False)}]))
 if rapport.get('services'):
     display(pd.DataFrame(rapport['services'])[['Service', 'State', 'Health']])
+
+## Persistance des résultats
 
 # Cellule 9
 reprise_path = ROOT / 'reports/deploiement25/reprise_resultats.json'
@@ -158,3 +170,7 @@ statut = 'réussie' if rapport.get('reussi') and reprise_validee else 'incomplè
 display(Markdown(f"**Validation Docker : {statut}.** Image construite : {rapport.get('image_construite', False)} ; "
     f"tests des modèles exécutés : {rapport['tests_modeles_executes']} ; persistance vérifiée : {rapport['persistance_testee']}."))
 display(Markdown('**Mise en ligne publique : préparée, non déployée.** Aucun hébergement payant engagé.'))
+## Séparation du front et du backend
+### Ressources et périmètre des mesures
+## Services et résultats persistants
+

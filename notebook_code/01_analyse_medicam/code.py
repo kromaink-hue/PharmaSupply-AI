@@ -1,5 +1,7 @@
 
 
+# Lire les fichiers Medic’AM
+
 # Cellule 1
 # Retrouver les classeurs depuis le projet ou le dossier notebooks.
 from pathlib import Path
@@ -26,6 +28,8 @@ apercu_atc3
 # Utiliser la sixième ligne du fichier comme en-tête.
 medicam_atc3 = pd.read_excel(premier_fichier, sheet_name="2012_atc3_total", header=5)
 medicam_atc3.head()
+
+## Garder les quantités utiles
 
 # Cellule 5
 # Repérer les colonnes contenant les nombres de boîtes.
@@ -104,6 +108,8 @@ medicam_propre = (
 medicam_propre["fichier_source"] = str(premier_fichier.relative_to(dossier_medicam))
 medicam_propre.head(12)
 
+## Réunir les deux semestres
+
 # Cellule 11
 # Sélectionner le deuxième classeur.
 deuxieme_fichier = fichiers_excel[1]
@@ -179,6 +185,8 @@ controle_2012 = medicam_2012.groupby("atc3")["date"].agg(
 )
 controle_2012
 
+## Préparer tous les fichiers
+
 # Cellule 18
 # 1. Lire la feuille.
 def preparer_medicam(fichier, feuille, classes):
@@ -234,6 +242,8 @@ print("Fin :", medicam_complet["date"].max())
 print("Quantités absentes :", medicam_complet.boites.isna().sum())
 print("Couples classe/mois répétés :", medicam_complet.duplicated(["atc3", "date"]).sum())
 display(medicam_complet.head())
+
+## Explorer les consommations
 
 # Cellule 21
 # Choisir la classe à explorer.
@@ -342,6 +352,8 @@ ax.set_ylim(-1, 1)
 plt.tight_layout()
 plt.show()
 print("Autocorrélation à 12 mois :", round(volumes_sans_tendance.autocorr(lag=12), 3))
+
+### Le cycle saisonnier des classes
 
 # Cellule 26
 # Calculer les quartiles séparément pour chaque mois calendaire.
@@ -459,6 +471,8 @@ fig.suptitle("Évolution des consommations des 16 classes ATC3", fontsize=16)
 fig.tight_layout(rect=[0, 0, 1, 0.96])
 plt.show()
 
+## Comparaison de la saisonnalité des 16 classes ATC3
+
 # Cellule 31
 # Préparer les informations calendaires.
 import numpy as np
@@ -495,3 +509,5 @@ ax.grid(False)
 fig.colorbar(image, ax=ax, label="Indice : moyenne annuelle = 100")
 plt.tight_layout()
 plt.show()
+## Le cycle saisonnier des classes
+

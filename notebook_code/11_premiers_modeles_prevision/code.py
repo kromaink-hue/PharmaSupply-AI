@@ -1,5 +1,9 @@
 
 
+# Références naïve, Ridge et MLP
+## Données de comparaison
+### Conditions de comparaison
+
 # Cellule 1
 from pathlib import Path
 import copy
@@ -34,6 +38,8 @@ SORTIE = RACINE / "data/processed" / ("premiers_modeles_11_" + pd.Timestamp.now(
 SORTIE.mkdir()
 for nom in ["modeles", "apprentissages", "figures"]:
     (SORTIE / nom).mkdir()
+
+## Référence saisonnière naïve
 
 # Cellule 2
 # Retrouver les volumes exacts pour la référence saisonnière.
@@ -81,6 +87,8 @@ exemple["mois_reference"] = naive_demo.loc[exemple_r06a.to_numpy(), "mois_utilis
 exemple["prevision_boites"] = naive_demo.loc[exemple_r06a.to_numpy(), "prediction_boites"].to_numpy()
 display(exemple.head(3).reset_index(drop=True))
 
+## Régression Ridge
+
 # Cellule 3
 # Aplatir les fenêtres déjà préparées ; aucun nouveau scaler n'est calculé.
 def vectoriser(lot):
@@ -109,6 +117,8 @@ X_val_vecteurs = x_validation
 ridge_demo = ajuster_ridge(X_train_vecteurs, y_train)
 pred_ridge_demo = ridge_demo.predict(X_val_vecteurs.numpy())
 print("Ridge :", len(x_train), "exemples d'entraînement ;", x_train.shape[1], "entrées par exemple.")
+
+## MLP PyTorch
 
 # Cellule 4
 def creer_mlp(nombre_entrees):
@@ -172,6 +182,8 @@ ax.legend()
 plt.tight_layout()
 plt.savefig(SORTIE / "figures/apprentissage_exemple.png", dpi=140)
 plt.show()
+
+## Scores de validation
 
 # Cellule 6
 # Répéter la même expérience, en réutilisant les modèles du cas d'exemple.
@@ -268,3 +280,5 @@ manifeste = finaliser_exports(
     descriptions, reglages, supports,
 )
 print("Modèles, prévisions de validation et métriques enregistrés dans", SORTIE.relative_to(RACINE))
+## Le MLP face à la référence saisonnière
+

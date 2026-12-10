@@ -1,5 +1,8 @@
 
 
+# Recherche documentaire
+## Problème et corpus
+
 # Cellule 1
 import json
 import sys
@@ -24,6 +27,8 @@ configuration = json.loads((RACINE / "config/pharmasentinel/rag20_v1.json").read
 corpus = charger_corpus(RACINE, configuration)
 comparaison_config = json.loads((RACINE / "config/pharmasentinel/comparaison20_v1.json").read_text(encoding="utf-8"))
 NOMS_METHODES = {"bm25": "BM25", "dense": "E5 Small", "hybride": "Hybride RRF"}
+
+## Passages traçables et baseline BM25
 
 # Cellule 2
 # Découper les textes sans modifier le corpus original.
@@ -53,6 +58,8 @@ display(Markdown(
     f'Index rechargé : **{len(index.passages)} passages**, vecteurs de **{index.vecteurs.shape[1]} dimensions**.'
 ))
 
+## Expérimentations : embeddings et recherche hybride
+
 # Cellule 4
 # Appliquer les deux alternatives sur la même question documentaire.
 recherche_semantique = index.rechercher(QUESTION_BASELINE, methode="dense", k=5)
@@ -71,6 +78,8 @@ display(Markdown(
 # Mesurer les recherches réellement exécutées, sans modifier les hyperparamètres.
 metriques, details, classements = evaluer_recherche(index, questions, pertinences,
     comparaison=comparaison_config)
+
+## Résultats et analyse des cas
 
 # Cellule 6
 # Comparer qualité de recherche et latence sur les mêmes 12 questions.
@@ -144,3 +153,5 @@ display(Markdown(" ; ".join(
     f'**{NOMS_METHODES[m]}** : Recall@5 {scores.loc[m, "Recall@5"]:.1%}, MRR {scores.loc[m, "MRR"]:.3f}'
     for m in comparaison_config["methodes"]
 ) + "."))
+## Les passages retrouvés
+

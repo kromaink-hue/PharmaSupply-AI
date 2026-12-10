@@ -1,5 +1,7 @@
 
 
+# Réponses Gemma et preuves
+
 # Cellule 1
 from pathlib import Path
 
@@ -18,6 +20,8 @@ config = charger_configuration(racine)
 dossier = racine / config["output_path"]
 pd.set_option("display.max_colwidth", 85)
 
+## Le modèle sur cette machine
+
 # Cellule 2
 # Fixer la configuration de génération pour les deux conditions.
 pd.DataFrame({
@@ -25,6 +29,8 @@ pd.DataFrame({
     "Valeur": ["Gemma 4 E2B Instruct", "QAT Q4_0 officiel", "CPU, 4 threads", config["ctx_size"],
                config["max_tokens"], config["temperature"], config["seed"], "Hybride RRF, top-5"],
 })
+
+## Des questions et des preuves avant les réponses
 
 # Cellule 3
 jeu = questions(config)
@@ -35,6 +41,8 @@ display(questions_table[["question_id", "categorie", "question", "repondable"]])
 exemple_reference = next(q for q in jeu if q["question_id"] == "H01")
 display(Markdown("**Référence H01 :** " + exemple_reference["reponse_reference"]))
 display(pd.DataFrame(exemple_reference["preuves"])[["quote", "titre", "url_officielle"]])
+
+## Des passages au prompt
 
 # Cellule 4
 # Suivre une question depuis la recherche jusqu'aux messages envoyés au modèle.
@@ -50,6 +58,8 @@ source = exemple_contexte["passages"][0]
 display(Markdown("**Extrait S1 :** " + source["texte"]))
 display(Markdown(f"**Source :** [{source['titre']}]({source['url_officielle']}) — {source['organisme_source']}, passage `{source['passage_id']}`."))
 
+## Comparaison sans contexte et avec RAG
+
 # Cellule 5
 # Exécuter les générations manquantes ou relire l'expérience déjà sauvegardée.
 dossier = executer_experience(config)
@@ -61,6 +71,8 @@ display(Markdown(
     f"Chargement CPU : **{execution['chargement_secondes']:.1f} s**. "
     f"Chargement de l'encodeur de recherche : **{contextes['chargement_encodeur_secondes']:.1f} s**."
 ))
+
+## Évaluation documentaire
 
 # Cellule 6
 # Relier chaque note à la réponse et à sa référence documentaire.
@@ -117,3 +129,5 @@ for identifiant in ["A04", "P02", "H01", "N02"]:
             if source["citation"] in labels:
                 date = source["date_publication"] or "publication non vérifiée"
                 display(Markdown(f"[{source['citation']}] [{source['titre']}]({source['url_officielle']}) — {source['organisme_source']}, {date}."))
+## Réponses et abstentions observées
+

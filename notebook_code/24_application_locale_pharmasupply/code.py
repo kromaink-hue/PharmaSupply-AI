@@ -1,5 +1,8 @@
 
 
+# Intégration des moteurs
+## Une interface, une API, des services existants
+
 # Cellule 1
 from pathlib import Path
 import sys
@@ -12,6 +15,8 @@ from pharmasupply.application.jobs import lire, ecrire
 from app.charts import forecast_figure_static
 api = ApiClient(ROOT)
 api.request('GET', '/health')
+
+### Validation des entrées
 
 # Cellule 2
 from typing import Annotated
@@ -45,6 +50,8 @@ try:
 except ApiError as erreur:
     print(erreur)
 
+## PharmaDemand : une prévision issue de Chronos adapté avec LoRA
+
 # Cellule 4
 demande = Prevision(origine='2026-06', classes=['R06A', 'J01C'], horizons=[1, 3, 6])
 display(demande.model_dump())
@@ -73,6 +80,8 @@ display(figure)
 import matplotlib.pyplot as plt
 plt.close(figure)
 
+## Actualisation documentaire
+
 # Cellule 7
 controle_veille = lire(ROOT / 'reports/application24/veille_idempotence.json')
 bilans = [p['bilan'] for p in controle_veille['passages']]
@@ -91,6 +100,8 @@ display(documents.loc[documents.date_publication.notna(),
 display({'Documents consultables': len(documents),
          'Date de publication non vérifiée': int(documents.date_publication.isna().sum())})
 
+### Recherche et citations
+
 # Cellule 9
 import gc
 from pharmasupply.pharmasentinel.recherche import IndexRecherche
@@ -104,6 +115,8 @@ passages, diagnostic = rechercher_v2(index,
 display(passages[['titre', 'organisme_source', 'url_officielle']].head(3))
 del index
 gc.collect()
+
+### Le code qui transmet les preuves à Gemma
 
 # Cellule 10
 id_question = api.submit('sentinel', {
@@ -151,3 +164,6 @@ ecrire(ROOT / 'reports/application24/notebook_execution.json', {
     'citations': len(reponse['preuves_acceptees']), 'documents': len(documents)
 })
 print('Résultats de cette exécution conservés dans reports/application24/notebook_execution.json')
+## Une application vérifiée, une veille planifiée
+## Résultats accessibles dans l’interface
+

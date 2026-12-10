@@ -1,5 +1,7 @@
 
 
+# Sensibilité à la disponibilité du pollen
+
 # Cellule 1
 from pathlib import Path
 import base64, json
@@ -31,6 +33,9 @@ def show_plot(fig, name):
 
 print('Résultats expérimentaux :', RESULT.relative_to(ROOT))
 
+## Préparation : disponibilité et valeurs manquantes
+### Conditions de comparaison
+
 # Cellule 2
 coverage_summary = coverage.groupby(['scenario','window']).agg(
     nombre_series=('variable','size'),
@@ -40,6 +45,8 @@ coverage_summary = coverage.groupby(['scenario','window']).agg(
 display(coverage_summary)
 print('Chaque série correspond à une classe, une origine et un taxon.')
 print('Retard : 11/12 ou 23/24 mois conservés. Absence : aucun mois pollinique observé.')
+
+## Comparaison globale : MAE et WAPE
 
 # Cellule 3
 metric_columns = ['scenario','window','horizon','MAE_V1','MAE_V2','WAPE_V1','WAPE_V2',
@@ -63,6 +70,8 @@ for ax, atc in zip(axes, ['GLOBAL', 'R06A']):
     ax.legend(fontsize=8)
 fig.suptitle('Disponibilité du pollen : performances historiques appariées')
 show_plot(fig, 'global_R06A_robustesse.png')
+
+## Les 16 classes : gains, pertes et amplitude
 
 # Cellule 4
 classes = scores[~scores.atc3.eq('GLOBAL')].copy()
@@ -110,6 +119,10 @@ print('Dix plus fortes dégradations par rapport à V2 complète (points de WAPE
 display(degradations[['scenario','window','horizon','atc3','WAPE_V1','WAPE_V2',
                      'delta_WAPE_V2_moins_V1','delta_WAPE_vs_V2_complete']].head(10))
 
+## R06A : une sensibilité différente selon l'horizon
+
 # Cellule 6
 r06 = scores[scores.atc3.eq('R06A')].sort_values(['window','horizon','scenario'])
 display(r06[metric_columns + ['origines_V2_meilleure','origines_V1_meilleure','origines_egalite']].reset_index(drop=True))
+## Une robustesse différente selon le scénario
+

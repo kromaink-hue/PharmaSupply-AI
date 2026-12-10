@@ -1,5 +1,8 @@
 
 
+# Indicateurs SPF et Odissé
+## Données et paramètres
+
 # Cellule 1
 # Importer les bibliothèques nécessaires à l’analyse.
 from pathlib import Path
@@ -45,6 +48,8 @@ def graphique(nom):
 
 
 print("Cible :", len(CIBLE), "mois ; horizons :", HORIZONS_MOIS)
+
+## Sources et unités
 
 # Cellule 2
 # Inventorier les fichiers et repérer les copies binaires.
@@ -133,6 +138,8 @@ print(
     "; copies binaires :",
     inventaire.copie_binaire.sum(),
 )
+
+## Nettoyage
 
 # Cellule 3
 # Lire les CSV en détectant leur séparateur réel.
@@ -356,6 +363,8 @@ print(
     len(cles_conflit),
 )
 
+## Couverture historique
+
 # Cellule 4
 # Mesurer la couverture réelle de chaque série nationale.
 national = hebdo.loc[
@@ -410,6 +419,8 @@ ax.set(
 )
 graphique("01_couverture")
 
+## Grippe
+
 # Cellule 5
 # Tracer séparément chaque mesure SurSaUD de la grippe.
 def tracer_sursaud(themes, nom):
@@ -439,6 +450,8 @@ display(
     ]
 )
 
+## Bronchiolite et VRS
+
 # Cellule 6
 # Comparer la bronchiolite clinique et les pourcentages de positivité VRS.
 tracer_sursaud(["bronchio"], "03_bronchiolite")
@@ -451,6 +464,8 @@ for reseau, g in national.loc[
 ax.set(xlabel="Semaine", ylabel="Positivité (%)", title="VRS : réseaux de laboratoires séparés")
 ax.legend()
 graphique("04_vrs_virologie")
+
+## COVID-19
 
 # Cellule 7
 # Afficher les recours aux soins et la virologie COVID séparément.
@@ -466,6 +481,8 @@ for reseau, g in national.loc[
 ax.set(xlabel="Semaine", ylabel="Positivité (%)", title="SARS-CoV-2 : positivité par réseau")
 ax.legend()
 graphique("06_covid_virologie")
+
+## Autres signaux
 
 # Cellule 8
 # Comparer les autres taux nationaux de passages aux urgences.
@@ -493,6 +510,8 @@ if not variants.empty:
     )
 bord = pd.concat(tableaux_bord, ignore_index=True)
 print("Tableau de bord IRA audité séparément :", len(bord), "lignes")
+
+## Séries mensuelles
 
 # Cellule 9
 # Répartir les semaines sur les jours qu’elles couvrent, sans imputation.
@@ -549,6 +568,8 @@ bilan = (
 display(bilan)
 print("Lignes mensuelles :", len(mensuels), "; liens de provenance :", len(liens))
 
+## Saisonnalité
+
 # Cellule 10
 # Tracer les médianes mensuelles et les quartiles interannuels.
 saison = principal_mois.loc[principal_mois.periode.between("2021-01-01", "2025-12-01")].copy()
@@ -573,6 +594,8 @@ pics = (
     profil.reset_index().sort_values("median").groupby("theme").tail(1)[["theme", "mois", "median"]]
 )
 display(pics)
+
+## Relations avec Medic’AM
 
 # Cellule 11
 # Charger le lot Medic’AM validé sans modifier ses données.
@@ -643,6 +666,8 @@ interet = (
 )
 interet["interpretation"] = "association exploratoire ; apport au GRU non évalué"
 display(interet[["atc3", "theme", "rho_spearman", "n", "interpretation"]])
+
+## Traçabilité et prévision
 
 # Cellule 12
 # Préparer l’interface commune et bloquer les jointures historiques non prouvées.
@@ -754,3 +779,5 @@ display(
         mois_max=("mois_valides", "max"),
     )
 )
+## Indicateurs sanitaires retenus
+

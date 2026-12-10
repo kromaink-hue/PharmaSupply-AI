@@ -1,5 +1,8 @@
 
 
+# Pollens et moisissures RNSA
+## Données et paramètres
+
 # Cellule 1
 # Importer les outils de lecture et de visualisation.
 from pathlib import Path
@@ -40,6 +43,8 @@ def graphique(nom):
     plt.show()
     plt.close("all")
 
+## Structure des CSV
+
 # Cellule 2
 # Repérer uniquement les CSV locaux et afficher leur structure.
 fichiers = sorted(p for p in BRUT.rglob("*") if p.is_file() and p.suffix.lower() == ".csv")
@@ -75,6 +80,8 @@ creneaux_csv = pd.DataFrame(
 )
 display(creneaux_csv[["code_source", "intervalle", "unite"]])
 print(len(inventaire), "CSV présents")
+
+## Totaux quotidiens
 
 # Cellule 3
 # Lire les CSV sans remplacer les blancs par zéro.
@@ -198,6 +205,8 @@ lignes_dates_invalides = (
 display(audit.groupby("statut").agg(fichiers=("fichier", "size"), lignes=("lignes", "sum")))
 display(controle_totaux.drop(columns="source_id").sum().to_frame("effectif"))
 
+## Jours renseignés et manquants
+
 # Cellule 4
 # Réunir les observations d'une même journée sans additionner les doublons.
 cles = ["station", "date", "taxon"]
@@ -244,6 +253,8 @@ quotidien["qualite"] = np.select(
 )
 display(quotidien.groupby(["taxon", "qualite"]).size().unstack(fill_value=0))
 
+## Couverture
+
 # Cellule 5
 # Distinguer la présence de fichiers de la présence de comptages utilisables.
 quotidien["annee"] = quotidien.date.dt.year
@@ -284,6 +295,8 @@ dates_presentes = (
 )
 station_resume = station_resume.merge(dates_presentes, on=["station", "taxon"], how="left")
 display(station_resume.head())
+
+## Agrégation mensuelle
 
 # Cellule 6
 # Préparer les moyennes par station et les masques de couverture.
@@ -355,6 +368,8 @@ display(
 )
 display(sensibilite.groupby(["taxon", "seuil_jours_renseignes"])["mean"].count())
 
+## Saisonnalité
+
 # Cellule 7
 # Comparer les profils saisonniers sans mélanger les taxons.
 saison = nationaux.reset_index()
@@ -378,6 +393,8 @@ pics = (
     .tail(1)[["taxon", "mois", "median", "count"]]
 )
 display(pics)
+
+## Différences entre stations
 
 # Cellule 8
 # Comparer les stations sur la référence 2012–2019.
@@ -405,6 +422,8 @@ for ax, taxon in zip(axes, ["GRAMINEE", "BETULA", "AMBROSIA"]):
     )
 graphique("04_stations")
 display(spatial.sort_values("moyenne", ascending=False).groupby("taxon").head(5))
+
+## Relations avec Medic’AM
 
 # Cellule 9
 # Charger le lot Medic’AM conservé par les notebooks précédents.
@@ -462,6 +481,8 @@ display(
         correlations.atc3.isin(["R06A", "R01A", "S01G"]) & correlations.retard_mois.eq(0)
     ]
 )
+
+## Unités et disponibilité
 
 # Cellule 10
 # Préparer le schéma commun avec les réserves explicites.
@@ -591,3 +612,6 @@ lignes.extend(
 (SORTIE / "synthese.md").write_text("\n".join(lignes) + "\n", encoding="utf-8")
 
 print("Les comptages CSV et les indicateurs mensuels sont enregistrés.")
+## Résultats enregistrés
+## Séries polliniques disponibles
+

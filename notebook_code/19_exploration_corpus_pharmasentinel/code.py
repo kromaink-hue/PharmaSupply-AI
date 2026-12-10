@@ -1,5 +1,8 @@
 
 
+# Corpus documentaire
+## Objectif de PharmaSentinel AI
+
 # Cellule 1
 from pathlib import Path
 import sys
@@ -18,6 +21,8 @@ from pharmasupply.pharmasentinel.corpus import (
 inventaire = inventorier_corpus(RACINE)
 sources = {"ansm": "ANSM", "sante_publique_france": "Santé publique France", "sentinelles": "Sentinelles"}
 
+## Inventaire des sources
+
 # Cellule 2
 # Comparer les organismes et les formats réellement présents.
 fichiers = inventaire.documents
@@ -34,6 +39,8 @@ display(Markdown(
     f'{doublons_collecte} doublon écarté lors de la collecte et {absents_annonces} fichier annoncé téléchargé mais absent. '
     f'Les {len(inventaire.candidats)} liens candidats ne sont pas comptés comme des documents manquants.'
 ))
+
+## Extraction du contenu
 
 # Cellule 3
 # Extraire un PDF réel de Santé publique France.
@@ -52,6 +59,8 @@ display(Markdown(f'**HTML — {exemple_html["titre_extrait"]}**\n\n> ' + extrait
 # Cellule 4
 # Appliquer l'extraction à tous les fichiers, en conservant les erreurs par document.
 documents = extraire_corpus(RACINE, inventaire)
+
+## Qualité et constitution du corpus
 
 # Cellule 5
 # Résumer la qualité sans afficher les longs journaux d'extraction.
@@ -87,6 +96,8 @@ display(Markdown(
     f'**Corpus Parquet/JSONL :** `{DOSSIER_SORTIE.relative_to(RACINE).as_posix()}`\n\n'
     f'**Manifeste :** `{MANIFESTE.relative_to(RACINE).as_posix()}`'
 ))
+
+## Le corpus exploitable
 
 # Cellule 8
 # Visualiser les années de publication réellement vérifiées.

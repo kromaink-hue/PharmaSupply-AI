@@ -1,5 +1,8 @@
 
 
+# GRU de référence
+## Séquences et références
+
 # Cellule 1
 from pathlib import Path
 import copy
@@ -32,6 +35,8 @@ SORTIE.mkdir()
 for nom in ["modeles", "apprentissages", "figures"]:
     (SORTIE / nom).mkdir()
 
+## Séquence R06A
+
 # Cellule 2
 # Charger le cas de comparaison demandé : essentielle, 12 mois, horizon 1, retard 3.
 cas_pilote = index_lots.query(
@@ -58,6 +63,8 @@ display(pd.DataFrame({
 }))
 print("Entrée du GRU, cas pilote :", tuple(X_train.shape))
 
+## Architecture du GRU
+
 # Cellule 3
 class GRUBase(nn.Module):
     def __init__(self, input_size, hidden_size):
@@ -80,6 +87,8 @@ def creer_loader(lot, melanger=False):
     generateur = torch.Generator().manual_seed(reglages["graine"])
     return DataLoader(donnees, batch_size=reglages["batch_size"], shuffle=melanger,
                       generator=generateur, num_workers=0)
+
+## Apprentissage et arrêt anticipé
 
 # Cellule 4
 def predire_gru(modele, loader):
@@ -137,6 +146,8 @@ def mesurer(table):
                       "WAPE": 100 * np.abs(reel - predit).sum() / np.abs(reel).sum(),
                       "exemples": len(table), "mois_cibles": table.cible_mois.nunique()})
 
+## Tailles de 16, 32 et 64 unités
+
 # Cellule 5
 # Entraîner réellement les trois tailles, avec le même protocole.
 candidats, lignes_architectures = {}, []
@@ -176,6 +187,8 @@ plt.tight_layout()
 plt.savefig(SORTIE / "figures/comparaison_architectures.png", dpi=140)
 plt.show()
 
+## Résultats sur les 36 cas
+
 # Cellule 7
 # Garder le pilote retenu et entraîner une fois les autres cas.
 grille = index_lots.loc[index_lots.jeu.eq("train")].sort_values(
@@ -199,6 +212,8 @@ for cas in grille.itertuples():
     modeles.append(description)
 previsions_gru = pd.concat(previsions_gru, ignore_index=True)
 print("36 cas disponibles ; taille cachée fixée à", taille_retenue, "; pilote réutilisé.")
+
+## Comparaison aux références
 
 # Cellule 8
 # Comparer uniquement les cohortes communes aux quatre modèles.
@@ -279,3 +294,5 @@ manifeste = finaliser_gru12(
     architectures.to_dict(orient="records"), reglages, taille_retenue,
 )
 print("GRU, historiques d'apprentissage, prévisions et comparaisons enregistrés dans", SORTIE.relative_to(RACINE))
+## Résultats du GRU
+

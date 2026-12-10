@@ -1,5 +1,8 @@
 
 
+# Températures et saisons
+## Données et paramètres
+
 # Cellule 1
 # Importer les bibliothèques de traitement et de visualisation.
 from pathlib import Path
@@ -34,6 +37,8 @@ def graphique(nom):
 
 
 print("Cible Medic’AM :", len(CIBLE), "mois")
+
+## Sources et unités
 
 # Cellule 2
 # Inventorier les fichiers et conserver leurs empreintes.
@@ -90,6 +95,8 @@ display(
         ["NUM_POSTE", "NOM_USUEL", "LAT", "LON", "ALTI", "AAAAMMJJ", "TM", "QTM", "TN", "TX"]
     ]
 )
+
+## Nettoyage et qualité
 
 # Cellule 3
 # Lire les fichiers puis agréger chaque station et chaque mois.
@@ -226,6 +233,8 @@ display(audit.select_dtypes("number").sum().to_frame("effectif"))
 display(qualite_codes.groupby(["variable", "code"]).lignes.sum().unstack(fill_value=0))
 display(anomalies.head())
 
+## Couverture historique
+
 # Cellule 4
 # Décrire les stations et la couverture des groupes départementaux.
 station_resume = stations_mois.groupby("NUM_POSTE").agg(
@@ -291,6 +300,8 @@ axes[1].plot(MOIS, couverture.sum())
 axes[1].set(xlabel="Mois", ylabel="Stations", title="Nombre de stations complètes")
 graphique("01_couverture")
 
+## Indicateur mensuel national
+
 # Cellule 5
 # Calculer les températures par groupe puis les proxys métropolitains.
 departements_mois = (
@@ -325,6 +336,8 @@ axes[1].axhline(len(DEPARTEMENTS), color="grey", ls="--")
 axes[1].set(ylabel="Groupes présents", xlabel="Mois")
 graphique("02_agregations")
 display(national.describe())
+
+## Panel fixe
 
 # Cellule 6
 # Fixer le panel sans sélectionner les stations sur les années futures.
@@ -384,6 +397,8 @@ if national.tm_panel_fixe.notna().sum() == 0:
 graphique("03_panel_fixe")
 display(selection.head())
 
+## Saisonnalité
+
 # Cellule 7
 # Comparer les profils mensuels et les différences entre années.
 serie = national.loc["2012":"2025", "tm_groupes"]
@@ -417,6 +432,8 @@ annuel = annuel.groupby("annee").agg(
 annuel["tm_annuelle"] = (annuel.somme / annuel.jours).where(annuel.mois.eq(12))
 display(annuel[["tm_annuelle", "mois"]])
 
+## Variations géographiques
+
 # Cellule 8
 # Comparer seulement les groupes présents sur les 96 mois de référence.
 geographie = (
@@ -449,6 +466,8 @@ graphique("05_geographie")
 display(geo_complete.head())
 display(geo_complete.tail())
 
+## Écarts saisonniers, gel et chaleur
+
 # Cellule 9
 # Calculer les écarts au profil passé et les jours de gel/chaleur.
 base = (
@@ -480,6 +499,8 @@ graphique("06_anomalies_extremes")
 tries = national[["tm_ecart_reference", "groupes"]].dropna().sort_values("tm_ecart_reference")
 display(pd.concat([tries.head(3), tries.tail(3)]))
 display(extremes[["stations_tn", "stations_tx"]].describe())
+
+## Traçabilité temporelle
 
 # Cellule 10
 # Préparer les signaux sans inventer les dates de publication.
@@ -580,3 +601,6 @@ manifest["exports"] = {
 )
 
 print("Les résultats sont enregistrés.")
+## Résultats enregistrés
+## Température et couverture
+

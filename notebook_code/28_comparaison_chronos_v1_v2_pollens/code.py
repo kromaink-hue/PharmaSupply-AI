@@ -1,5 +1,7 @@
 
 
+# Chronos V1 et V2 avec pollen
+
 # Cellule 1
 from pathlib import Path
 import base64, hashlib, json
@@ -21,6 +23,9 @@ pd.set_option('display.max_columns', 20)
 pd.set_option('display.float_format', lambda x: f'{x:,.4f}')
 print('Résultats locaux :', RESULT.relative_to(ROOT))
 
+## Protocole apparié repris du notebook 27
+### Conditions de comparaison
+
 # Cellule 2
 print('SHA-256 ZIP :', report['integrity']['archive_sha256'])
 print('Fichiers internes vérifiés :', report['integrity']['internal_hashes_verified'])
@@ -28,6 +33,8 @@ print('SHA externe disponible :', report['integrity']['external_sha256_present']
 display(pd.DataFrame(report['models']))
 print('V1 active conservée :', report['V1_unchanged'])
 print('Aucune inférence locale ; prédictions réutilisées :', report['predictions_reused'])
+
+## Résultats par classe, horizon et fenêtre
 
 # Cellule 3
 columns = ['window','horizon','atc3','MAE_V1','MAE_V2','delta_MAE_V2_moins_V1',
@@ -47,7 +54,11 @@ for window in [12, 24]:
         subset = test[test.window.eq(window) & test.horizon.eq(horizon) & ~test.atc3.eq('GLOBAL')]
         display(subset[columns].sort_values('atc3').reset_index(drop=True))
 
+## Focus R06A — antihistaminiques systémiques
+
 # Cellule 6
 r06 = test[test.atc3.eq('R06A')].sort_values(['window','horizon'])
 display(r06[columns + ['origines_V2_meilleure','origines_V1_meilleure','origines_egalite']])
 display({'image/png': base64.b64encode((RESULT / 'R06A_par_origine.png').read_bytes()).decode()}, raw=True)
+## Un gain global, des écarts entre classes
+

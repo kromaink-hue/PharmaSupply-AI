@@ -1,5 +1,8 @@
 
 
+# Hyperparamètres du GRU
+## Protocole
+
 # Cellule 1
 import json
 from pathlib import Path
@@ -23,6 +26,8 @@ X_train, y_train = pilote["train"]["X"], pilote["train"]["y"]
 X_val, y_val = pilote["validation"]["X"], pilote["validation"]["y"]
 retenu = manifeste["reglage_retenu"]
 
+## Réglages d'apprentissage
+
 # Cellule 2
 # Résumer le pilote : WAPE par horizon et moyenne des WAPE des classes.
 focus = resultats.query("configuration == 'essentielle' and fenetre == 12 and retard_medicam == 3 and seed == 42")
@@ -33,6 +38,9 @@ table["WAPE classes moyen"] = reglages.groupby("essai").WAPE_moyen_classes.mean(
 variations = {n: ", ".join(f"{k}={v}" for k, v in spec.items() if v != manifeste["specifications"]["P0"][k]) or "Référence" for n, spec in manifeste["specifications"].items()}
 table["Variation"] = table.index.map(variations)
 display(table.round(2))
+
+### Boucle d'optimisation
+## Vérification sur les 36 configurations
 
 # Cellule 3
 modeles = list(dict.fromkeys(["P0", retenu, "G1", "C3G", "MLP", "Naïf saisonnier"]))
@@ -53,6 +61,8 @@ axes[0].set_ylabel("Gain médian de 24 mois (points WAPE)")
 plt.tight_layout()
 plt.show()
 
+## Saison, familles de variables et ATC3
+
 # Cellule 4
 # Comparer les extensions sur les trois horizons, puis les familles sur H1 et H6.
 extensions = focus.loc[focus.essai.isin(list(dict.fromkeys(["P0", retenu, "RES", "EMB"])))]
@@ -63,6 +73,8 @@ familles["Familles"] = ["Medic’AM + calendrier" if e == "A0" else "+ Sentinell
 ordre = ["Medic’AM + calendrier", "+ Sentinelles", "+ météo", "+ pollution", "+ RNSA et SPF"]
 display(familles.pivot(index="Familles", columns="horizon", values="WAPE").reindex(ordre).round(2))
 
+## Stabilité
+
 # Cellule 5
 fig, ax = plt.subplots(figsize=(7, 3.5))
 for nom, s in stabilite.groupby("essai"):
@@ -72,3 +84,5 @@ ax.set(xlabel="Horizon (mois)", ylabel="WAPE (%)", xticks=[1, 3, 6])
 ax.legend()
 plt.tight_layout()
 plt.show()
+## Le réglage retenu
+

@@ -1,5 +1,7 @@
 
 
+# Chronos V2 avec pollen sur Colab
+
 # Cellule 1
 from pathlib import Path
 import hashlib, json, zipfile, sys, subprocess, os, uuid
@@ -55,6 +57,8 @@ for name, expected in manifest['files'].items():
     assert p.resolve().is_relative_to(BUNDLE.resolve()) and digest(p) == expected, name
 print('Intégrité validée :', len(manifest['files']), 'fichiers')
 
+## Environnement figé
+
 # Cellule 3
 env = json.loads((BUNDLE / 'environment.json').read_text())
 subprocess.run([sys.executable, '-m', 'pip', 'uninstall', '-y', 'torchvision', 'torchaudio'], check=True)
@@ -68,6 +72,8 @@ import runner_v2 as runner
 runner.verify_tree(BUNDLE)
 print('Versions requises :', env['versions'])
 
+## Vérification complète des données et du protocole
+
 # Cellule 4
 CHECKS = runner.data_check(BUNDLE)
 print(json.dumps(CHECKS, indent=2))
@@ -79,12 +85,17 @@ display(pd.read_parquet(BUNDLE / 'data/plan_backtest_apparie.parquet')
 GPU_CHECK = runner.gpu_check(BUNDLE)
 print(json.dumps(GPU_CHECK, indent=2))
 
+## Contrôle GPU avant entraînement
+## Nouvel adaptateur V2 : 200 étapes, sans entraînement de V1
+
 # Cellule 6
 RESULTATS_TRAIN = runner.train(
     BUNDLE, OUTPUT, FENETRES,
     confirm=runner.TOKEN, resume=True,
 )
 print(json.dumps(RESULTATS_TRAIN, indent=2))
+
+## Backtesting V1 / V2 apparié — après entraînement seulement
 
 # Cellule 7
 BACKTEST_DIR = Path(runner.evaluate(BUNDLE, OUTPUT, FENETRES))

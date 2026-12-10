@@ -1,5 +1,8 @@
 
 
+# Consommations et saisonnalité
+## Configuration
+
 # Cellule 1
 # Bibliothèques et accès aux données
 from pathlib import Path
@@ -35,6 +38,8 @@ print("Python :", sys.version.split()[0])
 
 
 print("Classe étudiée :", CLASSE_ETUDIEE)
+
+## Chargement
 
 # Cellule 2
 # Charger le lot et conserver son empreinte
@@ -73,6 +78,8 @@ print("SHA-256 Parquet :", empreinte)
 print("Dimensions :", df.shape)
 # Afficher les 8 premières lignes du tableau
 display(df[["mois", "atc3", "nombre_boites", "libelle_atc3"]].head(8))
+
+## Qualité et couverture
 
 # Cellule 3
 # Contrôler les types, les volumes et les identifiants
@@ -132,6 +139,8 @@ display(couverture)
 # Vérifier la cohérence des données avant de poursuivre
 assert couverture["mois_absents"].eq(0).all(), "Investiguer les mois absents avant la suite."
 
+## Origine des données
+
 # Cellule 5
 # Importer les bibliothèques nécessaires à cette étape
 from openpyxl import load_workbook
@@ -173,6 +182,8 @@ display(
 # Afficher les informations utiles à la lecture des résultats
 print("Valeur Excel et empreinte source vérifiées.")
 
+## Comparaisons annuelles
+
 # Cellule 6
 # Repérer les années complètes et préparer le dossier de résultats
 df["annee"] = df.date.dt.year
@@ -191,6 +202,8 @@ SORTIE = (
 # Créer le dossier de sortie sans remplacer un lot existant
 SORTIE.mkdir(exist_ok=False)
 
+## Évolution mensuelle
+
 # Cellule 7
 # Tracer les historiques en millions de boîtes
 fig, axes = plt.subplots(4, 4, figsize=(18, 12), sharex=True)
@@ -205,6 +218,8 @@ fig.autofmt_xdate()
 fig.tight_layout()
 # Afficher le graphique sous la cellule
 plt.show()
+
+## Volumes et variabilité
 
 # Cellule 8
 # Calculer les statistiques et les totaux des années complètes
@@ -241,6 +256,8 @@ fig.savefig(SORTIE / "01_tendances_annuelles.png", dpi=130)
 # Afficher le graphique sous la cellule
 plt.show()
 
+## Saisonnalité
+
 # Cellule 10
 # Calculer les indices saisonniers par classe
 moyennes_annuelles = annuel.groupby(["atc3", "annee"])["nombre_boites"].transform("mean")
@@ -273,6 +290,8 @@ fig.tight_layout()
 fig.savefig(SORTIE / "02_saisonnalite.png", dpi=130)
 # Afficher le graphique sous la cellule
 plt.show()
+
+## Variations de R06A
 
 # Cellule 12
 # Sélectionner la classe étudiée et tracer les cinq dernières années
@@ -310,6 +329,8 @@ display(a_examiner.nlargest(10, "amplitude_pct"))
 # Afficher les informations utiles à la lecture des résultats
 print("Aucune observation supprimée ou corrigée.")
 
+## Répétition du cycle annuel
+
 # Cellule 14
 # Calculer les autocorrélations des résidus aux principaux retards
 autocorrelations = []
@@ -341,6 +362,8 @@ plt.savefig(SORTIE / "03_autocorrelations.png", dpi=130)
 # Afficher le graphique sous la cellule
 plt.show()
 
+## Valeurs atypiques
+
 # Cellule 16
 # Repérer les écarts au profil habituel de chaque mois
 groupes = annuel.groupby(["atc3", "mois_calendaire"])["nombre_boites"]
@@ -366,6 +389,8 @@ display(compte_atypiques.rename("points_signales").to_frame())
 display(atypiques.loc[atypiques.atc3.eq("R06A")])
 # Afficher les informations utiles à la lecture des résultats
 print("Aucune valeur supprimée ou imputée.")
+
+## Comparaison des périodes
 
 # Cellule 17
 # Calculer les niveaux moyens et les écarts à la période de référence
@@ -397,6 +422,8 @@ plt.tight_layout()
 plt.savefig(SORTIE / "04_comparaison_periodes.png", dpi=130)
 # Afficher le graphique sous la cellule
 plt.show()
+
+## Transformations et fenêtres
 
 # Cellule 19
 # Décrire la transformation logarithmique et compter les fenêtres candidates
@@ -490,3 +517,5 @@ print("Analyse descriptive terminée. Aucun modèle entraîné.")
 # Enregistrer les résultats dans le dossier de sortie
 couverture.to_csv(SORTIE / "couverture_classes.csv", index=False)
 variations.to_csv(SORTIE / "variations_annuelles_classe_reference.csv")
+## Des consommations hétérogènes
+

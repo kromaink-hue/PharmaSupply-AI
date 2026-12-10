@@ -1,5 +1,7 @@
 
 
+# Alimentation mensuelle de V1
+
 # Cellule 1
 from pathlib import Path
 import hashlib, json, os, shutil, subprocess, sys
@@ -22,11 +24,15 @@ for number,relative in enumerate(FILES):
 for relative in FILES:
     shutil.copy2(CODE / relative, GENERATED / relative)
 
+## Contrat V1 réutilisé
+
 # Cellule 2
 from pharmasupply.pharmademand.donnees_moteur import EngineConfig
 config=EngineConfig.load(ROOT)
 display(pd.DataFrame([{'Modèle':config.values['model_id'],'Adaptateur':config.values['adapter_version'],'Fenêtre':config.values['context_length'],'Classes':len(config.values['atc3'])}]))
 display(pd.DataFrame({'Covariables':config.values['covariates']}))
+
+### Image Docker et actifs privés
 
 # Cellule 6
 shutil.copy2(CODE/'uv.lock',GENERATED/'uv.lock')
@@ -37,6 +43,8 @@ import tomllib
 locked=tomllib.loads((GENERATED/'uv.lock').read_text(encoding='utf-8'))
 versions={p['name']:p['version'] for p in locked['package']}
 display(pd.DataFrame([{'Paquet':name,'Version verrouillée':versions[name]} for name in ['torch','chronos-forecasting','fastapi','transformers','peft','pandas','numpy']]))
+
+## Collecte indépendante de l’interface
 
 # Cellule 7
 import pharmasupply.pharmademand as package
@@ -68,6 +76,8 @@ from app.charts import forecast_figure
 history=pd.DataFrame(result['historique']);history['periode']=pd.to_datetime(history.periode)
 display(forecast_figure(forecasts,history,'R06A'))
 
+### Services Docker
+
 # Cellule 10
 BUILD=RUN/'contexte_docker_modifiable'
 for name in ['src','config','app']:
@@ -84,6 +94,8 @@ container=subprocess.check_output(compose+['ps','-q','api'],env=env,text=True).s
 inspection=json.loads(subprocess.check_output(['docker','inspect',container],text=True))[0]
 (RUN/'docker_pharmasupply_api.json').write_text(json.dumps({k:inspection[k] for k in ['Id','Image','Mounts']},indent=2),encoding='utf-8')
 print('PharmaSupply AI : http://127.0.0.1:8518 — FastAPI : http://127.0.0.1:8018/docs')
+
+## Tests ciblés et invariants
 
 # Cellule 11
 test_env=dict(env,PYTHONPATH=os.pathsep.join([str(CODE/'src'),str(CODE)]),UV_PROJECT_ENVIRONMENT=sys.prefix)

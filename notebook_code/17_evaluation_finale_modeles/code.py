@@ -1,5 +1,8 @@
 
 
+# Évaluation sur le test
+## Objectif et modèles retenus
+
 # Cellule 1
 import json
 from pathlib import Path
@@ -20,6 +23,9 @@ previsions = pd.read_parquet(DOSSIER / "previsions_test.parquet")
 modeles = [n for n in ["Naïve saisonnière", "MLP M1", "GRU B16", "Chronos LoRA"] if n in comparaison.modele.unique()]
 couleurs = dict(zip(modeles, ["#92969C", "#6B8EA4", "#315A7D", "#4F846B"]))
 
+## Protocole d'évaluation
+## Résultats sur le test
+
 # Cellule 2
 # Lire les performances des modèles, avec leur fenêtre gelée.
 ordre = pd.MultiIndex.from_product([[1, 3, 6], modeles], names=["horizon", "modele"])
@@ -32,6 +38,8 @@ display(tableau.style.format({"Contexte (mois)": "{:.0f}", "WAPE": "{:.2f}", "MA
 classes = par_classe.groupby(["atc3", "modele"]).WAPE.mean().unstack().reindex(columns=modeles)
 difficiles = classes.sort_values("Naïve saisonnière", ascending=False).head(6)
 display(difficiles.rename_axis("ATC3").round(2))
+
+## Analyse des résultats
 
 # Cellule 4
 # Comparer directement validation et test, avec une échelle commune.
@@ -79,3 +87,6 @@ fig.autofmt_xdate()
 plt.tight_layout()
 fig.savefig(FIGURES / "previsions_r06a.png", dpi=130, bbox_inches="tight")
 plt.show()
+## Les modèles comparés
+## Tableau récapitulatif des performances
+

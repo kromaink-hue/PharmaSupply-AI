@@ -1,5 +1,8 @@
 
 
+# Calendrier mensuel
+## Données et paramètres
+
 # Cellule 1
 # Importer les bibliothèques nécessaires à la préparation.
 from pathlib import Path
@@ -34,6 +37,8 @@ def montrer(nom):
     plt.savefig(SORTIE / "figures" / f"{nom}.png", dpi=140, bbox_inches="tight")
     plt.show()
     plt.close()
+
+## Sources
 
 # Cellule 2
 # Rechercher les fichiers calendaires dans les sous-dossiers.
@@ -83,6 +88,8 @@ display(
 print("Période :", DEBUT, "à", FIN)
 print("Producteur :", preuve_vacances["producer"])
 
+## Vacances quotidiennes
+
 # Cellule 3
 # Charger le CSV en conservant les valeurs sources sous forme de texte.
 vacances = pd.read_csv(fichier_vacances, dtype=str)
@@ -105,6 +112,8 @@ print(
     "; fin :",
     vacances.date.max().date(),
 )
+
+## Zones et catégories
 
 # Cellule 4
 # Distinguer les ponts des vacances principales à partir du libellé source.
@@ -136,6 +145,8 @@ display(
     )
 )
 
+## Jours fériés
+
 # Cellule 5
 # Charger les dates et conserver leur fichier d’origine.
 lignes = []
@@ -163,6 +174,8 @@ quotidien["ferie_et_vacances"] = quotidien.ferie_regime_commun * quotidien.vacan
 quotidien["mois"] = quotidien.date.dt.strftime("%Y-%m")
 display(controle_feries.to_frame("dates_feriees"))
 display(feries.head())
+
+## Variables mensuelles
 
 # Cellule 6
 # Regrouper les journées par zone et mois.
@@ -218,6 +231,8 @@ mensuel["publication_historique_documentee"] = False
 mensuel = mensuel.reset_index()
 display(mensuel.head())
 display(mensuels_zones.groupby(["zone", "qualite"]).size().to_frame("mois"))
+
+## Analyse du calendrier
 
 # Cellule 7
 # Comparer les totaux annuels et les jours fériés tombant en semaine.
@@ -282,6 +297,8 @@ exemple.plot.bar(ax=ax)
 ax.set(title="Vacances par zone en 2026", xlabel="Mois", ylabel="Jours")
 montrer("06_zoom_2026")
 display(exemple)
+
+## Calendrier connu à l’origine
 
 # Cellule 8
 # Identifier les fichiers des jours fériés et des vacances.
@@ -441,3 +458,5 @@ qualite = dict(
 )
 
 print("Les résultats sont enregistrés.")
+## Calendrier obtenu
+

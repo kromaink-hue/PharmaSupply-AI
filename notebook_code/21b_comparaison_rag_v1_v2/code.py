@@ -1,5 +1,7 @@
 
 
+# Dates et citations
+
 # Cellule 1
 from pathlib import Path
 
@@ -18,6 +20,8 @@ config = configuration(racine)
 dossier = racine / config["output_path"]
 pd.set_option("display.max_colwidth", 80)
 
+## Contrôles du RAG V2
+
 # Cellule 2
 # Suivre la date demandée jusqu'aux passages réellement retenus.
 contextes = lire(dossier / "contextes.json")["questions"]
@@ -28,6 +32,8 @@ display(pd.DataFrame(exemple["passages"])[["citation", "titre", "date_publicatio
 # Retrouver séparément les taux des deux semaines Sentinelles.
 comparaison_semaines = next(q for q in contextes if q["question_id"] == "H02" and q["version"] == "V2")
 display(pd.DataFrame(comparaison_semaines["passages"])[["citation", "semaine_mesure", "valeur", "unite"]])
+
+## Une comparaison figée
 
 # Cellule 3
 # Exécuter les réponses manquantes ; les générations terminées sont réutilisées.
@@ -47,6 +53,8 @@ for jeu, titre in [("developpement", "16 questions connues"), ("inedit", "6 ques
     display(tableau[["version", "Correctes", "Citations étayées", "Abstentions appropriées", "abstentions_sur_repondables",
                      "erreurs_temporelles", "generation_mediane_secondes"]].round(1).rename(columns={
         "version": "Version", "abstentions_sur_repondables": "Faux refus", "erreurs_temporelles": "Erreurs de période", "generation_mediane_secondes": "Génération (s)"}))
+
+## Résultats et cas concrets
 
 # Cellule 4
 # Comparer la couverture des réponses, sans confondre les tailles des deux jeux.
@@ -77,3 +85,5 @@ for identifiant in ["P02", "A02"]:
         trace = next(r for r in reponses if r["question_id"] == identifiant and r["version"] == "V2")
         for preuve in trace["preuves_acceptees"]:
             display(Markdown(f"[{preuve['source']}] [{preuve['titre']}]({preuve['url']}) — passage `{preuve['passage_id']}`."))
+## Des preuves mieux contrôlées
+

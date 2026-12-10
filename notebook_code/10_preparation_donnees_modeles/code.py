@@ -1,5 +1,8 @@
 
 
+# Fenêtres temporelles
+## Base mensuelle consolidée
+
 # Cellule 1
 from pathlib import Path
 import numpy as np
@@ -19,6 +22,8 @@ pretraitements = preparation["pretraitements"]
 base = pd.read_parquet(preparation["source09"] / "base_historique_commune.parquet")
 metadonnees = pd.read_parquet(DOSSIER / "metadonnees_fenetres.parquet")
 
+## Profils de 10 et 16 variables
+
 # Cellule 2
 # Retrouver les colonnes sélectionnées, sans modifier la consolidation.
 configurations = pretraitements["configurations"]
@@ -28,6 +33,9 @@ display(pd.DataFrame([
     {"Configuration": nom, "Variables externes": len(colonnes), "Historique Medic’AM": 1}
     for nom, colonnes in configurations.items()
 ]))
+
+## Découpage temporel
+### Conditions de comparaison
 
 # Cellule 3
 # Afficher les périodes conservées et leurs pauses de publication.
@@ -47,6 +55,8 @@ validation_saison = validation.groupby("horizon").cible_mois.agg(
     premier_mois="min", dernier_mois="max", mois_distincts="nunique"
 )
 display(validation_saison)
+
+## Normalisation et masques
 
 # Cellule 4
 # Illustrer une transformation déjà ajustée sur l'entraînement.
@@ -78,6 +88,8 @@ display(pd.DataFrame({
     "Boîtes": boites.ravel(), "Valeur normalisée": z.ravel(),
     "Retour en boîtes": retour_boites.ravel().round(0),
 }))
+
+## Fenêtres de 12 et 24 mois
 
 # Cellule 6
 # Comparer les deux fenêtres pour une même origine de prévision.
@@ -131,6 +143,8 @@ X_numpy = np.concatenate([valeurs_codees, masque.astype(np.float32)], axis=1)[No
 y_numpy = r06a.loc[[exemple.cible_mois], ["y_normalise"]].to_numpy(dtype=np.float32, copy=True)
 calendrier_numpy = r06a.loc[[exemple.cible_mois], calendrier].to_numpy(dtype=np.float32, copy=True)
 
+## Tenseurs PyTorch
+
 # Cellule 9
 # Convertir une fenêtre, sa cible et son calendrier futur.
 X = torch.from_numpy(X_numpy)
@@ -160,6 +174,8 @@ dimensions = pd.read_parquet(DOSSIER / "dimensions_sequences.parquet")
 effectifs = dimensions.query("configuration == 'essentielle' and retard_medicam == 3")
 display(effectifs[["fenetre", "horizon", "train", "validation", "test"]].reset_index(drop=True))
 
+### Dimensions des ensembles
+
 # Cellule 11
 # Charger les lots de validation et de test déjà préparés, sans les transformer.
 references_formes = index_lots.query(
@@ -180,3 +196,5 @@ display(pd.DataFrame([
     {"Ensemble": "Validation", "Entrées": "X_val", "Dimensions X": tuple(X_val.shape), "Cibles": "y_val", "Dimensions y": tuple(y_val.shape)},
     {"Ensemble": "Test réservé", "Entrées": "X_test", "Dimensions X": tuple(X_test.shape), "Cibles": "y_test", "Dimensions y": tuple(y_test.shape)},
 ]))
+## Lots de comparaison
+

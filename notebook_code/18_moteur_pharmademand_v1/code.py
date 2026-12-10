@@ -1,5 +1,8 @@
 
 
+# Moteur Chronos V1
+## Modèle et données
+
 # Cellule 2
 from pathlib import Path
 import sys
@@ -44,6 +47,8 @@ variables = pd.DataFrame({
     ],
 })
 display(variables)
+
+## Disponibilité et entrées Chronos
 
 # Cellule 5
 # Choisir une origine compatible ; None conserve les 16 classes.
@@ -133,6 +138,8 @@ display(reference.rename(columns={
     "mois_reference_naive": "Mois repris", "prevision_naive": "Référence (boîtes)"
 }).reset_index(drop=True))
 
+## Moteur Chronos + LoRA sur CPU
+
 # Cellule 11
 # Charger une seule fois le checkpoint déjà entraîné sur le CPU.
 pipeline = moteur.predictor.load()
@@ -158,6 +165,8 @@ display(Markdown(
     f'calcul sur **{trace_modele.get("device", "non renseigné")}**. '
     'Aucun entraînement pendant cette exécution.'
 ))
+
+## Lecture des résultats
 
 # Cellule 13
 # Présenter les trois horizons pour R06A, en nombre de boîtes remboursées.
@@ -194,6 +203,8 @@ ax.legend(loc="upper center", bbox_to_anchor=(.5, -.2), ncol=2, frameon=False, f
 fig.autofmt_xdate(rotation=30)
 fig.tight_layout()
 plt.show()
+
+## Prévisions produites par le moteur
 
 # Cellule 15
 # Identifier les versions et les fichiers qui ont produit les prévisions.

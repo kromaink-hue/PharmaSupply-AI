@@ -1,5 +1,8 @@
 
 
+# Profondeur des MLP
+## Protocole
+
 # Cellule 1
 import json
 from pathlib import Path
@@ -21,6 +24,8 @@ pilote = donnees_cas(str(RACINE), ("essentielle", 12, 1, 3))
 X_train, y_train = vectoriser(pilote["train"]), pilote["train"]["y"]
 X_val, y_val = vectoriser(pilote["validation"]), pilote["validation"]["y"]
 
+## Architectures et pilote
+
 # Cellule 2
 focus = resultats.query("configuration == 'essentielle' and fenetre == 12 and retard_medicam == 3")
 architecture = focus.query("horizon == 1").set_index("architecture")
@@ -32,6 +37,8 @@ display(architecture[["Couches cachées", "Dropout", "parametres", "val_mse"]].r
 # Comparer les trois horizons et les deux lectures du WAPE, sur les mêmes cibles.
 perf = comparaisons.query("configuration == 'essentielle' and fenetre == 12 and retard_medicam == 3")
 display(perf.pivot(index="architecture", columns="horizon", values=["WAPE", "WAPE_moyen_classes"]).round(2))
+
+### Apprentissage et validation
 
 # Cellule 4
 # Lire les courbes déjà sauvegardées ; aucun entraînement n'est relancé.
@@ -48,6 +55,8 @@ for ax, titre in zip(axes, ["Entraînement", "Validation"]):
 plt.tight_layout()
 plt.show()
 
+## Comparaison sur les 36 cas
+
 # Cellule 5
 retenue = manifeste["architecture_retenue"]
 p = comparaisons.pivot(index=CLES, columns="architecture", values="WAPE").reset_index()
@@ -63,3 +72,5 @@ for ax, socle in zip(axes, ["essentielle", "etendue"]):
 axes[0].set_ylabel("Gain médian du MLP face au GRU (points WAPE)")
 plt.tight_layout()
 plt.show()
+## La profondeur ne suffit pas
+

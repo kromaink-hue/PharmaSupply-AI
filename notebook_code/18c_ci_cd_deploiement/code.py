@@ -1,5 +1,7 @@
 
 
+# Intégration continue
+
 # Cellule 1
 from pathlib import Path
 import hashlib, json, os, subprocess, sys
@@ -19,6 +21,8 @@ notebook18b=ROOT/'notebooks/18b_moteur_alimente_pharmasupply_ai.ipynb'
 sha18b=hashlib.sha256(notebook18b.read_bytes()).hexdigest() if notebook18b.exists() else None
 print('Branche :',branch)
 
+## Verrou des dépendances
+
 # Cellule 2
 import tomllib
 lock=tomllib.loads((CODE/'uv.lock').read_text(encoding='utf-8'))
@@ -29,9 +33,13 @@ display(pd.DataFrame([{'Paquet':name,'Version verrouillée':versions[name]} for 
 FILE_6=CODE/'deploy/pharmasupply18c/Dockerfile'
 FILE_6.parent.mkdir(parents=True,exist_ok=True)
 
+### Workflow uv, Pytest et Docker
+
 # Cellule 5
 FILE_8=CODE/'.github/workflows/ci18c.yml'
 FILE_8.parent.mkdir(parents=True,exist_ok=True)
+
+## Contrôles CI locaux
 
 # Cellule 7
 env=dict(os.environ,UV_PROJECT_ENVIRONMENT=str(ROOT/'.venv-ci18c'),HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',USE_TF='0',USE_FLAX='0')

@@ -1,5 +1,7 @@
 
 
+# Veille sanitaire
+
 # Cellule 1
 import json
 import sys
@@ -20,6 +22,8 @@ configuration = lire(RACINE / "config/pharmasentinel/veille23.json")
 pd.set_option("display.max_colwidth", 100)
 plt.rcParams.update({"figure.dpi": 110, "axes.spines.top": False, "axes.spines.right": False})
 
+## Corpus et index existants
+
 # Cellule 2
 base_corpus = lire(RACINE / configuration["base_corpus_pointer"])
 corpus_initial = pd.read_parquet(RACINE / base_corpus["dossier"] / "corpus_exploitable.parquet")
@@ -33,6 +37,8 @@ sources = pd.DataFrame([
 ])
 display(sources)
 display(corpus_initial.groupby("organisme_source").size().rename("Documents au départ").to_frame())
+
+## Découverte des publications
 
 # Cellule 3
 repere = RACINE / "reports/veille23/demonstration.json"
@@ -51,6 +57,8 @@ documents = pd.read_parquet(DOSSIER / "inventaire_documents.parquet")
 display(Markdown(f'Passage réel terminé le **{premiere["date_fin_utc"]}** (UTC).'))
 display(candidats.groupby("organisme").size().rename("Liens uniques trouvés").to_frame())
 display(candidats[["organisme", "titre", "url", "decouvert_depuis"]].head(8))
+
+## Nouveautés, versions et doublons
 
 # Cellule 4
 libelles = {
@@ -71,6 +79,8 @@ display(Markdown(
     'Ces deux compteurs portent sur des étapes différentes et ne doivent pas être additionnés.'
 ))
 
+## Téléchargement, extraction et provenance
+
 # Cellule 5
 ids_nouveaux = set(journal.loc[journal.statut.isin(["ajoute", "mis_a_jour"]), "document_id"])
 nouveaux = documents.loc[documents.document_id.isin(ids_nouveaux)].copy()
@@ -83,6 +93,8 @@ if len(nouveaux):
     display(Markdown(f'**Extrait réellement obtenu — {exemple_document.titre}**'))
     print(exemple_document.texte[:900])
     display(nouveaux[["document_id", "sha256_original", "chemin_original", "statut_corpus"]].head(3))
+
+## Erreurs et continuité de service
 
 # Cellule 6
 problemes = journal.loc[journal.statut.isin(["erreur", "extraction_a_verifier"])].copy()
@@ -112,12 +124,16 @@ ax.legend(loc="upper center", bbox_to_anchor=(.5, -.2), ncol=2, frameon=False)
 plt.tight_layout()
 plt.show()
 
+## Actualisation incrémentale des index
+
 # Cellule 8
 display(pd.Series(premiere["index"], name="Premier passage").to_frame())
 display(pd.DataFrame({
     "État": ["Avant la veille", "Après le premier passage"],
     "Documents actifs": [premiere["documents_actifs_avant"], premiere["documents_actifs_apres"]],
 }))
+
+## Idempotence de la veille
 
 # Cellule 9
 seconde = synchroniser(RACINE)
@@ -139,6 +155,8 @@ display(Markdown(
     f'**{seconde["doublons_evites"]} réinsertions** sont évitées. '
     f'L’index est {"réutilisé sans nouvel encodage" if seconde["index"].get("index_reutilise") else "actualisé avec les changements observés"}.'
 ))
+
+## Recherche après actualisation
 
 # Cellule 10
 courant = lire(RACINE / configuration["pointer_path"])
@@ -162,6 +180,9 @@ ecrire(RACINE / "reports/veille23/exemple_recherche.json", {
     "document_retrouve": publication.document_id in set(resultats.document_id),
     "index": courant["index"], "contexte": contexte,
 })
+
+## Planification de la veille
+## Publications et index actualisés
 
 # Cellule 11
 display(Markdown(

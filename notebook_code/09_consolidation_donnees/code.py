@@ -1,5 +1,8 @@
 
 
+# Sources mensuelles consolidées
+## Références des sources
+
 # Cellule 1
 # Charger les références et préparer la période commune.
 from pathlib import Path
@@ -44,6 +47,8 @@ def graphique(nom):
 
 sources_retenues = pd.DataFrame(REGISTRE["sources"])
 display(sources_retenues[["source", "lot"]])
+
+## Définitions et unités
 
 # Cellule 2
 # Harmoniser les mois sans changer les valeurs des exports.
@@ -109,6 +114,8 @@ ajouter(geodair, "geodair")
 rnsa = charger("rnsa")
 rnsa["variable"] = "rnsa__" + rnsa.taxon.str.lower() + "__" + rnsa.methode
 ajouter(rnsa, "rnsa")
+
+## Variables calendaires
 
 # Cellule 3
 # Conserver les variables calendaires et leurs dates de constat.
@@ -182,6 +189,8 @@ signaux.loc[instantane, "snapshot_seen_at"] = signaux.loc[instantane, "available
 signaux["publication_historique_documentee"] = False
 signaux["regle_disponibilite_resolue"] = signaux.nature.eq("calcul_date")
 
+## Table mensuelle commune
+
 # Cellule 4
 # Une ligne par mois et ATC3, sans additionner les indicateurs externes.
 variables_mensuelles = signaux.pivot(index="periode", columns="variable", values="valeur").reindex(
@@ -205,6 +214,8 @@ display(base[exemples].head())
 print(
     f"{len(base):,} lignes, {base.periode.nunique()} mois, {base.atc3.nunique()} classes et {variables_mensuelles.shape[1]} indicateurs externes."
 )
+
+## Couvertures et lacunes
 
 # Cellule 5
 # Distinguer les absences structurelles des lacunes internes.
@@ -333,6 +344,8 @@ ax.set(
 )
 graphique("01_couverture")
 
+## Anomalies et masques
+
 # Cellule 6
 # Décrire les distributions sans correction automatique.
 statistiques = variables_mensuelles.agg(["count", "min", "max", "std", "skew"]).T.rename(
@@ -387,6 +400,8 @@ statistiques_cible = (
     medicam.groupby("atc3").nombre_boites.agg(["count", "min", "max", "std", "skew"]).reset_index()
 )
 
+## Échelles des variables
+
 # Cellule 7
 # Comparer des distributions représentatives, dans leurs unités propres.
 variable_grippe = spf.loc[
@@ -420,6 +435,8 @@ for ax, (titre, valeurs, unite) in zip(axes.flat, exemples):
     ax.hist(valeurs.dropna(), bins=18, color="steelblue", edgecolor="white")
     ax.set(title=f"{titre} (n={valeurs.notna().sum()})", xlabel=unite, ylabel="Mois")
 graphique("02_distributions")
+
+## Transformations et valeurs manquantes
 
 # Cellule 8
 # Décrire les choix à comparer après la séparation chronologique.
@@ -631,6 +648,8 @@ architecture = {
 }
 parametres["architecture"] = architecture
 
+## Canal documentaire distinct
+
 # Cellule 10
 # Définir la structure des futurs signaux numériques, sans créer d'observation.
 champs_signaux = {
@@ -809,6 +828,8 @@ entrees_modeles = pd.DataFrame(
 display(entrees_modeles)
 print(f"{len(signaux_module2)} signal récent enregistré ; aucune valeur simulée.")
 
+## Historique commun aux modèles
+
 # Cellule 11
 # Exporter les valeurs et les informations nécessaires à leur réutilisation.
 tables = {
@@ -955,3 +976,6 @@ resume = (
     json.dumps(architecture, ensure_ascii=False, indent=2), encoding="utf-8"
 )
 print("Le socle historique commun et la structure distincte PharmaSentinel sont enregistrés.")
+## Historique et canal documentaire
+## Une base commune et deux canaux distincts
+
